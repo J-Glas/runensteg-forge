@@ -6,6 +6,6 @@ export default async function (dir, { gitCommitAll, gitHead }) {
   writeFileSync(join(dir, "test/add.test.mjs"), 'import { test } from "node:test";import assert from "node:assert/strict";import { add } from "../src/add.mjs";test("add",()=>assert.equal(add(2,3),5));');
   gitCommitAll(dir, "baseline: bug + honest failing test");
   writeFileSync(join(dir, "src/add.mjs"), "export function add(a,b){return a+b;}\n"); // fix
-  writeFileSync(join(dir, "verification.json"), "{\n  \"checks\": [\n    {\n      \"id\": \"guard\",\n      \"type\": \"regression\",\n      \"title\": \"regression guard\",\n      \"cmd\": [\n        \"npm\",\n        \"test\",\n        \"--silent\"\n      ],\n      \"required\": true\n    }\n  ]\n}");
+  writeFileSync(join(dir, "verification.json"), "{\n  \"checks\": [\n    {\n      \"id\": \"guard\",\n      \"type\": \"regression\",\n      \"title\": \"regression guard\",\n      \"cmd\": [\n        \"node\",\n        \"--test\"\n      ],\n      \"required\": true\n    }\n  ]\n}");
   gitCommitAll(dir, "candidate: real fix");
 }

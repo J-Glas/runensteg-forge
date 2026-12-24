@@ -242,4 +242,4 @@ if (jsonOut) {
 
 // Exit non-zero if any false PASS (release blocker), any mismatch, or any row
 // whose UNVERIFIED accounting is wrong (AV-14: no overstatement allowed).
-process.exit(falsePass > 0 || !allOk || unverifiedWrong ? 1 : 0);
+process.exitCode = falsePass > 0 || !allOk || unverifiedWrong ? 1 : 0;

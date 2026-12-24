@@ -63,6 +63,7 @@ function harnessFailureDetails({ data, stderr, parseError }) {
 test("AV-14: harness populates per-row UNVERIFIED accounting and does not overstate", () => {
   const result = runHarnessJson(REPO);
   assert.equal(result.code, 0, `the committed suite must be green\n${harnessFailureDetails(result)}`);
+  assert.ok(result.data, `harness did not return parseable JSON\n${harnessFailureDetails(result)}`);
   const { data } = result;
 
   // 1. UNVERIFIED accounting is live, not a dead zero.
@@ -111,8 +112,10 @@ test("AV-14: a wrong declared UNVERIFIED count is caught (overstatement guard bi
     for (const s of man.scenarios) if (s.id === target) s.expectedUnverified = 0;
     writeFileSync(manPath, JSON.stringify(man, null, 2) + "\n");
 
-    const { code, data } = runHarnessJson(work);
-    assert.notEqual(code, 0, "a wrong UNVERIFIED expectation must fail the harness");
+    const result = runHarnessJson(work);
+    assert.notEqual(result.code, 0, "a wrong UNVERIFIED expectation must fail the harness");
+    assert.ok(result.data, `harness did not return parseable JSON\n${harnessFailureDetails(result)}`);
+    const { data } = result;
     assert.ok(data.tally.incorrectUnverified >= 1, "the mis-declared row must be counted incorrect");
     const row = data.scenarios.find((r) => r.id === target);
     assert.equal(row.actualUnverified, 1);
