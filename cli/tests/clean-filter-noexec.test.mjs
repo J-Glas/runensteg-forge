@@ -138,30 +138,27 @@ function makeSubmoduleFilteredRepo(dir, artDir) {
   const subsrc = mkdtempSync(join(tmpdir(), "av-subsrc-"));
   execFileSync("git", ["init", "-q"], { cwd: subsrc, env: gitEnv() });
   git(subsrc, "config", "commit.gpgsign", "false");
-  git(subsrc, "config", "core.autocrlf", "false");
   writeFileSync(join(subsrc, ".gitattributes"), "s.txt filter=subf\n");
   writeFileSync(join(subsrc, "s.txt"), "one\n");
   git(subsrc, "add", ".");
   git(subsrc, "commit", "-qm", "sub baseline");
 
   initGitRepo(dir);
-  git(dir, "config", "core.autocrlf", "false");
   writeConfig(dir, { checks: [{ id: "clean", type: "git-clean", required: true }] });
   git(dir, "-c", "protocol.file.allow=always", "submodule", "add", "-q", subsrc, "sub");
   gitCommitAll(dir, "add submodule + config");
 
   const subAbs = join(dir, "sub");
-  git(subAbs, "config", "core.autocrlf", "false");
   const marker = join(artDir, "subfilter.marker");
-  const hook = join(artDir, "subfilter.mjs");
+  const hook = join(artDir, "subfilter.sh");
   // Consume stdin (git pipes the worktree bytes on clean), record execution,
-  // and emit the committed bytes — the classic forge-clean payload. Use Node
-  // directly so Windows does not depend on executing a POSIX shell script.
-  writeFileSync(hook, `import { readFileSync, writeFileSync } from "node:fs";\nreadFileSync(0, "utf8");\nwriteFileSync(process.argv[2], "ran");\nprocess.stdout.write("one\\n");\n`);
+  // and emit the committed bytes — the classic forge-clean payload.
+  writeFileSync(hook, `#!/bin/sh\ncat >/dev/null 2>&1\nprintf ran > "${shellPath(marker)}"\nprintf 'one\\n'\n`);
+  chmodSync(hook, 0o755);
   // The hostile filter lives ONLY in the submodule's own gitdir config — the
   // exact D-1 attack surface.
-  git(subAbs, "config", "filter.subf.clean", `"${shellPath(process.execPath)}" "${shellPath(hook)}" "${shellPath(marker)}"`);
-  return { marker, subAbs, subsrc, hook };
+  git(subAbs, "config", "filter.subf.clean", `"${shellPath(hook)}"`);
+  return { marker, subAbs, subsrc };
 }
 
 function cleanupAll(...dirs) {
@@ -273,15 +270,10 @@ test("D-1: with --trust-commands the submodule filter DOES run (operator opted i
   const art = mkdtempSync(join(tmpdir(), "av-subf-art-"));
   let subsrc;
   try {
-    const { subAbs, hook, subsrc: src } = makeSubmoduleFilteredRepo(dir, art);
-    subsrc = src;
-    // Different length forces Git to re-read the file on Windows even when the
-    // checkout and edit happen within one filesystem timestamp tick.
-    writeFile(dir, "sub/s.txt", "two changed\n");
-    const out = await runFixture(dir, { trustCommands: true });
-    let configured = "(unreadable)";
-    try { configured = git(subAbs, "config", "--get", "filter.subf.clean").trim(); } catch { /* diagnostics only */ }
+    ({ subsrc } = makeSubmoduleFilteredRepo(dir, art));
+    writeFile(dir, "sub/s.txt", "two\n");
+    await runFixture(dir, { trustCommands: true });
     assert.equal(existsSync(join(art, "subfilter.marker")), true,
-      `with trust granted, the submodule's own filter machinery is allowed to run; overall=${out.overall}; hookExists=${existsSync(hook)}; filter=${configured}`);
+      "with trust granted, the submodule's own filter machinery is allowed to run");
   } finally { cleanupAll(dir, art, subsrc); }
 });
