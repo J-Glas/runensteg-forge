@@ -1,0 +1,44 @@
+{
+  "name": "agent-verify",
+  "version": "0.1.0",
+  "description": "Independently verify whether predefined engineering acceptance criteria are satisfied. Your AI agent says it's done. Prove it.",
+  "author": "J-Glas",
+  "homepage": "https://github.com/J-Glas/runensteg-forge#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/J-Glas/runensteg-forge.git",
+    "directory": "cli"
+  },
+  "bugs": {
+    "url": "https://github.com/J-Glas/runensteg-forge/issues"
+  },
+  "keywords": [
+    "verification",
+    "acceptance-testing",
+    "ci",
+    "cli",
+    "ai-agents",
+    "regression-testing"
+  ],
+  "packageManager": "npm@10.8.2",
+  "type": "module",
+  "bin": {
+    "agent-verify": "bin/agent-verify.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node scripts/test.mjs"
+  },
+  "license": "MIT",
+  "files": [
+    "LICENSE",
+    "bin",
+    "scripts",
+    "src",
+    "docs",
+    "README.md",
+    "verification.example.json"
+  ]
+}

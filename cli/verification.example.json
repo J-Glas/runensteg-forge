@@ -1,0 +1,52 @@
+{
+  "checks": [
+    {
+      "id": "readme",
+      "type": "file-exists",
+      "title": "README exists and is non-empty",
+      "required": true,
+      "path": "README.md",
+      "nonEmpty": true
+    },
+    {
+      "id": "no-env-committed",
+      "type": "file-absent",
+      "title": "No .env secret file is committed",
+      "required": true,
+      "path": ".env"
+    },
+    {
+      "id": "license-hash",
+      "type": "artifact",
+      "title": "LICENSE matches the approved text",
+      "required": false,
+      "path": "LICENSE",
+      "minBytes": 100,
+      "contains": "MIT"
+    },
+    {
+      "id": "src-changed",
+      "type": "git-changed",
+      "title": "The change touches src/ but not CI config",
+      "required": false,
+      "requiredPaths": ["src/**"],
+      "forbiddenPaths": [".github/workflows/**"]
+    },
+    {
+      "id": "node",
+      "type": "dependency",
+      "title": "node is available",
+      "required": true,
+      "name": "node"
+    },
+    {
+      "id": "tests",
+      "type": "command",
+      "title": "Unit tests pass",
+      "required": true,
+      "cmd": ["node", "--test"],
+      "expectExit": 0,
+      "timeoutMs": 120000
+    }
+  ]
+}

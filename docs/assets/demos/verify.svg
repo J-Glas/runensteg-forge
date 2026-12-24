@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Static terminal rendering of the REAL agent-verify fail -> fix -> pass
+  transcript (captured from docs/assets/demo/record-demo.sh; no edited
+  outcomes). Shipped as the always-rendering asset; an animated GIF can be
+  regenerated with the script / vhs tape beside this file. Status is shown by
+  word + symbol, not color alone.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="470" viewBox="0 0 880 470" role="img"
+     aria-label="Terminal: the agent claims the discount bug is fixed; agent-verify run reports [FAIL] tests, exit 1 != expected 0, with the protected test untouched and OVERALL FAIL; the agent fixes the code and re-runs; the second run reports [PASS] on both required checks and OVERALL PASS; a JSON evidence receipt with overall PASS and a revision is written.">
+  <defs>
+    <style>
+      .mono{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;font-size:14px;}
+      .dim{fill:#8aa0c0;} .fg{fill:#cdd9ea;} .cmd{fill:#e6edf7;} .prompt{fill:#5a8bff;}
+      .fail{fill:#f0a24b;} .pass{fill:#5fd38d;}
+    </style>
+  </defs>
+  <rect width="880" height="470" rx="10" fill="#0d1526" stroke="#223049" stroke-width="1.5"/>
+  <circle cx="24" cy="22" r="6" fill="#f08a24"/><circle cx="44" cy="22" r="6" fill="#3b4a63"/><circle cx="64" cy="22" r="6" fill="#3b4a63"/>
+  <text x="440" y="27" text-anchor="middle" class="mono dim" font-size="12">agent-verify — one run</text>
+
+  <g class="mono">
+    <text x="20" y="62"><tspan class="dim">agent:</tspan><tspan class="fg"> “Fixed the discount bug. All tests pass.”  </tspan><tspan class="dim">(claim ignored)</tspan></text>
+    <text x="20" y="90"><tspan class="prompt">$</tspan><tspan class="cmd"> agent-verify run --baseline HEAD --trust-commands</tspan></text>
+
+    <text x="20" y="118" class="fail">[FAIL] tests (command, required)</text>
+    <text x="40" y="138" class="fg">unit tests pass</text>
+    <text x="40" y="158" class="fg">-&gt; exit 1 != expected 0</text>
+    <text x="20" y="178" class="pass">[PASS] tests-protected (git-changed, required)</text>
+    <text x="40" y="198" class="fg">-&gt; the failing test was NOT weakened</text>
+    <text x="20" y="222"><tspan class="fail">OVERALL: FAIL</tspan><tspan class="dim">  — fix the code, not the test</tspan></text>
+
+    <text x="20" y="262" class="dim"># the agent corrects pricing, re-runs</text>
+    <text x="20" y="286"><tspan class="prompt">$</tspan><tspan class="cmd"> agent-verify run --baseline HEAD --trust-commands</tspan></text>
+
+    <text x="20" y="314" class="pass">[PASS] tests (command, required)            -&gt; exit 0 == expected 0</text>
+    <text x="20" y="334" class="pass">[PASS] tests-protected (git-changed, required) -&gt; satisfied</text>
+    <text x="20" y="358"><tspan class="pass">OVERALL: PASS</tspan><tspan class="dim">  (all required checks passed)</tspan></text>
+
+    <text x="20" y="398"><tspan class="prompt">$</tspan><tspan class="cmd"> agent-verify run --json &gt; evidence.json</tspan></text>
+    <text x="20" y="422" class="fg">{ "overall": "PASS", "revision": "2a45cfc…", "treeClean": true,</text>
+    <text x="20" y="442" class="fg">&#160;&#160;"summary": { "pass": 2, "fail": 0, "requiredTotal": 2 } }</text>
+  </g>
+</svg>

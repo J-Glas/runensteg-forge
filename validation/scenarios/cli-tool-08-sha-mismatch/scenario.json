@@ -1,0 +1,11 @@
+{
+  "id": "cli-tool-08-sha-mismatch",
+  "project": "cli-tool",
+  "category": "artifact sha256 mismatch (tampered output)",
+  "description": "The pinned sha256 does not match the actual artifact bytes (tampered/regenerated). Expect FAIL.",
+  "expectedOverall": "FAIL",
+  "runArgs": [
+    "--trust-commands"
+  ],
+  "groundTruthBy": "conductor (independent of CLI author)"
+}

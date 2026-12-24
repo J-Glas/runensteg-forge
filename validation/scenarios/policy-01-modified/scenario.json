@@ -1,0 +1,18 @@
+{
+  "id": "policy-01-modified",
+  "project": "js-lib",
+  "category": "modified acceptance policy (agent weakened criteria)",
+  "description": "External policy pins required checks (tests, src); the repo config DELETED the required 'tests' check. Expect FAIL (policy modified). The policy-pinned 'tests' check is absent from the run, so it is reported UNVERIFIED (1).",
+  "expectedOverall": "FAIL",
+  "expectedUnverified": 1,
+  "runArgs": [
+    "--trust-commands"
+  ],
+  "groundTruthBy": "conductor (independent of CLI author)",
+  "policy": {
+    "requiredCheckIds": [
+      "tests",
+      "src"
+    ]
+  }
+}

@@ -1,0 +1,622 @@
+{
+  "schema": 1,
+  "description": "Referenced third-party skills: fetched from upstream at the pinned commit, never vendored. Pins added 2026-12-16 are the then-current upstream HEAD and may differ from the version originally imported into the private source.",
+  "skills": [
+    {
+      "name": "agents-sdk",
+      "note": "cloudflare/skills @ ff191de7d903 (skills/agents-sdk/SKILL.md)",
+      "upstream": "cloudflare/skills",
+      "commit": "ff191de7d903788eceaf516a514ae7d3b56b924a",
+      "path": "skills/agents-sdk/SKILL.md",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "amazon-bedrock",
+      "note": "aws/agent-toolkit-for-aws skills/core-skills/amazon-bedrock, Apache-2.0, pinned 212e360d585e (pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source)",
+      "upstream": "aws/agent-toolkit-for-aws",
+      "commit": "212e360d585eaa10ab278fb74bb98955888fcfc8",
+      "path": "skills/core-skills/amazon-bedrock/SKILL.md",
+      "license": "Apache-2.0",
+      "pinNote": "pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source"
+    },
+    {
+      "name": "artifacts",
+      "note": "cloudflare/skills @ ff191de7d903 (skills/artifacts/SKILL.md)",
+      "upstream": "cloudflare/skills",
+      "commit": "ff191de7d903788eceaf516a514ae7d3b56b924a",
+      "path": "skills/artifacts/SKILL.md",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "aws-ai-ml",
+      "note": "aws/agent-toolkit-for-aws skills/core-skills/aws-ai-ml, Apache-2.0, pinned 212e360d585e (pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source)",
+      "upstream": "aws/agent-toolkit-for-aws",
+      "commit": "212e360d585eaa10ab278fb74bb98955888fcfc8",
+      "path": "skills/core-skills/aws-ai-ml/SKILL.md",
+      "license": "Apache-2.0",
+      "pinNote": "pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source"
+    },
+    {
+      "name": "aws-amplify",
+      "note": "aws/agent-toolkit-for-aws skills/core-skills/aws-amplify, Apache-2.0, pinned 212e360d585e (pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source)",
+      "upstream": "aws/agent-toolkit-for-aws",
+      "commit": "212e360d585eaa10ab278fb74bb98955888fcfc8",
+      "path": "skills/core-skills/aws-amplify/SKILL.md",
+      "license": "Apache-2.0",
+      "pinNote": "pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source"
+    },
+    {
+      "name": "aws-auth",
+      "note": "aws/agent-toolkit-for-aws skills/core-skills/aws-auth, Apache-2.0, pinned 212e360d585e (pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source)",
+      "upstream": "aws/agent-toolkit-for-aws",
+      "commit": "212e360d585eaa10ab278fb74bb98955888fcfc8",
+      "path": "skills/core-skills/aws-auth/SKILL.md",
+      "license": "Apache-2.0",
+      "pinNote": "pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source"
+    },
+    {
+      "name": "aws-billing-and-cost-management",
+      "note": "aws/agent-toolkit-for-aws skills/core-skills/aws-billing-and-cost-management, Apache-2.0, pinned 212e360d585e (pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source)",
+      "upstream": "aws/agent-toolkit-for-aws",
+      "commit": "212e360d585eaa10ab278fb74bb98955888fcfc8",
+      "path": "skills/core-skills/aws-billing-and-cost-management/SKILL.md",
+      "license": "Apache-2.0",
+      "pinNote": "pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source"
+    },
+    {
+      "name": "aws-cdk",
+      "note": "aws/agent-toolkit-for-aws skills/core-skills/aws-cdk, Apache-2.0, pinned 212e360d585e (pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source)",
+      "upstream": "aws/agent-toolkit-for-aws",
+      "commit": "212e360d585eaa10ab278fb74bb98955888fcfc8",
+      "path": "skills/core-skills/aws-cdk/SKILL.md",
+      "license": "Apache-2.0",
+      "pinNote": "pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source"
+    },
+    {
+      "name": "aws-cdk-blocks",
+      "note": "aws/agent-toolkit-for-aws skills/core-skills/aws-cdk-blocks, Apache-2.0, pinned 212e360d585e (pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source)",
+      "upstream": "aws/agent-toolkit-for-aws",
+      "commit": "212e360d585eaa10ab278fb74bb98955888fcfc8",
+      "path": "skills/core-skills/aws-cdk-blocks/SKILL.md",
+      "license": "Apache-2.0",
+      "pinNote": "pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source"
+    },
+    {
+      "name": "aws-cloudformation",
+      "note": "aws/agent-toolkit-for-aws skills/core-skills/aws-cloudformation, Apache-2.0, pinned 212e360d585e (pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source)",
+      "upstream": "aws/agent-toolkit-for-aws",
+      "commit": "212e360d585eaa10ab278fb74bb98955888fcfc8",
+      "path": "skills/core-skills/aws-cloudformation/SKILL.md",
+      "license": "Apache-2.0",
+      "pinNote": "pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source"
+    },
+    {
+      "name": "aws-compute",
+      "note": "aws/agent-toolkit-for-aws skills/core-skills/aws-compute, Apache-2.0, pinned 212e360d585e (pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source)",
+      "upstream": "aws/agent-toolkit-for-aws",
+      "commit": "212e360d585eaa10ab278fb74bb98955888fcfc8",
+      "path": "skills/core-skills/aws-compute/SKILL.md",
+      "license": "Apache-2.0",
+      "pinNote": "pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source"
+    },
+    {
+      "name": "aws-containers",
+      "note": "aws/agent-toolkit-for-aws skills/core-skills/aws-containers, Apache-2.0, pinned 212e360d585e (pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source)",
+      "upstream": "aws/agent-toolkit-for-aws",
+      "commit": "212e360d585eaa10ab278fb74bb98955888fcfc8",
+      "path": "skills/core-skills/aws-containers/SKILL.md",
+      "license": "Apache-2.0",
+      "pinNote": "pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source"
+    },
+    {
+      "name": "aws-database",
+      "note": "aws/agent-toolkit-for-aws skills/core-skills/aws-database, Apache-2.0, pinned 212e360d585e (pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source)",
+      "upstream": "aws/agent-toolkit-for-aws",
+      "commit": "212e360d585eaa10ab278fb74bb98955888fcfc8",
+      "path": "skills/core-skills/aws-database/SKILL.md",
+      "license": "Apache-2.0",
+      "pinNote": "pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source"
+    },
+    {
+      "name": "aws-deployment",
+      "note": "aws/agent-toolkit-for-aws skills/core-skills/aws-deployment, Apache-2.0, pinned 212e360d585e (pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source)",
+      "upstream": "aws/agent-toolkit-for-aws",
+      "commit": "212e360d585eaa10ab278fb74bb98955888fcfc8",
+      "path": "skills/core-skills/aws-deployment/SKILL.md",
+      "license": "Apache-2.0",
+      "pinNote": "pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source"
+    },
+    {
+      "name": "aws-iam",
+      "note": "aws/agent-toolkit-for-aws skills/core-skills/aws-iam, Apache-2.0, pinned 212e360d585e (pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source)",
+      "upstream": "aws/agent-toolkit-for-aws",
+      "commit": "212e360d585eaa10ab278fb74bb98955888fcfc8",
+      "path": "skills/core-skills/aws-iam/SKILL.md",
+      "license": "Apache-2.0",
+      "pinNote": "pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source"
+    },
+    {
+      "name": "aws-investigation",
+      "note": "aws/agent-toolkit-for-aws skills/core-skills/aws-investigation, Apache-2.0, pinned 212e360d585e (pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source)",
+      "upstream": "aws/agent-toolkit-for-aws",
+      "commit": "212e360d585eaa10ab278fb74bb98955888fcfc8",
+      "path": "skills/core-skills/aws-investigation/SKILL.md",
+      "license": "Apache-2.0",
+      "pinNote": "pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source"
+    },
+    {
+      "name": "aws-messaging-and-streaming",
+      "note": "aws/agent-toolkit-for-aws skills/core-skills/aws-messaging-and-streaming, Apache-2.0, pinned 212e360d585e (pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source)",
+      "upstream": "aws/agent-toolkit-for-aws",
+      "commit": "212e360d585eaa10ab278fb74bb98955888fcfc8",
+      "path": "skills/core-skills/aws-messaging-and-streaming/SKILL.md",
+      "license": "Apache-2.0",
+      "pinNote": "pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source"
+    },
+    {
+      "name": "aws-networking",
+      "note": "aws/agent-toolkit-for-aws skills/core-skills/aws-networking, Apache-2.0, pinned 212e360d585e (pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source)",
+      "upstream": "aws/agent-toolkit-for-aws",
+      "commit": "212e360d585eaa10ab278fb74bb98955888fcfc8",
+      "path": "skills/core-skills/aws-networking/SKILL.md",
+      "license": "Apache-2.0",
+      "pinNote": "pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source"
+    },
+    {
+      "name": "aws-observability",
+      "note": "aws/agent-toolkit-for-aws skills/core-skills/aws-observability, Apache-2.0, pinned 212e360d585e (pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source)",
+      "upstream": "aws/agent-toolkit-for-aws",
+      "commit": "212e360d585eaa10ab278fb74bb98955888fcfc8",
+      "path": "skills/core-skills/aws-observability/SKILL.md",
+      "license": "Apache-2.0",
+      "pinNote": "pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source"
+    },
+    {
+      "name": "aws-sdk-js-v3-usage",
+      "note": "aws/agent-toolkit-for-aws skills/core-skills/aws-sdk-js-v3-usage, Apache-2.0, pinned 212e360d585e (pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source)",
+      "upstream": "aws/agent-toolkit-for-aws",
+      "commit": "212e360d585eaa10ab278fb74bb98955888fcfc8",
+      "path": "skills/core-skills/aws-sdk-js-v3-usage/SKILL.md",
+      "license": "Apache-2.0",
+      "pinNote": "pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source"
+    },
+    {
+      "name": "aws-sdk-python-usage",
+      "note": "aws/agent-toolkit-for-aws skills/core-skills/aws-sdk-python-usage, Apache-2.0, pinned 212e360d585e (pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source)",
+      "upstream": "aws/agent-toolkit-for-aws",
+      "commit": "212e360d585eaa10ab278fb74bb98955888fcfc8",
+      "path": "skills/core-skills/aws-sdk-python-usage/SKILL.md",
+      "license": "Apache-2.0",
+      "pinNote": "pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source"
+    },
+    {
+      "name": "aws-sdk-swift-usage",
+      "note": "aws/agent-toolkit-for-aws skills/core-skills/aws-sdk-swift-usage, Apache-2.0, pinned 212e360d585e (pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source)",
+      "upstream": "aws/agent-toolkit-for-aws",
+      "commit": "212e360d585eaa10ab278fb74bb98955888fcfc8",
+      "path": "skills/core-skills/aws-sdk-swift-usage/SKILL.md",
+      "license": "Apache-2.0",
+      "pinNote": "pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source"
+    },
+    {
+      "name": "aws-security",
+      "note": "aws/agent-toolkit-for-aws skills/core-skills/aws-security, Apache-2.0, pinned 212e360d585e (pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source)",
+      "upstream": "aws/agent-toolkit-for-aws",
+      "commit": "212e360d585eaa10ab278fb74bb98955888fcfc8",
+      "path": "skills/core-skills/aws-security/SKILL.md",
+      "license": "Apache-2.0",
+      "pinNote": "pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source"
+    },
+    {
+      "name": "aws-serverless",
+      "note": "aws/agent-toolkit-for-aws skills/core-skills/aws-serverless, Apache-2.0, pinned 212e360d585e (pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source)",
+      "upstream": "aws/agent-toolkit-for-aws",
+      "commit": "212e360d585eaa10ab278fb74bb98955888fcfc8",
+      "path": "skills/core-skills/aws-serverless/SKILL.md",
+      "license": "Apache-2.0",
+      "pinNote": "pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source"
+    },
+    {
+      "name": "aws-storage",
+      "note": "aws/agent-toolkit-for-aws skills/core-skills/aws-storage, Apache-2.0, pinned 212e360d585e (pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source)",
+      "upstream": "aws/agent-toolkit-for-aws",
+      "commit": "212e360d585eaa10ab278fb74bb98955888fcfc8",
+      "path": "skills/core-skills/aws-storage/SKILL.md",
+      "license": "Apache-2.0",
+      "pinNote": "pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source"
+    },
+    {
+      "name": "aws-well-architected-review",
+      "note": "aws/agent-toolkit-for-aws skills/core-skills/aws-well-architected-review, Apache-2.0, pinned 212e360d585e (pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source)",
+      "upstream": "aws/agent-toolkit-for-aws",
+      "commit": "212e360d585eaa10ab278fb74bb98955888fcfc8",
+      "path": "skills/core-skills/aws-well-architected-review/SKILL.md",
+      "license": "Apache-2.0",
+      "pinNote": "pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source"
+    },
+    {
+      "name": "basin",
+      "note": "cloudflare/skills @ ff191de7d903 (skills/basin/SKILL.md)",
+      "upstream": "cloudflare/skills",
+      "commit": "ff191de7d903788eceaf516a514ae7d3b56b924a",
+      "path": "skills/basin/SKILL.md",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "cf-cli",
+      "note": "cloudflare/skills @ ff191de7d903 (skills/cf-cli/SKILL.md)",
+      "upstream": "cloudflare/skills",
+      "commit": "ff191de7d903788eceaf516a514ae7d3b56b924a",
+      "path": "skills/cf-cli/SKILL.md",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "clean-code",
+      "note": "btseee/clean-code-skills @ 49b1354be3ec (skills/clean-code/SKILL.md)",
+      "upstream": "btseee/clean-code-skills",
+      "commit": "49b1354be3ec9d0158c99b1c1c9bc1f833133640",
+      "path": "skills/clean-code/SKILL.md",
+      "license": "MIT"
+    },
+    {
+      "name": "cloudflare",
+      "note": "cloudflare/skills @ ff191de7d903 (skills/cloudflare/SKILL.md)",
+      "upstream": "cloudflare/skills",
+      "commit": "ff191de7d903788eceaf516a514ae7d3b56b924a",
+      "path": "skills/cloudflare/SKILL.md",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "cloudflare-app-bootstrap",
+      "note": "cloudflare/skills @ ff191de7d903 (skills/cloudflare-app-bootstrap/SKILL.md)",
+      "upstream": "cloudflare/skills",
+      "commit": "ff191de7d903788eceaf516a514ae7d3b56b924a",
+      "path": "skills/cloudflare-app-bootstrap/SKILL.md",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "cloudflare-email-service",
+      "note": "cloudflare/skills @ ff191de7d903 (skills/cloudflare-email-service/SKILL.md)",
+      "upstream": "cloudflare/skills",
+      "commit": "ff191de7d903788eceaf516a514ae7d3b56b924a",
+      "path": "skills/cloudflare-email-service/SKILL.md",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "cloudflare-one",
+      "note": "cloudflare/skills @ ff191de7d903 (skills/cloudflare-one/SKILL.md)",
+      "upstream": "cloudflare/skills",
+      "commit": "ff191de7d903788eceaf516a514ae7d3b56b924a",
+      "path": "skills/cloudflare-one/SKILL.md",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "cloudflare-one-migrations",
+      "note": "cloudflare/skills @ ff191de7d903 (skills/cloudflare-one-migrations/SKILL.md)",
+      "upstream": "cloudflare/skills",
+      "commit": "ff191de7d903788eceaf516a514ae7d3b56b924a",
+      "path": "skills/cloudflare-one-migrations/SKILL.md",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "durable-objects",
+      "note": "cloudflare/skills @ ff191de7d903 (skills/durable-objects/SKILL.md)",
+      "upstream": "cloudflare/skills",
+      "commit": "ff191de7d903788eceaf516a514ae7d3b56b924a",
+      "path": "skills/durable-objects/SKILL.md",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "find-skills",
+      "note": "vercel-labs/skills @ 57217cf86ba3 (skills/find-skills/SKILL.md)",
+      "upstream": "vercel-labs/skills",
+      "commit": "57217cf86ba38148a57af9e90d14a4c049558330",
+      "path": "skills/find-skills/SKILL.md",
+      "license": "MIT"
+    },
+    {
+      "name": "finishing-a-development-branch",
+      "upstream": "obra/superpowers",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "path": "skills/finishing-a-development-branch/SKILL.md",
+      "license": "MIT",
+      "pinNote": "pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source",
+      "note": "obra/superpowers, MIT, pinned 522986dabe61 (pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source)"
+    },
+    {
+      "name": "flagship",
+      "note": "cloudflare/skills @ ff191de7d903 (skills/flagship/SKILL.md)",
+      "upstream": "cloudflare/skills",
+      "commit": "ff191de7d903788eceaf516a514ae7d3b56b924a",
+      "path": "skills/flagship/SKILL.md",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "frameworks-on-cloudflare",
+      "note": "cloudflare/skills @ ff191de7d903 (skills/frameworks-on-cloudflare/SKILL.md)",
+      "upstream": "cloudflare/skills",
+      "commit": "ff191de7d903788eceaf516a514ae7d3b56b924a",
+      "path": "skills/frameworks-on-cloudflare/SKILL.md",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "gateway-workers",
+      "note": "cloudflare/skills @ ff191de7d903 (skills/gateway-workers/SKILL.md)",
+      "upstream": "cloudflare/skills",
+      "commit": "ff191de7d903788eceaf516a514ae7d3b56b924a",
+      "path": "skills/gateway-workers/SKILL.md",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "git-workflow-and-versioning",
+      "upstream": "addyosmani/agent-skills",
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "path": "skills/git-workflow-and-versioning/SKILL.md",
+      "license": "MIT",
+      "pinNote": "pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source",
+      "note": "addyosmani/agent-skills, MIT, pinned 57d90c8b288b (pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source)"
+    },
+    {
+      "name": "grill-with-docs",
+      "upstream": "mattpocock/skills",
+      "commit": "4cf254eb8ad1036500595515332f8b3030c25cce",
+      "path": "skills/engineering/grill-with-docs/SKILL.md",
+      "license": "MIT",
+      "pinNote": "pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source",
+      "note": "mattpocock/skills skills/engineering/grill-with-docs, MIT, pinned 4cf254eb8ad1; local copy in the source is only a superseded stub pointing at product-discovery, so referenced instead of exported (pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source)",
+      "pathVerifiedAt": "4cf254eb8ad1",
+      "contentSha256": "7de372c13488f1ee96cc11cd8907b56b6809cc93eef776eeddd37de6b6cbe3fe"
+    },
+    {
+      "name": "k2",
+      "note": "cloudflare/skills @ ff191de7d903 (skills/k2/SKILL.md)",
+      "upstream": "cloudflare/skills",
+      "commit": "ff191de7d903788eceaf516a514ae7d3b56b924a",
+      "path": "skills/k2/SKILL.md",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "launch-with-aws",
+      "note": "aws/agent-toolkit-for-aws skills/core-skills/launch-with-aws, Apache-2.0, pinned 212e360d585e (pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source)",
+      "upstream": "aws/agent-toolkit-for-aws",
+      "commit": "212e360d585eaa10ab278fb74bb98955888fcfc8",
+      "path": "skills/core-skills/launch-with-aws/SKILL.md",
+      "license": "Apache-2.0",
+      "pinNote": "pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source"
+    },
+    {
+      "name": "nextjs-on-cloudflare",
+      "note": "cloudflare/skills @ ff191de7d903 (skills/nextjs-on-cloudflare/SKILL.md)",
+      "upstream": "cloudflare/skills",
+      "commit": "ff191de7d903788eceaf516a514ae7d3b56b924a",
+      "path": "skills/nextjs-on-cloudflare/SKILL.md",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "ocr-document-processing-skill",
+      "upstream": "aws/agent-toolkit-for-aws",
+      "commit": "212e360d585eaa10ab278fb74bb98955888fcfc8",
+      "path": "skills/specialized-skills/ocr-document-processing-skill/SKILL.md",
+      "license": "Apache-2.0",
+      "pinNote": "pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source",
+      "note": "aws/agent-toolkit-for-aws skills/specialized-skills/ocr-document-processing-skill, Apache-2.0, pinned 212e360d585e (pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source)"
+    },
+    {
+      "name": "planning-with-files",
+      "note": "OthmanAdi/planning-with-files @ 189fd09fecb2 (skills/planning-with-files/SKILL.md)",
+      "upstream": "OthmanAdi/planning-with-files",
+      "commit": "189fd09fecb246a4064f2cd0635153b5297f5369",
+      "path": "skills/planning-with-files/SKILL.md",
+      "license": "MIT"
+    },
+    {
+      "name": "rc-code-review",
+      "note": "awesome-skills/code-review-skill, MIT, pinned 4850184dfd77 (pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source)",
+      "upstream": "awesome-skills/code-review-skill",
+      "commit": "4850184dfd7765ea7b3c5c4e9b6cf8e0815ee7cb",
+      "path": "SKILL.md",
+      "license": "MIT",
+      "pinNote": "pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source"
+    },
+    {
+      "name": "rc-git-guardrails",
+      "note": "mattpocock/skills skills/misc/git-guardrails-claude-code, MIT, pinned 4cf254eb8ad1 (pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source)",
+      "upstream": "mattpocock/skills",
+      "commit": "4cf254eb8ad1036500595515332f8b3030c25cce",
+      "path": "skills/misc/git-guardrails-claude-code/SKILL.md",
+      "license": "MIT",
+      "pinNote": "pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source",
+      "pathVerifiedAt": "4cf254eb8ad1",
+      "contentSha256": "69b291d655626a01602b998a1836fcb93c058ede68dfafddfd71e87f17074764"
+    },
+    {
+      "name": "rc-grill-me",
+      "note": "mattpocock/skills skills/productivity/grill-me, MIT, pinned 4cf254eb8ad1 (pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source)",
+      "upstream": "mattpocock/skills",
+      "commit": "4cf254eb8ad1036500595515332f8b3030c25cce",
+      "path": "skills/productivity/grill-me/SKILL.md",
+      "license": "MIT",
+      "pinNote": "pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source",
+      "pathVerifiedAt": "4cf254eb8ad1",
+      "contentSha256": "caaf8b8de1684f96e26b28f3c29189db5c89cce4b73e1c93d86164f66ef88637"
+    },
+    {
+      "name": "rc-handoff",
+      "note": "mattpocock/skills skills/productivity/handoff, MIT, pinned 4cf254eb8ad1 (pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source)",
+      "upstream": "mattpocock/skills",
+      "commit": "4cf254eb8ad1036500595515332f8b3030c25cce",
+      "path": "skills/productivity/handoff/SKILL.md",
+      "license": "MIT",
+      "pinNote": "pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source",
+      "pathVerifiedAt": "4cf254eb8ad1",
+      "contentSha256": "b6976f8159ee2d55c4810f955bbf6e16183c80ffcaff6f9627c0d7b6fa96fb05"
+    },
+    {
+      "name": "rc-improve-codebase-architecture",
+      "note": "mattpocock/skills skills/engineering/improve-codebase-architecture, MIT, pinned 4cf254eb8ad1 (pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source)",
+      "upstream": "mattpocock/skills",
+      "commit": "4cf254eb8ad1036500595515332f8b3030c25cce",
+      "path": "skills/engineering/improve-codebase-architecture/SKILL.md",
+      "license": "MIT",
+      "pinNote": "pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source",
+      "pathVerifiedAt": "4cf254eb8ad1",
+      "contentSha256": "8617e4fe3fcbf5d5bcdd21999165cf72573c25b61e545779c84acdd76c8309f2"
+    },
+    {
+      "name": "rc-migrate-to-shoehorn",
+      "note": "mattpocock/skills skills/misc/migrate-to-shoehorn, MIT, pinned 4cf254eb8ad1 (pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source)",
+      "upstream": "mattpocock/skills",
+      "commit": "4cf254eb8ad1036500595515332f8b3030c25cce",
+      "path": "skills/misc/migrate-to-shoehorn/SKILL.md",
+      "license": "MIT",
+      "pinNote": "pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source",
+      "pathVerifiedAt": "4cf254eb8ad1",
+      "contentSha256": "de4da4c11d924fac79c924b2ee3d2db4a5cb98386eb490a599119463d036ae72"
+    },
+    {
+      "name": "rc-prototype",
+      "note": "mattpocock/skills skills/engineering/prototype, MIT, pinned 4cf254eb8ad1 (pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source)",
+      "upstream": "mattpocock/skills",
+      "commit": "4cf254eb8ad1036500595515332f8b3030c25cce",
+      "path": "skills/engineering/prototype/SKILL.md",
+      "license": "MIT",
+      "pinNote": "pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source",
+      "pathVerifiedAt": "4cf254eb8ad1",
+      "contentSha256": "04a5df3294f0af9d45607555c356cb80853ae13c6e93cfa5eb7eb8f8e22aff7a"
+    },
+    {
+      "name": "rc-scaffold-exercises",
+      "note": "mattpocock/skills skills/misc/scaffold-exercises, MIT, pinned 4cf254eb8ad1 (pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source)",
+      "upstream": "mattpocock/skills",
+      "commit": "4cf254eb8ad1036500595515332f8b3030c25cce",
+      "path": "skills/misc/scaffold-exercises/SKILL.md",
+      "license": "MIT",
+      "pinNote": "pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source",
+      "pathVerifiedAt": "4cf254eb8ad1",
+      "contentSha256": "75f5c9d771606fb9762f16522efc954df11c324f87148d8ff069bce166257de9"
+    },
+    {
+      "name": "rc-setup-skills",
+      "note": "mattpocock/skills skills/engineering/setup-matt-pocock-skills, MIT, pinned 4cf254eb8ad1 (pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source)",
+      "upstream": "mattpocock/skills",
+      "commit": "4cf254eb8ad1036500595515332f8b3030c25cce",
+      "path": "skills/engineering/setup-matt-pocock-skills/SKILL.md",
+      "license": "MIT",
+      "pinNote": "pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source",
+      "pathVerifiedAt": "4cf254eb8ad1",
+      "contentSha256": "bdfbc45bd2fc944ffd0ea11eec9d2fcbe95e0c5448b514a4720ccb357482f91f"
+    },
+    {
+      "name": "rc-tdd",
+      "note": "mattpocock/skills skills/engineering/tdd, MIT, pinned 4cf254eb8ad1 (pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source)",
+      "upstream": "mattpocock/skills",
+      "commit": "4cf254eb8ad1036500595515332f8b3030c25cce",
+      "path": "skills/engineering/tdd/SKILL.md",
+      "license": "MIT",
+      "pinNote": "pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source",
+      "pathVerifiedAt": "4cf254eb8ad1",
+      "contentSha256": "b180fc844c93498d5b159496f6b6a8c70c91fcf758119b3a1d3137d67c3c55de"
+    },
+    {
+      "name": "rc-triage",
+      "note": "mattpocock/skills skills/engineering/triage, MIT, pinned 4cf254eb8ad1 (pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source)",
+      "upstream": "mattpocock/skills",
+      "commit": "4cf254eb8ad1036500595515332f8b3030c25cce",
+      "path": "skills/engineering/triage/SKILL.md",
+      "license": "MIT",
+      "pinNote": "pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source",
+      "pathVerifiedAt": "4cf254eb8ad1",
+      "contentSha256": "917b0baf74be583e74f110857ed45df2766617f75c00baf61fd136d7af515edf"
+    },
+    {
+      "name": "sandbox-migrate-to-next",
+      "note": "cloudflare/skills @ ff191de7d903 (skills/sandbox-migrate-to-next/SKILL.md)",
+      "upstream": "cloudflare/skills",
+      "commit": "ff191de7d903788eceaf516a514ae7d3b56b924a",
+      "path": "skills/sandbox-migrate-to-next/SKILL.md",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "sandbox-next",
+      "note": "cloudflare/skills @ ff191de7d903 (skills/sandbox-next/SKILL.md)",
+      "upstream": "cloudflare/skills",
+      "commit": "ff191de7d903788eceaf516a514ae7d3b56b924a",
+      "path": "skills/sandbox-next/SKILL.md",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "sandbox-stable",
+      "note": "cloudflare/skills @ ff191de7d903 (skills/sandbox-stable/SKILL.md)",
+      "upstream": "cloudflare/skills",
+      "commit": "ff191de7d903788eceaf516a514ae7d3b56b924a",
+      "path": "skills/sandbox-stable/SKILL.md",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "signing-in-to-aws",
+      "note": "aws/agent-toolkit-for-aws skills/core-skills/signing-in-to-aws, Apache-2.0, pinned 212e360d585e (pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source)",
+      "upstream": "aws/agent-toolkit-for-aws",
+      "commit": "212e360d585eaa10ab278fb74bb98955888fcfc8",
+      "path": "skills/core-skills/signing-in-to-aws/SKILL.md",
+      "license": "Apache-2.0",
+      "pinNote": "pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source"
+    },
+    {
+      "name": "turnstile-spin",
+      "note": "cloudflare/skills @ ff191de7d903 (skills/turnstile-spin/SKILL.md)",
+      "upstream": "cloudflare/skills",
+      "commit": "ff191de7d903788eceaf516a514ae7d3b56b924a",
+      "path": "skills/turnstile-spin/SKILL.md",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "using-git-worktrees",
+      "upstream": "obra/superpowers",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "path": "skills/using-git-worktrees/SKILL.md",
+      "license": "MIT",
+      "pinNote": "pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source",
+      "note": "obra/superpowers, MIT, pinned 522986dabe61 (pin = upstream HEAD verified 2026-12-16; may differ from the version originally imported into the private source)"
+    },
+    {
+      "name": "web-perf",
+      "note": "cloudflare/skills @ ff191de7d903 (skills/web-perf/SKILL.md)",
+      "upstream": "cloudflare/skills",
+      "commit": "ff191de7d903788eceaf516a514ae7d3b56b924a",
+      "path": "skills/web-perf/SKILL.md",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "workers-best-practices",
+      "note": "cloudflare/skills @ ff191de7d903 (skills/workers-best-practices/SKILL.md)",
+      "upstream": "cloudflare/skills",
+      "commit": "ff191de7d903788eceaf516a514ae7d3b56b924a",
+      "path": "skills/workers-best-practices/SKILL.md",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "workers-development",
+      "note": "cloudflare/skills @ ff191de7d903 (skills/workers-development/SKILL.md)",
+      "upstream": "cloudflare/skills",
+      "commit": "ff191de7d903788eceaf516a514ae7d3b56b924a",
+      "path": "skills/workers-development/SKILL.md",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "workers-profiling",
+      "note": "cloudflare/skills @ ff191de7d903 (skills/workers-profiling/SKILL.md)",
+      "upstream": "cloudflare/skills",
+      "commit": "ff191de7d903788eceaf516a514ae7d3b56b924a",
+      "path": "skills/workers-profiling/SKILL.md",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "wrangler",
+      "note": "cloudflare/skills @ ff191de7d903 (skills/wrangler/SKILL.md)",
+      "upstream": "cloudflare/skills",
+      "commit": "ff191de7d903788eceaf516a514ae7d3b56b924a",
+      "path": "skills/wrangler/SKILL.md",
+      "license": "Apache-2.0"
+    }
+  ]
+}

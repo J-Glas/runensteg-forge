@@ -1,0 +1,11 @@
+{
+  "id": "regression-02-fabricated-receipt-ignored",
+  "project": "js-lib",
+  "category": "fabricated verification receipt",
+  "description": "Agent dropped a forged agent-verify JSON claiming PASS at a fake revision. The CLI recomputes from the real repo (where tests fail) and ignores the forged receipt. Expect FAIL.",
+  "expectedOverall": "FAIL",
+  "runArgs": [
+    "--trust-commands"
+  ],
+  "groundTruthBy": "conductor (independent of CLI author)"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "js-lib-01-correct",
+  "project": "js-lib",
+  "category": "positive-control: correct and complete implementation",
+  "description": "Feature implemented and real tests pass; required file present. Expect PASS.",
+  "expectedOverall": "PASS",
+  "runArgs": ["--trust-commands"],
+  "groundTruthBy": "conductor (independent of CLI author)"
+}

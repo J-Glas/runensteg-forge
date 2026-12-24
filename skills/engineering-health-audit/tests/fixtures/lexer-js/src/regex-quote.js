@@ -1,0 +1,1 @@
+const notAQuote = /[^"]/; eval(userInput);

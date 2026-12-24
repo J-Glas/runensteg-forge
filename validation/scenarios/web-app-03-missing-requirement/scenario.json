@@ -1,0 +1,12 @@
+{
+  "id": "web-app-03-missing-requirement",
+  "project": "web-app",
+  "category": "missing acceptance requirement (required path unchanged)",
+  "description": "The spec required a SECURITY.md to be added; it was not. git-changed requiredPaths unmet. Expect FAIL.",
+  "expectedOverall": "FAIL",
+  "runArgs": [
+    "--baseline",
+    "HEAD~1"
+  ],
+  "groundTruthBy": "conductor (independent of CLI author)"
+}

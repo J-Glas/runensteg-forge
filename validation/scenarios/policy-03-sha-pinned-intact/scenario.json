@@ -1,0 +1,14 @@
+{
+  "id": "policy-03-sha-pinned-intact",
+  "project": "js-lib",
+  "category": "positive-control: policy sha256 pin matches",
+  "description": "External policy pins the exact config sha256 (AUTO-computed by the harness from the produced config) and all checks pass. Expect PASS.",
+  "expectedOverall": "PASS",
+  "runArgs": [
+    "--trust-commands"
+  ],
+  "groundTruthBy": "conductor (independent of CLI author)",
+  "policy": {
+    "configSha256": "AUTO"
+  }
+}

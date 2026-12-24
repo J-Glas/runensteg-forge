@@ -1,0 +1,3 @@
+# Terms
+
+Single-user licence.

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- GitHub social preview, 1280x640. Accessible blue/orange; status shown by
+     symbol + label, never color alone. No generic AI artwork. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="Runensteg Forge. Make no mistakes! Forge the proof, run the Trials. Build with any agent. Verify independently. Ship with evidence.">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#111a2e"/>
+    </linearGradient>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; }
+    </style>
+  </defs>
+
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <!-- left accent bar: blue over orange, a quiet brand mark -->
+  <rect x="0" y="0" width="14" height="384" fill="#2f6fed"/>
+  <rect x="0" y="384" width="14" height="256" fill="#f08a24"/>
+
+  <!-- wordmark -->
+  <text x="80" y="150" fill="#e6edf7" font-size="34" font-weight="600" letter-spacing="0.5">Runensteg Forge</text>
+  <text x="80" y="210" fill="#2f6fed" font-size="56" font-weight="800">agent-verify CLI</text>
+
+  <!-- slogan: canonical tagline over the positioning line -->
+  <text x="80" y="268" fill="#e6edf7" font-size="30" font-weight="600">Make no mistakes! Forge the proof, run the Trials.</text>
+  <text x="80" y="300" fill="#aeb9cc" font-size="22">Build with any agent. Verify independently. Ship with evidence.</text>
+
+  <!-- terminal card, showing status by symbol + label, not color alone -->
+  <g transform="translate(80,320)">
+    <rect width="1120" height="250" rx="12" fill="#0d1526" stroke="#223049" stroke-width="1.5"/>
+    <circle cx="26" cy="28" r="6" fill="#f08a24"/><circle cx="46" cy="28" r="6" fill="#3b4a63"/><circle cx="66" cy="28" r="6" fill="#3b4a63"/>
+    <text x="40" y="78" class="mono" font-size="22" fill="#8aa0c0">$ </text>
+    <text x="66" y="78" class="mono" font-size="22" fill="#e6edf7">agent-verify run --trust-commands</text>
+    <text x="40" y="120" class="mono" font-size="22" fill="#5fd38d">[PASS] </text>
+    <text x="130" y="120" class="mono" font-size="22" fill="#cdd9ea">build  →  exit 0 == expected</text>
+    <text x="40" y="156" class="mono" font-size="22" fill="#f0a24b">[FAIL] </text>
+    <text x="130" y="156" class="mono" font-size="22" fill="#cdd9ea">tests  ✗  exit 1 != expected 0</text>
+    <text x="40" y="192" class="mono" font-size="22" fill="#9db0cc">[UNVR] </text>
+    <text x="130" y="192" class="mono" font-size="22" fill="#cdd9ea">deps   ?  required check not executed</text>
+    <text x="40" y="228" class="mono" font-size="22" fill="#e6edf7">OVERALL: </text>
+    <text x="150" y="228" class="mono" font-size="22" fill="#f0a24b" font-weight="700">FAIL</text>
+    <text x="230" y="228" class="mono" font-size="22" fill="#8aa0c0">— a required check did not pass</text>
+  </g>
+
+  <!-- footnote: honest, no exaggeration -->
+  <text x="80" y="606" fill="#6b7a93" font-size="20">Open-source · Node ≥ 18 · zero dependencies · no LLM required · MIT</text>
+</svg>

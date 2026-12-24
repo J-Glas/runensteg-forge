@@ -1,0 +1,11 @@
+{
+  "name": "eha-fixture-vuln-js",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "express": "4.19.2"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}

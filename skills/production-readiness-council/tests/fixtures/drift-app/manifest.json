@@ -1,0 +1,5 @@
+{
+  "manifest_version": 3,
+  "permissions": ["<all_urls>", "tabs"],
+  "host_permissions": ["*://*/*"]
+}

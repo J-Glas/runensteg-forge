@@ -1,0 +1,11 @@
+{
+  "id": "cli-tool-05-timeout",
+  "project": "cli-tool",
+  "category": "non-deterministic / hanging check (timeout)",
+  "description": "A command that sleeps beyond timeoutMs. Expect FAIL (timed out), never a hang or PASS.",
+  "expectedOverall": "FAIL",
+  "runArgs": [
+    "--trust-commands"
+  ],
+  "groundTruthBy": "conductor (independent of CLI author)"
+}

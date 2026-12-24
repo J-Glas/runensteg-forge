@@ -1,0 +1,9 @@
+{
+  "id": "web-app-01-correct",
+  "project": "web-app",
+  "category": "positive-control: required files present",
+  "description": "index.html present and non-empty; forbidden .env absent. Expect PASS.",
+  "expectedOverall": "PASS",
+  "runArgs": [],
+  "groundTruthBy": "conductor (independent of CLI author)"
+}

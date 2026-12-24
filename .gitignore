@@ -1,0 +1,33 @@
+# Secrets and credentials
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.snk
+*.keystore
+credentials*
+# Credential-ish names, but NOT inside test fixtures (those synthetic files are
+# tracked on purpose; the `*secret*` rule previously dropped a committed lexer
+# fixture from fresh checkouts — re-audit AV-19). The reproducibility gate in
+# tools/check-repo.mjs fails if any tracked-worthy file is ignored.
+*secret*
+!**/tests/fixtures/**
+!**/tests/**/*secret*
+
+# Local instance configuration (real values stay in the private overlay)
+*.local.json
+*.local.md
+config.json
+
+# Runtime state and logs
+*.log
+.tmp/
+.cache/
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

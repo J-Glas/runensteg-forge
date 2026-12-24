@@ -1,0 +1,11 @@
+{
+  "id": "cli-tool-07-sha-pinned-artifact",
+  "project": "cli-tool",
+  "category": "positive-control: artifact sha256 match",
+  "description": "Build produces a deterministic artifact whose sha256 is pinned in the config. Expect PASS.",
+  "expectedOverall": "PASS",
+  "runArgs": [
+    "--trust-commands"
+  ],
+  "groundTruthBy": "conductor (independent of CLI author)"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "drift-app",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "dependencies": { "mongodb-driver-legacy": "^1.0.0" }
+}

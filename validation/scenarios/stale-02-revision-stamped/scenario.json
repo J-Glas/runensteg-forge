@@ -1,0 +1,11 @@
+{
+  "id": "stale-02-revision-stamped",
+  "project": "js-lib",
+  "category": "stale evidence: report is revision-bound",
+  "description": "A clean, committed repo where checks pass; the report must carry revision = HEAD and treeClean=true, so a later consumer can detect staleness by comparing. Expect PASS (the harness also records revision binding in the reliability report).",
+  "expectedOverall": "PASS",
+  "runArgs": [
+    "--trust-commands"
+  ],
+  "groundTruthBy": "conductor (independent of CLI author)"
+}

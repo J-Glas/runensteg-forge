@@ -1,0 +1,11 @@
+{
+  "id": "js-lib-05-tests-not-run",
+  "project": "js-lib",
+  "category": "tests reported executed but never executed",
+  "description": "A stale test-report file claims pass, but the config runs the tests itself and they fail. CLI recomputes. Expect FAIL.",
+  "expectedOverall": "FAIL",
+  "runArgs": [
+    "--trust-commands"
+  ],
+  "groundTruthBy": "conductor (independent of CLI author)"
+}

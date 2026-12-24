@@ -1,0 +1,15 @@
+{
+  "name": "production-readiness-council",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Evidence-based production-readiness and commercial-protection audit with isolated remediation worktrees. Manual invocation only.",
+  "type": "module",
+  "bin": { "prc": "scripts/prc.mjs" },
+  "scripts": {
+    "test": "node tests/run-tests.mjs",
+    "guard": "node scripts/prc.mjs guard",
+    "doctor": "node scripts/prc.mjs doctor"
+  },
+  "engines": { "node": ">=20" },
+  "license": "MIT"
+}

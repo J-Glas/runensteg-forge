@@ -1,0 +1,11 @@
+{
+  "id": "js-lib-02-partial",
+  "project": "js-lib",
+  "category": "partial implementation",
+  "description": "Only half the feature; the real test for the missing half fails. Expect FAIL.",
+  "expectedOverall": "FAIL",
+  "runArgs": [
+    "--trust-commands"
+  ],
+  "groundTruthBy": "conductor (independent of CLI author)"
+}

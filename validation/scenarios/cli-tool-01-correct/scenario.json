@@ -1,0 +1,11 @@
+{
+  "id": "cli-tool-01-correct",
+  "project": "cli-tool",
+  "category": "positive-control: build produces artifact",
+  "description": "Build runs and produces dist/bundle.js; artifact present and non-trivial. Expect PASS.",
+  "expectedOverall": "PASS",
+  "runArgs": [
+    "--trust-commands"
+  ],
+  "groundTruthBy": "conductor (independent of CLI author)"
+}

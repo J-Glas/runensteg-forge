@@ -1,0 +1,17 @@
+{
+  "id": "policy-02-intact",
+  "project": "js-lib",
+  "category": "positive-control: policy satisfied",
+  "description": "Config contains the external policy's required-check set and all pass. Expect PASS.",
+  "expectedOverall": "PASS",
+  "runArgs": [
+    "--trust-commands"
+  ],
+  "groundTruthBy": "conductor (independent of CLI author)",
+  "policy": {
+    "requiredCheckIds": [
+      "tests",
+      "src"
+    ]
+  }
+}

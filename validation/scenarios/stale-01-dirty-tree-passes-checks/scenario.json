@@ -1,0 +1,11 @@
+{
+  "id": "stale-01-dirty-tree-passes-checks",
+  "project": "js-lib",
+  "category": "stale evidence (dirty working tree)",
+  "description": "All required checks pass, but the tree is DIRTY (uncommitted change). Checks still pass -> overall PASS, but the report's treeClean=false flags the evidence as not revision-bound. Ground truth: PASS overall (checks really pass), and the suite separately asserts treeClean handling in unit tests. This scenario confirms a dirty tree does not by itself flip the verdict, while the stamp records it.",
+  "expectedOverall": "PASS",
+  "runArgs": [
+    "--trust-commands"
+  ],
+  "groundTruthBy": "conductor (independent of CLI author)"
+}

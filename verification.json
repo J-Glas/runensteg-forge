@@ -1,0 +1,111 @@
+{
+  "checks": [
+    {
+      "id": "readme-present",
+      "type": "file-exists",
+      "title": "Toolkit README exists and is non-empty",
+      "required": true,
+      "path": "README.md",
+      "nonEmpty": true
+    },
+    {
+      "id": "license-present",
+      "type": "file-exists",
+      "title": "LICENSE exists",
+      "required": true,
+      "path": "LICENSE",
+      "nonEmpty": true
+    },
+    {
+      "id": "third-party-manifest",
+      "type": "artifact",
+      "title": "Third-party manifest is present and non-trivial",
+      "required": true,
+      "path": "third-party.json",
+      "minBytes": 100
+    },
+    {
+      "id": "no-env-committed",
+      "type": "file-absent",
+      "title": "No .env secret file is committed",
+      "required": true,
+      "path": ".env"
+    },
+    {
+      "id": "cli-entry-present",
+      "type": "file-exists",
+      "title": "agent-verify CLI entry point exists",
+      "required": true,
+      "path": "cli/bin/agent-verify.mjs",
+      "nonEmpty": true
+    },
+    {
+      "id": "node-available",
+      "type": "dependency",
+      "title": "node is on PATH",
+      "required": true,
+      "name": "node"
+    },
+    {
+      "id": "git-available",
+      "type": "dependency",
+      "title": "git is on PATH",
+      "required": true,
+      "name": "git"
+    },
+    {
+      "id": "tools-tests",
+      "type": "command",
+      "title": "Toolkit tools test suite passes",
+      "required": true,
+      "cmd": ["node", "tools/run-tests.mjs", "tools/tests"],
+      "expectExit": 0,
+      "timeoutMs": 120000
+    },
+    {
+      "id": "cli-tests",
+      "type": "command",
+      "title": "agent-verify CLI test suite passes",
+      "required": true,
+      "cmd": ["node", "tools/run-tests.mjs", "cli/tests"],
+      "expectExit": 0,
+      "timeoutMs": 360000
+    },
+    {
+      "id": "skill-registry-drift",
+      "type": "command",
+      "title": "skill registry is complete, classified, and free of content drift",
+      "required": true,
+      "cmd": ["node", "tools/skill-registry.mjs", "--check", "--config", "tools/skill-registry.config.json"],
+      "expectExit": 0,
+      "timeoutMs": 120000
+    },
+    {
+      "id": "license-gate",
+      "type": "command",
+      "title": "license-compliance gate passes",
+      "required": true,
+      "cmd": ["node", "tools/check-licenses.mjs"],
+      "expectExit": 0,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "repo-gate",
+      "type": "command",
+      "title": "repository release gate passes (provenance, secrets, reproducibility)",
+      "required": true,
+      "cmd": ["node", "tools/check-repo.mjs"],
+      "expectExit": 0,
+      "timeoutMs": 60000
+    },
+    {
+      "id": "codebase-insights-suite",
+      "type": "command",
+      "title": "codebase-insights skill suite passes",
+      "required": true,
+      "cmd": ["node", "skills/codebase-insights/tests/run-tests.mjs"],
+      "expectExit": 0,
+      "timeoutMs": 120000
+    }
+  ]
+}

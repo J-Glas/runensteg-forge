@@ -1,0 +1,6 @@
+# The fixture projects contain synthetic credentials on purpose: they are the
+# acceptance test's positive controls. Keep them out of the secret scan of the skill
+# itself, while still scanning them when a fixture is audited directly.
+[allowlist]
+description = "synthetic secrets in acceptance fixtures"
+paths = ['''tests/fixtures/''']

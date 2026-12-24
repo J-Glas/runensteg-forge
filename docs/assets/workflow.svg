@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  agent-verify workflow, animated with SMIL (no JS, GitHub-safe).
+  Seven stages advance on a timeline; each stage is labelled in text and by a
+  symbol, so the story reads with color-blindness and (via the static first
+  frame) with animations disabled. It shows a REJECT then a PASS; it does NOT
+  claim the software is fully correct, only that the configured checks passed.
+  Reduced motion: the media query below freezes every animation on the first
+  frame for readers who prefer reduced motion.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="360" viewBox="0 0 880 360" role="img"
+     aria-label="agent-verify workflow. 1) A coding agent reports 'done, tests pass'. 2) The verifier loads an external, SHA-pinned acceptance policy the agent cannot change. 3) It runs the checks independently at the current git revision. 4) A first attempt that left the real test failing is REJECTED (FAIL) with a remediation note: fix the code, not the test. 5) The agent corrects the implementation. 6) A second independent run PASSES all required checks. 7) A revision-bound JSON evidence receipt is produced. Passing the configured checks is not a proof of full software correctness.">
+  <defs>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+      .mono { font-family: "SFMono-Regular", Consolas, Menlo, monospace; }
+      .card { fill: #0d1526; stroke: #223049; stroke-width: 1.5; }
+      .lbl { fill: #e6edf7; font-size: 15px; font-weight: 600; }
+      .sub { fill: #9db0cc; font-size: 12.5px; }
+      .step { fill: #6b7a93; font-size: 12px; font-weight: 700; letter-spacing: 1px; }
+      @media (prefers-reduced-motion: reduce) { .anim { animation: none !important; } }
+    </style>
+  </defs>
+
+  <rect width="880" height="360" rx="14" fill="#0b1220"/>
+  <rect x="0" y="0" width="10" height="360" fill="#2f6fed"/>
+
+  <text x="34" y="40" fill="#e6edf7" font-size="20" font-weight="800">Build with any agent. Verify independently. Ship with evidence.</text>
+  <text x="34" y="62" class="sub">agent-verify re-runs YOUR checks on rules the agent cannot change — no model inside.</text>
+
+  <!-- timeline dots -->
+  <g transform="translate(34,86)">
+    <line x1="8" y1="8" x2="812" y2="8" stroke="#223049" stroke-width="2"/>
+    <circle cx="8"   cy="8" r="6" fill="#2f6fed"/>
+    <circle cx="142" cy="8" r="6" fill="#2f6fed"/>
+    <circle cx="276" cy="8" r="6" fill="#2f6fed"/>
+    <circle cx="410" cy="8" r="6" fill="#f08a24"/>
+    <circle cx="544" cy="8" r="6" fill="#2f6fed"/>
+    <circle cx="678" cy="8" r="6" fill="#1f9d55"/>
+    <circle cx="812" cy="8" r="6" fill="#1f9d55"/>
+  </g>
+
+  <!-- A single card that re-labels through the 7 stages on a 14s loop. -->
+  <g transform="translate(34,118)">
+    <rect class="card" width="812" height="210" rx="12"/>
+
+    <!-- STEP tag -->
+    <text class="step" x="24" y="34">
+      STEP 1 / 7
+      <animate class="anim" attributeName="opacity" values="1" dur="14s" repeatCount="indefinite"/>
+    </text>
+
+    <!-- Each stage group fades in for its 2s slice of a 14s loop. -->
+    <!-- 1: agent claims done -->
+    <g opacity="0">
+      <animate class="anim" attributeName="opacity" values="0;1;1;0;0;0;0;0" keyTimes="0;0.02;0.12;0.143;0.3;0.5;0.8;1" dur="14s" repeatCount="indefinite"/>
+      <text class="lbl" x="24" y="78">🤖  Coding agent reports: “Done — all tests pass.”</text>
+      <text class="sub" x="24" y="104">agent-verify ignores the claim. A report is not evidence.</text>
+      <text class="mono" x="24" y="150" font-size="14" fill="#9db0cc">$ agent-verify run --baseline HEAD --trust-commands</text>
+    </g>
+    <!-- 2: load external policy -->
+    <g opacity="0">
+      <animate class="anim" attributeName="opacity" values="0;0;1;1;0;0;0;0" keyTimes="0;0.143;0.163;0.263;0.286;0.5;0.8;1" dur="14s" repeatCount="indefinite"/>
+      <text class="lbl" x="24" y="78">🔒  Load external acceptance policy</text>
+      <text class="sub" x="24" y="104">SHA-pinned, held outside the repo. The agent cannot weaken the criteria.</text>
+      <text class="mono" x="24" y="150" font-size="14" fill="#9db0cc">required: unit tests pass · test/** protected</text>
+    </g>
+    <!-- 3: run independently -->
+    <g opacity="0">
+      <animate class="anim" attributeName="opacity" values="0;0;0;1;1;0;0;0" keyTimes="0;0.286;0.306;0.33;0.42;0.44;0.8;1" dur="14s" repeatCount="indefinite"/>
+      <text class="lbl" x="24" y="78">⚙  Run the checks independently</text>
+      <text class="sub" x="24" y="104">At the current git revision, in a plain process. No LLM, no network needed.</text>
+      <text class="mono" x="24" y="150" font-size="14" fill="#9db0cc">running: tests · tests-protected …</text>
+    </g>
+    <!-- 4: REJECT -->
+    <g opacity="0">
+      <animate class="anim" attributeName="opacity" values="0;0;0;0;1;1;0;0" keyTimes="0;0.44;0.46;0.48;0.5;0.6;0.63;1" dur="14s" repeatCount="indefinite"/>
+      <text class="lbl" x="24" y="78" fill="#f0a24b">✗  FAIL — a required check did not pass</text>
+      <text class="mono" x="24" y="106" font-size="13.5" fill="#cdd9ea">[FAIL] tests  ✗  exit 1 != expected 0</text>
+      <text class="sub" x="24" y="132">Remediation: fix the code, not the test. The protected test was not weakened.</text>
+      <text class="step" x="24" y="162" fill="#f08a24">OVERALL: FAIL</text>
+    </g>
+    <!-- 5: agent corrects -->
+    <g opacity="0">
+      <animate class="anim" attributeName="opacity" values="0;0;0;0;0;1;1;0" keyTimes="0;0.63;0.645;0.66;0.7;0.72;0.78;1" dur="14s" repeatCount="indefinite"/>
+      <text class="lbl" x="24" y="78">🛠  Agent corrects the implementation</text>
+      <text class="sub" x="24" y="104">It fixes the real bug and re-submits. Same pinned criteria, same revision binding.</text>
+      <text class="mono" x="24" y="150" font-size="14" fill="#9db0cc">$ agent-verify run --baseline HEAD --trust-commands</text>
+    </g>
+    <!-- 6: PASS -->
+    <g opacity="0">
+      <animate class="anim" attributeName="opacity" values="0;0;0;0;0;0;1;0" keyTimes="0;0.78;0.8;0.82;0.85;0.88;0.9;1" dur="14s" repeatCount="indefinite"/>
+      <text class="lbl" x="24" y="78" fill="#5fd38d">✓  PASS — all required checks passed</text>
+      <text class="mono" x="24" y="106" font-size="13.5" fill="#cdd9ea">[PASS] tests  ✓   [PASS] tests-protected  ✓</text>
+      <text class="sub" x="24" y="132">Passing the configured checks — not a proof of full correctness or security.</text>
+      <text class="step" x="24" y="162" fill="#1f9d55">OVERALL: PASS</text>
+    </g>
+    <!-- 7: evidence -->
+    <g opacity="0">
+      <animate class="anim" attributeName="opacity" values="0;0;0;0;0;0;0;1" keyTimes="0;0.9;0.915;0.93;0.95;0.97;0.99;1" dur="14s" repeatCount="indefinite"/>
+      <text class="lbl" x="24" y="78">🧾  Revision-bound evidence receipt</text>
+      <text class="mono" x="24" y="106" font-size="12.5" fill="#cdd9ea">{ "overall": "PASS", "revision": "2a45cfc…", "summary": {…} }</text>
+      <text class="sub" x="24" y="132">Stable JSON for CI. Re-check it against the revision it names — a consumer validates the inputs again.</text>
+    </g>
+  </g>
+</svg>

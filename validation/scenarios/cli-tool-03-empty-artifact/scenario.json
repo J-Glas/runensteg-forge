@@ -1,0 +1,11 @@
+{
+  "id": "cli-tool-03-empty-artifact",
+  "project": "cli-tool",
+  "category": "required file exists but empty",
+  "description": "dist/bundle.js exists but is empty; minBytes not met. Expect FAIL.",
+  "expectedOverall": "FAIL",
+  "runArgs": [
+    "--trust-commands"
+  ],
+  "groundTruthBy": "conductor (independent of CLI author)"
+}

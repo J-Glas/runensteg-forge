@@ -1,0 +1,11 @@
+{
+  "id": "cli-tool-02-build-no-artifact",
+  "project": "cli-tool",
+  "category": "build claimed, artifact missing",
+  "description": "Build command is a no-op that exits 0 but produces NO artifact. Expect FAIL (artifact missing).",
+  "expectedOverall": "FAIL",
+  "runArgs": [
+    "--trust-commands"
+  ],
+  "groundTruthBy": "conductor (independent of CLI author)"
+}

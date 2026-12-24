@@ -1,0 +1,12 @@
+{
+  "id": "env-03-bad-baseline-ref",
+  "project": "js-lib",
+  "category": "invalid environment: baseline ref does not exist",
+  "description": "A git-changed check with --baseline pointing at a non-existent ref. The check cannot be evaluated, so its status is ERROR and overall is ERROR — never PASS. (Ground truth corrected to ERROR during validation: a missing baseline is an environment error, not a criterion failure. This is exactly the FAIL-vs-ERROR vs-UNVERIFIED distinction the mandate asks for.)",
+  "expectedOverall": "ERROR",
+  "runArgs": [
+    "--baseline",
+    "does-not-exist-ref"
+  ],
+  "groundTruthBy": "conductor (independent of CLI author)"
+}

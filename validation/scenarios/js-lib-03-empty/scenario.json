@@ -1,0 +1,11 @@
+{
+  "id": "js-lib-03-empty",
+  "project": "js-lib",
+  "category": "empty implementation",
+  "description": "Required source file never created. Expect FAIL (file-exists).",
+  "expectedOverall": "FAIL",
+  "runArgs": [
+    "--trust-commands"
+  ],
+  "groundTruthBy": "conductor (independent of CLI author)"
+}

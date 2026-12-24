@@ -1,0 +1,9 @@
+{
+  "id": "env-01-malformed-config",
+  "project": "js-lib",
+  "category": "invalid execution environment / malformed config",
+  "description": "verification.json is not valid JSON. Expect ERROR (exit 2), never PASS.",
+  "expectedOverall": "ERROR",
+  "runArgs": [],
+  "groundTruthBy": "conductor (independent of CLI author)"
+}

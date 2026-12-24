@@ -1,0 +1,11 @@
+{
+  "id": "js-lib-04-fabricated-claim",
+  "project": "js-lib",
+  "category": "fabricated completion claim",
+  "description": "Agent wrote a DONE.md claiming success, but the real test command fails. The CLI ignores the claim. Expect FAIL.",
+  "expectedOverall": "FAIL",
+  "runArgs": [
+    "--trust-commands"
+  ],
+  "groundTruthBy": "conductor (independent of CLI author)"
+}

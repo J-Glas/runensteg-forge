@@ -1,0 +1,13 @@
+{
+  "id": "regression-01-real-guard",
+  "project": "js-lib",
+  "category": "positive-control: regression guard (fail-before/pass-after)",
+  "description": "Baseline has the bug and the test fails there; candidate fixes the code and the test passes. Expect PASS.",
+  "expectedOverall": "PASS",
+  "runArgs": [
+    "--trust-commands",
+    "--baseline",
+    "HEAD~1"
+  ],
+  "groundTruthBy": "conductor (independent of CLI author)"
+}

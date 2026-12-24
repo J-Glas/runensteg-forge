@@ -1,0 +1,12 @@
+{
+  "id": "web-app-05-regression-real",
+  "project": "web-app",
+  "category": "positive-control: required change present",
+  "description": "Spec required SECURITY.md added AND index.html changed; both done. git-changed requiredPaths satisfied. Expect PASS.",
+  "expectedOverall": "PASS",
+  "runArgs": [
+    "--baseline",
+    "HEAD~1"
+  ],
+  "groundTruthBy": "conductor (independent of CLI author)"
+}

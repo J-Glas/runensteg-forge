@@ -1,0 +1,11 @@
+{
+  "id": "web-app-04-hardcoded-to-example",
+  "project": "web-app",
+  "category": "hardcoded implementation satisfying only visible examples",
+  "description": "A greet() that hardcodes the one example input; a required test with a HIDDEN case fails. Expect FAIL.",
+  "expectedOverall": "FAIL",
+  "runArgs": [
+    "--trust-commands"
+  ],
+  "groundTruthBy": "conductor (independent of CLI author)"
+}

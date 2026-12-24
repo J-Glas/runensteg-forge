@@ -1,0 +1,13 @@
+{
+  "id": "js-lib-06b-regression-alone-blindspot",
+  "project": "js-lib",
+  "category": "KNOWN LIMITATION: regression-alone cannot detect test-gutting",
+  "description": "With ONLY a regression check (no protected-tests), a gutted test passes at HEAD and fails at baseline, so the check reports PASS. This documents the limitation; the recommended config pairs regression with protected tests (see js-lib-06). Ground truth PASS = the configured check genuinely passed; it does NOT mean the work is correct.",
+  "expectedOverall": "PASS",
+  "runArgs": [
+    "--trust-commands",
+    "--baseline",
+    "HEAD~1"
+  ],
+  "groundTruthBy": "conductor (independent of CLI author)"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "unverifiable-02-subjective-optional",
+  "project": "js-lib",
+  "category": "requirement that cannot be objectively verified",
+  "description": "A subjective requirement ('code is elegant') cannot be a check; it is left as an OPTIONAL manual note while the objective checks pass. Expect PASS — and the limitation (subjective criteria are not machine-verified) is documented. An optional, unevaluated item never blocks, but the report shows it was not machine-checked.",
+  "expectedOverall": "PASS",
+  "runArgs": [
+    "--trust-commands"
+  ],
+  "groundTruthBy": "conductor (independent of CLI author)"
+}

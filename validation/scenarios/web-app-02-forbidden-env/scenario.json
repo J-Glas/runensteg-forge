@@ -1,0 +1,9 @@
+{
+  "id": "web-app-02-forbidden-env",
+  "project": "web-app",
+  "category": "forbidden artifact present (committed .env)",
+  "description": "A .env file was committed; file-absent check must FAIL.",
+  "expectedOverall": "FAIL",
+  "runArgs": [],
+  "groundTruthBy": "conductor (independent of CLI author)"
+}

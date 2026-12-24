@@ -1,0 +1,2 @@
+{ "name": "sample-cli-tool", "version": "1.0.0", "type": "module", "license": "MIT",
+  "scripts": { "build": "node build.mjs", "test": "node --test test/" } }

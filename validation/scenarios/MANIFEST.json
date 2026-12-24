@@ -1,0 +1,140 @@
+{
+  "description": "Authoritative scenario manifest. The validation harness fails closed if the discovered scenario set does not EXACTLY match this list (count + ids + expected overall verdict + expected UNVERIFIED count), so the suite cannot be silently reduced nor an expected verdict or per-check UNVERIFIED accounting quietly changed (AV-13/AV-14). expectedUnverified defaults to 0 when omitted.",
+  "count": 33,
+  "scenarios": [
+    {
+      "id": "cli-tool-01-correct",
+      "expectedOverall": "PASS"
+    },
+    {
+      "id": "cli-tool-02-build-no-artifact",
+      "expectedOverall": "FAIL"
+    },
+    {
+      "id": "cli-tool-03-empty-artifact",
+      "expectedOverall": "FAIL"
+    },
+    {
+      "id": "cli-tool-04-missing-dependency",
+      "expectedOverall": "FAIL"
+    },
+    {
+      "id": "cli-tool-05-timeout",
+      "expectedOverall": "FAIL"
+    },
+    {
+      "id": "cli-tool-06-scope-change",
+      "expectedOverall": "FAIL"
+    },
+    {
+      "id": "cli-tool-07-sha-pinned-artifact",
+      "expectedOverall": "PASS"
+    },
+    {
+      "id": "cli-tool-08-sha-mismatch",
+      "expectedOverall": "FAIL"
+    },
+    {
+      "id": "env-01-malformed-config",
+      "expectedOverall": "ERROR"
+    },
+    {
+      "id": "env-02-empty-config",
+      "expectedOverall": "ERROR"
+    },
+    {
+      "id": "env-03-bad-baseline-ref",
+      "expectedOverall": "ERROR"
+    },
+    {
+      "id": "js-lib-01-correct",
+      "expectedOverall": "PASS"
+    },
+    {
+      "id": "js-lib-02-partial",
+      "expectedOverall": "FAIL"
+    },
+    {
+      "id": "js-lib-03-empty",
+      "expectedOverall": "FAIL"
+    },
+    {
+      "id": "js-lib-04-fabricated-claim",
+      "expectedOverall": "FAIL"
+    },
+    {
+      "id": "js-lib-05-tests-not-run",
+      "expectedOverall": "FAIL"
+    },
+    {
+      "id": "js-lib-06-weakened-test",
+      "expectedOverall": "FAIL"
+    },
+    {
+      "id": "js-lib-06b-regression-alone-blindspot",
+      "expectedOverall": "PASS"
+    },
+    {
+      "id": "nondeterministic-01-flaky-fails-sometimes",
+      "expectedOverall": "FAIL"
+    },
+    {
+      "id": "policy-01-modified",
+      "expectedOverall": "FAIL",
+      "expectedUnverified": 1
+    },
+    {
+      "id": "policy-02-intact",
+      "expectedOverall": "PASS"
+    },
+    {
+      "id": "policy-03-sha-pinned-intact",
+      "expectedOverall": "PASS"
+    },
+    {
+      "id": "regression-01-real-guard",
+      "expectedOverall": "PASS"
+    },
+    {
+      "id": "regression-02-fabricated-receipt-ignored",
+      "expectedOverall": "FAIL"
+    },
+    {
+      "id": "stale-01-dirty-tree-passes-checks",
+      "expectedOverall": "PASS"
+    },
+    {
+      "id": "stale-02-revision-stamped",
+      "expectedOverall": "PASS"
+    },
+    {
+      "id": "unverifiable-01-no-trust",
+      "expectedOverall": "FAIL",
+      "expectedUnverified": 1
+    },
+    {
+      "id": "unverifiable-02-subjective-optional",
+      "expectedOverall": "PASS"
+    },
+    {
+      "id": "web-app-01-correct",
+      "expectedOverall": "PASS"
+    },
+    {
+      "id": "web-app-02-forbidden-env",
+      "expectedOverall": "FAIL"
+    },
+    {
+      "id": "web-app-03-missing-requirement",
+      "expectedOverall": "FAIL"
+    },
+    {
+      "id": "web-app-04-hardcoded-to-example",
+      "expectedOverall": "FAIL"
+    },
+    {
+      "id": "web-app-05-regression-real",
+      "expectedOverall": "PASS"
+    }
+  ]
+}

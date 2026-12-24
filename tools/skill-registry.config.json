@@ -1,0 +1,21 @@
+{
+  "description": "Classification of the exported first-party skills for the skill registry drift gate. Explicit entries only; every exported skill is listed so --check never reports an unclassified skill.",
+  "explicit": {
+    "ai-council": "GLOBAL_OPTIONAL_SKILL",
+    "autonomous-excellence-sprint": "MANUAL_ONLY_WORKFLOW",
+    "brand-naming-clearance": "AUTOMATIC_TASK_SPECIFIC_SKILL",
+    "codebase-insights": "AUTOMATIC_TASK_SPECIFIC_SKILL",
+    "codeguard": "GLOBAL_MANDATORY_POLICY",
+    "engineering-health-audit": "AUTOMATIC_TASK_SPECIFIC_SKILL",
+    "git-publish-council": "AUTOMATIC_TASK_SPECIFIC_SKILL",
+    "git-worktree-integration": "AUTOMATIC_TASK_SPECIFIC_SKILL",
+    "independent-verification": "GLOBAL_OPTIONAL_SKILL",
+    "legal-compliance": "AUTOMATIC_TASK_SPECIFIC_SKILL",
+    "product-discovery": "AUTOMATIC_TASK_SPECIFIC_SKILL",
+    "product-engineering": "GLOBAL_OPTIONAL_SKILL",
+    "production-readiness-council": "MANUAL_ONLY_WORKFLOW",
+    "project-bootstrap": "AUTOMATIC_TASK_SPECIFIC_SKILL",
+    "software-quality": "AUTOMATIC_TASK_SPECIFIC_SKILL"
+  },
+  "prefixes": []
+}

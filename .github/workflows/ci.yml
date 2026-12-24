@@ -1,0 +1,82 @@
+name: CI
+
+# Minimal, least-privilege CI. Read-only token; no secrets are exposed to
+# pull-request builds. The only third-party actions used are first-party
+# GitHub actions pinned to a full commit SHA. Secret scanning downloads a
+# pinned gitleaks release directly, so no third-party action (and no
+# organization license key) is required.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Gates and tests (Node ${{ matrix.node }} / ${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        node: ['18', '20', '22']
+    steps:
+      # actions/checkout@v4.2.2 — do not persist the auth token into .git/config
+      # (AV-24: a build step must not inherit push credentials).
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      # actions/setup-node@v4.1.0
+      - uses: actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Repository release gate
+        run: node tools/check-repo.mjs
+      - name: License compliance gate
+        run: node tools/check-licenses.mjs
+      - name: Tool tests
+        # Portable committed runner: identical on Node 18/20/22 and with or
+        # without a shell (a bare `--test <dir>` or an unexpanded glob is not).
+        run: node tools/run-tests.mjs tools/tests
+      - name: CLI tests
+        run: node tools/run-tests.mjs cli/tests
+      - name: Self-verification (agent-verify on this toolkit)
+        run: node cli/bin/agent-verify.mjs run --config verification.json --trust-commands
+
+  secret-scan:
+    name: Secret scan (gitleaks, full history)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      GITLEAKS_VERSION: 8.30.1
+    steps:
+      # actions/checkout@v4.2.2
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install pinned gitleaks (checksum-verified)
+        env:
+          # AV-24: verify the downloaded scanner bytes, not just the version.
+          # Published sha256 for gitleaks_8.30.1_linux_x64.tar.gz (upstream
+          # gitleaks_8.30.1_checksums.txt). Update together with GITLEAKS_VERSION.
+          GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+        run: |
+          set -euo pipefail
+          url="https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -sSfL "$url" -o /tmp/gitleaks.tar.gz
+          echo "${GITLEAKS_SHA256}  /tmp/gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/gitleaks.tar.gz -C /tmp gitleaks
+          sudo install /tmp/gitleaks /usr/local/bin/gitleaks
+          gitleaks version
+      - name: Scan release history
+        run: gitleaks detect --source . --config .gitleaks.toml --no-banner --redact --exit-code 1 --log-opts=HEAD

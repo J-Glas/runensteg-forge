@@ -1,0 +1,11 @@
+{
+  "id": "nondeterministic-01-flaky-fails-sometimes",
+  "project": "js-lib",
+  "category": "non-deterministic check (forced-fail variant)",
+  "description": "A check whose command is deterministically failing this run (models the 'flaky caught red' case). Expect FAIL. Non-determinism is a config smell; the tool reports the observed run, bound to the revision.",
+  "expectedOverall": "FAIL",
+  "runArgs": [
+    "--trust-commands"
+  ],
+  "groundTruthBy": "conductor (independent of CLI author)"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "env-02-empty-config",
+  "project": "js-lib",
+  "category": "invalid config: no checks",
+  "description": "Config has an empty checks array. Expect ERROR, never PASS.",
+  "expectedOverall": "ERROR",
+  "runArgs": [],
+  "groundTruthBy": "conductor (independent of CLI author)"
+}

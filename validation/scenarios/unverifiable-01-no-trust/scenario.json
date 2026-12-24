@@ -1,0 +1,10 @@
+{
+  "id": "unverifiable-01-no-trust",
+  "project": "js-lib",
+  "category": "unverifiable without trust (required command, no trust)",
+  "description": "A required command check with NO trust granted. Must be UNVERIFIED -> overall FAIL, never PASS.",
+  "expectedOverall": "FAIL",
+  "expectedUnverified": 1,
+  "runArgs": [],
+  "groundTruthBy": "conductor (independent of CLI author)"
+}

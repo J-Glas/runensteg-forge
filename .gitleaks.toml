@@ -1,0 +1,29 @@
+# Gitleaks configuration for Runensteg Forge (agentic engineering toolkit).
+#
+# Purpose: keep secret scanning meaningful in CI. The only matches in this
+# repository are SYNTHETIC, fake-by-construction fixtures inside the test
+# suites of secret-detection skills and of the agent-verify CLI. Those tests
+# exist precisely to prove the tooling flags secret shapes, so their fixtures
+# must stay. Every suppression below is path-scoped and reviewed; there is no
+# blanket rule. A new finding OUTSIDE these paths fails CI.
+#
+# Verified 2026-12-18: each allowlisted hit resolves to a documented synthetic
+# literal, not a real credential. See docs/PROVENANCE-INVENTORY.md.
+
+title = "runensteg-forge"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Synthetic secret-shaped fixtures in test suites (reviewed 2026-12-18; fake values, not credentials)"
+paths = [
+  # Secret-detection skill test suites and their fixtures.
+  '''skills/engineering-health-audit/tests/.*''',
+  '''skills/git-publish-council/tests/.*''',
+  '''skills/production-readiness-council/tests/.*''',
+  # CodeGuard rule documents quote vulnerable patterns as teaching examples.
+  '''skills/codeguard/rules/.*''',
+  # agent-verify redaction / env-isolation tests use fake token shapes.
+  '''cli/tests/.*''',
+]
