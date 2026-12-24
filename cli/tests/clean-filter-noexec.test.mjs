@@ -15,7 +15,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { writeFileSync, chmodSync, existsSync, mkdtempSync, mkdirSync, rmSync } from "node:fs";
+import { writeFileSync, readFileSync, chmodSync, existsSync, mkdtempSync, mkdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
@@ -272,7 +272,11 @@ test("D-1: with --trust-commands the submodule filter DOES run (operator opted i
   try {
     const { subAbs, subsrc: src } = makeSubmoduleFilteredRepo(dir, art);
     subsrc = src;
-    writeFile(dir, "sub/s.txt", "two changed\n");
+    const orig = readFileSync(join(dir, "sub/s.txt"), "utf8");
+    const next = orig.replace("one", "two");
+    assert.notEqual(next, orig, "fixture must mutate sub/s.txt");
+    assert.equal(Buffer.byteLength(next), Buffer.byteLength(orig), "preserve exact byte length so git status invokes clean filter");
+    writeFile(dir, "sub/s.txt", next);
     const out = await runFixture(dir, { trustCommands: true });
     let filter = "(unreadable)", autocrlf = "(unreadable)";
     try { filter = git(subAbs, "config", "--get", "filter.subf.clean").trim(); } catch { /* diagnostics only */ }
