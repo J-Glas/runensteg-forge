@@ -30,19 +30,40 @@ const SCENARIO_WITH_UV = ["policy-01-modified", "unverifiable-01-no-trust"];
 
 function runHarnessJson(repoDir) {
   const harness = path.join(repoDir, "validation", "run-validation.mjs");
-  let stdout = "", code = 0;
+  let stdout = "", stderr = "", code = 0;
   try {
-    stdout = execFileSync(process.execPath, [harness, "--json"], { cwd: repoDir, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], maxBuffer: 32 * 1024 * 1024 });
+    stdout = execFileSync(process.execPath, [harness, "--json"], { cwd: repoDir, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], maxBuffer: 32 * 1024 * 1024 });
   } catch (e) {
     stdout = e.stdout ? e.stdout.toString() : "";
+    stderr = e.stderr ? e.stderr.toString() : "";
     code = typeof e.status === "number" ? e.status : 1;
   }
-  return { code, data: JSON.parse(stdout) };
+  let data = null, parseError = null;
+  try { data = JSON.parse(stdout); } catch (e) { parseError = e.message; }
+  return { code, data, stderr, parseError };
+}
+
+function harnessFailureDetails({ data, stderr, parseError }) {
+  const lines = [];
+  if (parseError) lines.push(`JSON parse error: ${parseError}`);
+  const failed = Array.isArray(data?.scenarios)
+    ? data.scenarios.filter((r) => !r.ok || r.overallOk === false || r.summaryConsistent === false || r.actualUnverified !== r.expectedUnverified)
+    : [];
+  for (const r of failed.slice(0, 20)) {
+    const setup = r.setupError ? ` setupError=${r.setupError}` : "";
+    lines.push(`${r.id}: expected=${r.expected} got=${r.got} exit=${r.exitCode} uv=${r.actualUnverified}/${r.expectedUnverified}${setup}`);
+  }
+  if (failed.length > 20) lines.push(`... ${failed.length - 20} more failed scenarios`);
+  for (const line of stderr.trim().split(/\r?\n/).filter(Boolean).slice(-20)) {
+    lines.push(`stderr: ${line.slice(0, 500)}`);
+  }
+  return lines.join("\n") || "no harness diagnostic output";
 }
 
 test("AV-14: harness populates per-row UNVERIFIED accounting and does not overstate", () => {
-  const { code, data } = runHarnessJson(REPO);
-  assert.equal(code, 0, "the committed suite must be green");
+  const result = runHarnessJson(REPO);
+  assert.equal(result.code, 0, `the committed suite must be green\n${harnessFailureDetails(result)}`);
+  const { data } = result;
 
   // 1. UNVERIFIED accounting is live, not a dead zero.
   const total = data.scenarios.length;

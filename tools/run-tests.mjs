@@ -36,7 +36,7 @@ if (files.length === 0) { console.error(`no *.test.mjs under: ${dirs.join(", ")}
 files.sort();
 
 let failed = 0;
-const stream = run({ files, concurrency: true });
+const stream = run({ files, concurrency: 2 });
 stream.on("test:fail", () => { failed++; });
 stream.compose(new SpecReporter()).pipe(process.stdout);
 stream.on("close", () => { process.exit(failed > 0 ? 1 : 0); });
