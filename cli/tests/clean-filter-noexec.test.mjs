@@ -270,10 +270,14 @@ test("D-1: with --trust-commands the submodule filter DOES run (operator opted i
   const art = mkdtempSync(join(tmpdir(), "av-subf-art-"));
   let subsrc;
   try {
-    ({ subsrc } = makeSubmoduleFilteredRepo(dir, art));
-    writeFile(dir, "sub/s.txt", "two\n");
-    await runFixture(dir, { trustCommands: true });
+    const { subAbs, subsrc: src } = makeSubmoduleFilteredRepo(dir, art);
+    subsrc = src;
+    writeFile(dir, "sub/s.txt", "two changed\n");
+    const out = await runFixture(dir, { trustCommands: true });
+    let filter = "(unreadable)", autocrlf = "(unreadable)";
+    try { filter = git(subAbs, "config", "--get", "filter.subf.clean").trim(); } catch { /* diagnostics only */ }
+    try { autocrlf = git(subAbs, "config", "--get", "core.autocrlf").trim(); } catch { /* diagnostics only */ }
     assert.equal(existsSync(join(art, "subfilter.marker")), true,
-      "with trust granted, the submodule's own filter machinery is allowed to run");
+      `with trust granted, the submodule's own filter machinery is allowed to run; overall=${out.overall}; check=${out.result?.checks?.[0]?.status}; evidence=${out.result?.checks?.[0]?.evidence}; hookExists=${existsSync(join(art, "subfilter.sh"))}; filter=${filter}; core.autocrlf=${autocrlf}`);
   } finally { cleanupAll(dir, art, subsrc); }
 });
