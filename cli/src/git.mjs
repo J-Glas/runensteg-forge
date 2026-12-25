@@ -101,11 +101,16 @@ async function filterOverrides(cwd) {
     { cwd, timeoutMs: 10_000, outputCap: 16 * 1024 * 1024 },
   );
   const overrides = [];
-  // exit 1 with no match is normal (no filters configured). Only a non-(0|1)
-  // exit or a spawn error is unexpected; in every case an unreadable config
-  // simply yields no discovered drivers, and we fall back to neutralising any
-  // driver NAME that still appears (none here) — safe, never fail-open.
-  if (res.spawnError == null && (res.exitCode === 0 || res.exitCode === 1) && !res.stdoutTruncated) {
+  if (res.spawnError != null) {
+    throw new Error(`git filter discovery failed: ${res.stderr.trim() || res.spawnError.message}`);
+  }
+  if (res.exitCode !== 0 && res.exitCode !== 1) {
+    throw new Error(`git filter discovery failed: ${res.stderr.trim() || "exit " + res.exitCode}`);
+  }
+  if (res.stdoutTruncated) {
+    throw new Error("git filter discovery output was truncated; refusing to run git without complete filter overrides");
+  }
+  {
     const driverKeys = new Set();
     // `git config -z --get-regexp` emits records separated by NUL; each record
     // is "<key>\n<value>". We only need the key (the driver name).
@@ -159,10 +164,14 @@ export async function isGitRepo(cwd) {
  * @returns {Promise<string|null>}
  */
 export async function headRevision(cwd) {
-  const res = await execArgv(await gitArgv(cwd, ["rev-parse", "HEAD"]), { cwd, timeoutMs: 10_000 });
-  if (res.spawnError != null || res.exitCode !== 0) return null;
-  const sha = res.stdout.trim();
-  return /^[0-9a-f]{40}$/.test(sha) ? sha : null;
+  try {
+    const res = await execArgv(await gitArgv(cwd, ["rev-parse", "HEAD"]), { cwd, timeoutMs: 10_000 });
+    if (res.spawnError != null || res.exitCode !== 0) return null;
+    const sha = res.stdout.trim();
+    return /^[0-9a-f]{40}$/.test(sha) ? sha : null;
+  } catch {
+    return null;
+  }
 }
 
 /**
@@ -174,7 +183,12 @@ export async function headRevision(cwd) {
  * @returns {Promise<boolean|null>}
  */
 export async function treeIsClean(cwd) {
-  const res = await execArgv(await gitArgv(cwd, ["status", "--porcelain", GIT_IGNORE_SUBMODULES]), { cwd, timeoutMs: 10_000 });
+  let res;
+  try {
+    res = await execArgv(await gitArgv(cwd, ["status", "--porcelain", GIT_IGNORE_SUBMODULES]), { cwd, timeoutMs: 10_000 });
+  } catch {
+    return null;
+  }
   if (res.spawnError != null || res.exitCode !== 0) return null;
   const porcelainClean = res.stdout.trim().length === 0;
   if (!porcelainClean) return false;
@@ -184,7 +198,12 @@ export async function treeIsClean(cwd) {
   // Independently verify tracked content against HEAD blob bytes; any mismatch
   // or any suppressing index flag means the tree is NOT clean. A verification
   // error (cannot determine) fails CLOSED to "not clean" (false).
-  const verified = await verifyTrackedMatchesHead(cwd);
+  let verified;
+  try {
+    verified = await verifyTrackedMatchesHead(cwd);
+  } catch {
+    return null;
+  }
   return verified.ok === true && verified.matches === true;
 }
 
@@ -198,9 +217,13 @@ export async function treeIsClean(cwd) {
  * @returns {Promise<boolean|null>} true if a tracked change exists, null if unknown
  */
 export async function hasTrackedChanges(cwd) {
-  const dig = await trackedStateDigest(cwd);
-  if (dig == null || dig.ok !== true) return null;
-  return dig.clean === false;
+  try {
+    const dig = await trackedStateDigest(cwd);
+    if (dig == null || dig.ok !== true) return null;
+    return dig.clean === false;
+  } catch {
+    return null;
+  }
 }
 
 /**
@@ -444,6 +467,14 @@ export async function verifyTrackedMatchesHead(cwd) {
  * @returns {Promise<{ok:boolean, clean?:boolean, digest?:string}>}
  */
 export async function trackedStateDigest(cwd) {
+  try {
+    return await trackedStateDigestUnsafe(cwd);
+  } catch {
+    return { ok: false };
+  }
+}
+
+async function trackedStateDigestUnsafe(cwd) {
   const listed = await listTrackedWithFlags(cwd);
   if (!listed.ok) return { ok: false };
   const h = createHash("sha256");
