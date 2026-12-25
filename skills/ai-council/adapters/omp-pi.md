@@ -1,37 +1,37 @@
-# Adapter: Oh My Pi & Pi Coding Agent — gemeinsame Infrastruktur
+# Adapter: Oh My Pi & Pi Coding Agent — shared infrastructure
 
-Dieser Adapter mappt die kanonischen Vibe-Komponenten auf die Äquivalente
-der Runtimes Oh My Pi (OMP, `can1357/oh-my-pi`) und Pi Coding Agent
-(`badlogic/pi-mono`), damit alle drei dieselbe kanonische Infrastruktur
-verwenden, ohne doppelte oder widersprüchliche Regeln.
+This adapter maps the canonical Vibe components to their equivalents in the
+Oh My Pi (OMP, `can1357/oh-my-pi`) and Pi Coding Agent (`badlogic/pi-mono`)
+runtimes so all three use the same canonical infrastructure without duplicate
+or contradictory rules.
 
-## Kanonische Zuordnung
+## Canonical mapping
 
-| Komponente | Vibe | Oh My Pi | Pi |
+| Component | Vibe | Oh My Pi | Pi |
 |---|---|---|---|
-| Gemeinsame Skills | `~/.agents/skills/` | `~/.agents/skills/` + `~/.omp/agent/skills/` | `~/.agents/skills/` |
+| Shared skills | `~/.agents/skills/` | `~/.agents/skills/` + `~/.omp/agent/skills/` | `~/.agents/skills/` |
 | AI Council | `.vibe/skills/ai-council/` | `~/.omp/agent/skills/ai-council` + `~/.omp/ai-engineering-framework/` | `~/.agents/skills/ai-council` |
-| Git-Governance | `references/git-governance-policy.md` (kanonisch) | `~/.omp/ai-engineering-framework/protocols/git-governance.md` | via ai-council-Policy |
-| Rollen-Registry | `references/expert-roles.md` | `core/registry.yaml` | via ai-council |
-| Level-Routing | SKILL.md (Level 0–3) | `core/routing.yaml` (L0–L3) | via ai-council |
-| Regeln | system prompt + `.vibe` | `~/.omp/agent/RULES.md` | `~/.pi/agent/settings.json` |
+| Git governance | `references/git-governance-policy.md` (canonical) | `~/.omp/ai-engineering-framework/protocols/git-governance.md` | via ai-council policy |
+| Role registry | `references/expert-roles.md` | `core/registry.yaml` | via ai-council |
+| Level routing | SKILL.md (levels 0–3) | `core/routing.yaml` (L0–L3) | via ai-council |
+| Rules | system prompt + `.vibe` | `~/.omp/agent/RULES.md` | `~/.pi/agent/settings.json` |
 
-## Grundsätze
+## Principles
 
-- **Eine kanonische Quelle** pro Fähigkeit; runtime-spezifische nur als Adapter.
-- `~/.agents/skills/` ist der gemeinsame, portable Skill-Standardspeicher
-  (agentskills.io-Format, SKILL.md) für alle drei Runtimes.
-- Keine OMP-RULES.md-Inhalte nach Vibe kopieren (würde System-Prompt-Duplikate
-  erzeugen); umgekehrt keine Vibe-Systemregeln in OMP injizieren.
-- Pi-Extensions/Hooks (`docs/extensions.md` in pi-mono) sind Pi-native und
-  werden nur in Pi über `settings.json`/Extensions genutzt — in Vibe nicht
-  nachgebaut.
-- Hardcodierte absolute Pfade vermeiden; wo Runtimes feste Pfade verlangen
-  (`~/.omp/agent/`, `~/.pi/agent/`), dort belassen und im Registry vermerken.
-- Plattform: Windows/PowerShell-kompatible Pfade und portable Markdown-Policies.
+- **One canonical source** per capability; runtime-specific files serve only as
+  adapters.
+- `~/.agents/skills/` is the shared, portable skill store (agentskills.io format,
+  SKILL.md) for all three runtimes.
+- Do not copy OMP RULES.md content into Vibe (it would duplicate system-prompt
+  content); conversely, do not inject Vibe system rules into OMP.
+- Pi extensions/hooks (`docs/extensions.md` in pi-mono) are Pi-native and used
+  only in Pi via `settings.json`/extensions — do not recreate them in Vibe.
+- Avoid hard-coded absolute paths; where runtimes require fixed paths
+  (`~/.omp/agent/`, `~/.pi/agent/`), keep them and record them in the registry.
+- Platform: Windows/PowerShell-compatible paths and portable Markdown policies.
 
-## Verifizierung
+## Verification
 
-- Skills in `~/.agents/skills/` müssen gültiges SKILL.md-Frontmatter haben.
-- Keine zwei Skills mit identischem `name` in derselben Runtime laden.
-- Git-Governance-Entscheidungen ereignisbasiert, nicht nur zu Session-Start/Ende.
+- Skills in `~/.agents/skills/` must have valid SKILL.md frontmatter.
+- Do not load two skills with the same `name` in one runtime.
+- Git governance decisions are event-driven, not limited to session start/end.

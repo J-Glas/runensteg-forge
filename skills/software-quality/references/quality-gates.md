@@ -1,53 +1,51 @@
 # Quality & Security Gates
 
-Version 1.0 · Gate-Stufen, Baseline, Suppression, Release-Kriterien.
+Version 1.0 · Gate levels, baseline, suppression, release criteria.
 
-## 1. Finding-Klassen (verbindlich)
+## 1. Finding classes (binding)
 
-| Klasse | Bedeutung | Wirkung |
+| Class | Meaning | Effect |
 |---|---|---|
-| **Blocking** | Ausnutzbare Schwachstelle, Datenverlust/-korruption, Secret im Repo, Build/Test rot, Lizenz-/Rechtsverstoß | Commit auf Integrationsbranch nein; Release/Push öffentlich nein |
-| **High** | Bestätigter Defekt mit erheblichem Risiko, fehlende Autorisierung an einer Grenze, instabile Kernfunktion | Vor Integration beheben oder mit Datum + Owner dokumentieren |
-| **Non-blocking** | Qualitäts-/Wartbarkeitsmangel, keine akute Fehlerwirkung | Backlog mit Priorität |
-| **Informational** | Beobachtung, Stilfrage, Messwert | nicht handeln, dokumentieren |
-| **Accepted risk** | Bewusst getragen | Begründung + Owner + Datum + Bedingung der Neubewertung |
-| **False positive** | Nach Prüfung kein Problem | Begründung im Code/Konfig (z. B. `# nosemgrep: rule -- reason`) |
-| **Unknown / Not verified** | Nicht prüfbar | explizit benennen, nicht als „grün" zählen |
+| **Blocking** | Exploitable vulnerability, data loss/corruption, secret in the repository, red build/test, license/legal violation | no commit to integration branch; no release/public push |
+| **High** | Confirmed defect with significant risk, missing authorization at a boundary, unstable core function | fix before integration or document with date + owner |
+| **Non-blocking** | Quality/maintainability gap without immediate failure impact | prioritized backlog |
+| **Informational** | Observation, style question, measurement | no action, document it |
+| **Accepted risk** | consciously carried | rationale + owner + date + reassessment condition |
+| **False positive** | no problem after review | rationale in code/config (e.g. `# nosemgrep: rule -- reason`) |
+| **Unknown / Not verified** | cannot be checked | state explicitly, do not count as “green” |
 
-## 2. Gate-Stufen
+## 2. Gate levels
 
-| Stufe | Auslöser | Pflichtprüfungen |
+| Level | Trigger | Mandatory checks |
 |---|---|---|
-| **L1 Routine** | kleiner Bugfix, Doku, Formatierung | Build/Typen, betroffene Tests, CodeGuard always-apply-Regeln, Secrets-Diff |
-| **L2 Significant** | Feature, größeres Refactoring, neue Dependency | + Spec/Akzeptanzkriterien, Lint/statische Analyse, gezieltes Threat Model der berührten Grenzen, Dependency-Check (CVE/Lizenz), Review |
-| **L3 High Risk** | Auth/Krypto/Migration/Release/Architektur | + vollständiges Threat Model, ASVS-Zuordnung, unabhängige Gegenprüfung, Regressionstests, Recovery-/Rollback-Nachweis, Performance-Messung |
+| **L1 Routine** | small bugfix, docs, formatting | build/types, affected tests, CodeGuard always-apply rules, secret diff |
+| **L2 Significant** | feature, larger refactoring, new dependency | + spec/acceptance criteria, lint/static analysis, targeted threat model of touched boundaries, dependency check (CVE/license), review |
+| **L3 High Risk** | auth/crypto/migration/release/architecture | + full threat model, ASVS mapping, independent counter-review, regression tests, recovery/rollback evidence, performance measurement |
 
-Aufwand proportional zum Risiko. Kein L3-Ritual für einen Tippfehler.
+Effort proportional to risk. No L3 ritual for a typo.
 
-## 3. Baseline und neue Schulden
+## 3. Baseline and new debt
 
-- Bestehende Findings werden als **Baseline** festgehalten (Datei + Regel + ID).
-- Neue Verstöße derselben Regel sind **blockierend**, auch wenn Altverstöße
-  toleriert werden (Ratchet-Prinzip, wie der i18n-Ratchet im Repo).
-- Baseline darf nur sinken, nicht wachsen — außer mit dokumentierter
-  Begründung.
+- Record existing findings as a **baseline** (file + rule + ID).
+- New violations of the same rule are **blocking**, even if old violations are
+  tolerated (ratchet principle, like the repository's i18n ratchet).
+- The baseline may only shrink, not grow — except with a documented reason.
 
 ## 4. Suppression
 
-Zulässig nur mit: Regel-ID, Begründung, warum kein echtes Risiko, Owner, Datum.
-Nicht zulässig: pauschale Lint-Off-Schalter, `@ts-ignore` ohne Grund,
-`continue-on-error` für Security-Jobs, deaktivierte Tests.
+Allowed only with: rule ID, rationale, why there is no real risk, owner, date.
+Not allowed: blanket lint-off switches, `@ts-ignore` without a reason,
+`continue-on-error` for security jobs, disabled tests.
 
-## 5. Release-Kriterien
+## 5. Release criteria
 
-1. Build, Typecheck, Tests grün (echt ausgeführt, Ergebnis genannt).
-2. Keine Blocking-Findings; High-Findings entweder behoben oder mit Datum
-   akzeptiert.
-3. Keine Secrets in Historie/Diff.
-4. SBOM + Lizenz-Gate aktuell (bei Distribution).
-5. Rollback beschrieben (Version, Migration rückwärts, Daten-Backup).
-6. Doku deckungsgleich mit dem Verhalten (mindestens Nutzer-sichtbare Flows).
-7. Legal-Gate erfüllt (kein offenes Critical/High) — `legal-compliance`.
+1. Build, typecheck, and tests green (actually run, result stated).
+2. No Blocking findings; High findings either fixed or accepted with a date.
+3. No secrets in history/diff.
+4. Current SBOM + license gate (for distribution).
+5. Rollback described (version, reverse migration, data backup).
+6. Documentation matches behaviour (at least user-visible flows).
+7. Legal gate satisfied (no open Critical/High) — `legal-compliance`.
 
-Ein Release ist **nicht** sicher, weil Scanner nichts gefunden haben. Diese
-Aussage ist zu wiederholen, wo sie fehlt.
+A release is **not** secure because scanners found nothing. Repeat this statement
+where it is missing.

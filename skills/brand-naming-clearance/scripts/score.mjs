@@ -4,14 +4,14 @@
 import { mkdirSync, writeFileSync, readFileSync } from "node:fs";
 
 const WEIGHTS = {
-  trademarkLegal: { max: 30, label: "Markenrechtliches Risiko ( invers : weniger Risiko = mehr Punkte )" },
-  domainCost: { max: 20, label: "Domain-Verfügbarkeit & nachhaltige Kosten" },
-  distinctiveness: { max: 15, label: "Marken-Distinktivität" },
-  memorability: { max: 10, label: "Merkbarkeit & Aussprechbarkeit" },
-  international: { max: 10, label: "Internationale Eignung (DE/EN/+)" },
-  expansion: { max: 5, label: "Erweiterbarkeit (Brand Architecture)" },
-  seo: { max: 5, label: "SEO-Suchidentität" },
-  ecosystem: { max: 5, label: "Digitales Ökosystem & Handles" },
+  trademarkLegal: { max: 30, label: "Trademark legal risk (inverse: less risk = more points)" },
+  domainCost: { max: 20, label: "Domain availability & sustainable cost" },
+  distinctiveness: { max: 15, label: "Trademark distinctiveness" },
+  memorability: { max: 10, label: "Memorability & pronounceability" },
+  international: { max: 10, label: "International suitability (DE/EN/+)" },
+  expansion: { max: 5, label: "Extensibility (brand architecture)" },
+  seo: { max: 5, label: "SEO search identity" },
+  ecosystem: { max: 5, label: "Digital ecosystem & handles" },
 };
 
 const GATES = ["DOMAIN", "MATERIAL_TRADEMARK_CONFLICT", "EXISTING_SOFTWARE_BRAND", "DISTINCTIVENESS", "THIRD_PARTY_RIGHTS", "LINGUISTIC_RISK", "RESEARCH_COMPLETENESS", "EVIDENCE_INTEGRITY"];

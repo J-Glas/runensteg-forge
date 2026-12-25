@@ -1,98 +1,100 @@
-# IP-, Urheber- und Lizenz-Playbook
+# IP, copyright, and licensing playbook
 
-Version 1.0 · Rechtsanker: UrhG (insb. §§ 69a–69g, 44a, 44b, 51, 51a, 63, 13,
-106, 108b), MarkenG (§§ 14, 23, 143), PatG (§ 142), GeschGehG (§§ 2–5, 23),
-UWG (§§ 3, 4, 16), EU: RL 2009/24/EG (Software), RL (EU) 2016/943, DSM-RL
-(Art. 3, 4, 17). Standards: REUSE 3.3, SPDX 3.0.1, CycloneDX 1.7,
-ISO/IEC 5230:2020, ISO/IEC 18974:2023.
+Version 1.0 · Legal anchors: UrhG (especially §§ 69a–69g, 44a, 44b, 51, 51a, 63,
+13, 106, 108b), MarkenG (§§ 14, 23, 143), PatG (§ 142), GeschGehG (§§ 2–5, 23),
+UWG (§§ 3, 4, 16), EU: Directive 2009/24/EC (software), Directive (EU)
+2016/943, DSM Directive (Art. 3, 4, 17). Standards: REUSE 3.3, SPDX 3.0.1,
+CycloneDX 1.7, ISO/IEC 5230:2020, ISO/IEC 18974:2023.
 
-**Grundsätze**
-- Fehlende Lizenzinformation ist **keine** Nutzungserlaubnis — sondern ein
-  Finding (Lizenz unbekannt ⇒ kein Distributionsrecht).
-- Copyright-Hinweise nie ohne nachgewiesene Grundlage entfernen oder ändern.
-- Keine Lizenzinhaber, Lizenztexte oder Genehmigungen erfinden.
-- Unklare Herkunft ⇒ `Unknown / Requires Legal Review` mit Beleg des
-  Prüfversuchs (Datei, Suche, Hash).
+**Principles**
+- Missing license information is **not** permission to use — it is a finding
+  (unknown license ⇒ no distribution right).
+- Never remove or alter copyright notices without a demonstrated basis.
+- Never invent license holders, license texts, or permissions.
+- Unclear provenance ⇒ `Unknown / Requires Legal Review` with evidence of the
+  review attempt (file, search, hash).
 
-## 1. Codebase-Inventar
+## 1. Codebase inventory
 
-| Prüfung | Vorgehen | Typisches Finding |
+| Check | Procedure | Typical finding |
 |---|---|---|
-| Eigener vs. fremder Code | Header, Copyright-Zeilen, REUSE-Tags, Commit-Historie, Stilvergleich | Fremdcode ohne Lizenz |
-| Kopierte Fragmente (Stack Overflow, Blogs, andere Repos) | auffällige Kommentare, URLs, identische Strukturen, Hash-Vergleich | Lizenz-/Attributionspflicht unerfüllt |
-| KI-generierter Code | Dokumentation des Werkzeugs/Modells; Nutzungsbedingungen des Anbieters (Rechteübertragung, Output-Policy) | unklare Rechtekette, keine Urheberrechtsfähigkeit angenommener Schutz |
-| Vendored/forcierte Abhängigkeiten | `vendor/`, `third_party/`, eingebettete Minified-Dateien | Lizenztext/NOTICE fehlt, Copyleft eingeschleppt |
-| Generierte Artefakte | Build-Output, Lockfiles, generierte Icons/Fonts | Herkunft/Rechtekette der Generatoren ungeklärt |
-| Test- und Trainingsdaten | Fixtures, Screenshots, Kursinhalte | fremde Inhalte ohne Erlaubnis; Persistenz von PII |
+| Own vs. third-party code | headers, copyright lines, REUSE tags, commit history, style comparison | third-party code without a license |
+| Copied fragments (Stack Overflow, blogs, other repositories) | conspicuous comments, URLs, identical structures, hash comparison | unmet license/attribution obligation |
+| AI-generated code | document tool/model and provider terms (rights transfer, output policy) | unclear chain of title, assumed copyright protection that may not exist |
+| Vendored/forced dependencies | `vendor/`, `third_party/`, embedded minified files | missing license text/NOTICE, introduced copyleft |
+| Generated artifacts | build output, lockfiles, generated icons/fonts | generator provenance/chain of title unresolved |
+| Test and training data | fixtures, screenshots, course content | third-party content without permission; persisted PII |
 
-## 2. Lizenzen & Kompatibilität
+## 2. Licenses & compatibility
 
-1. **Erfassen:** Lizenz je Komponente (SPDX-Identifier), Version, Quelle,
-   Direkt-/Transitivabhängigkeit, Distributionsweg (mitgeliefert? nur Build?).
-   Werkzeuge: `pnpm licenses list`, `syft`, `reuse lint`.
-2. **Klassifizieren:** permissiv (MIT/BSD/Apache-2.0/ISC) · schwach Copyleft
-   (LGPL/MPL/EPL) · stark Copyleft (GPL/AGPL) · unklar/proprietär/keine.
-3. **Kompatibilität** gegen den tatsächlichen Distributionsbaum prüfen:
-   - AGPL/SSPL/„Commons Clause"/Nicht-kommerziell im ausgelieferten Bundle →
-     **Critical**, Distribution blockiert, bis ersetzt oder Quellcodeangebot
-     rechtlich geklärt.
-   - GPL im Bundle → Quellcodebereitstellung + Lizenztext + Änderungshinweis
-     erforderlich; bei Verweigerung Distribution blockieren.
-   - LGPL dynamisch gelinkt → zulässig, aber Relink-Möglichkeit dokumentieren.
-   - Apache-2.0 → NOTICE-Weitergabe, Patentklausel beachten.
-   - Dual-Lizenz (z. B. `MIT OR GPL-3.0-or-later`) → gewählte Option
-     dokumentieren und im NOTICE nennen.
-4. **Pflichten abarbeiten:** Lizenztexte beilegen, NOTICE/THIRD_PARTY_NOTICES,
-   Attribution (auch CC-BY-Inhalte wie caniuse-lite), Quellcodeangebot,
-   Änderungskennzeichnung, keine zusätzlichen Einschränkungen.
+1. **Record:** license per component (SPDX identifier), version, source,
+   direct/transitive dependency, distribution path (shipped? build only?). Tools:
+   `pnpm licenses list`, `syft`, `reuse lint`.
+2. **Classify:** permissive (MIT/BSD/Apache-2.0/ISC) · weak copyleft
+   (LGPL/MPL/EPL) · strong copyleft (GPL/AGPL) · unclear/proprietary/none.
+3. **Check compatibility** against the actual distribution tree:
+   - AGPL/SSPL/“Commons Clause”/non-commercial in the shipped bundle →
+     **Critical**, distribution blocked until replaced or the source-offer
+     question is legally resolved.
+   - GPL in the bundle → source availability + license text + change notice
+     required; block distribution if refused.
+   - LGPL dynamically linked → permitted, but document the relinking option.
+   - Apache-2.0 → pass on NOTICE and observe the patent clause.
+   - Dual license (e.g. `MIT OR GPL-3.0-or-later`) → document the chosen option
+     and name it in NOTICE.
+4. **Fulfill obligations:** include license texts, NOTICE/THIRD_PARTY_NOTICES,
+   attribution (including CC-BY content such as caniuse-lite), source offer,
+   change marking, and no additional restrictions.
 
 ## 3. Assets
 
-Bei einem Produktnamen die Nachweise aus `brand-naming-clearance` im privaten Prüfbericht referenzieren. Die Herkunft eines Logos im Asset-Inventar und die Rechte am verwendeten Namen getrennt nachweisen. Vor Beta- oder kommerzieller Nutzung den passenden Prüfbereich von `BRAND_AND_TRADEMARK_CLEARANCE` dokumentieren.
+For a product name, reference the evidence from `brand-naming-clearance` in the
+private review report. Document logo provenance in the asset inventory separately
+from rights in the name. Before beta or commercial use, document the relevant
+review scope of `BRAND_AND_TRADEMARK_CLEARANCE`.
 
-Für **jedes** ausgelieferte Asset (Bild, Icon, Font, Audio, Video, Modell,
-Sound): Herkunft, Lizenz, Beleg (Kaufbeleg, URL, Tool/Prompt), Bearbeitung,
-Weitergaberecht. Fehlt der Beleg: Finding + Ersatz durch Eigen-/KI-Asset
-dokumentieren (KI-Herkunft ebenfalls dokumentieren; Schutzfähigkeit nicht
-unterstellen). Keine Google-Fonts-/CDN-Einbindung ohne Prüfung (Transfer +
-Lizenz). Markenlogos Dritter nicht einbetten.
+For **every** shipped asset (image, icon, font, audio, video, model, sound):
+provenance, license, evidence (receipt, URL, tool/prompt), modifications, and
+redistribution rights. If evidence is missing: finding + documented replacement
+with an own/AI asset (document AI provenance too; do not assume protectability).
+No Google Fonts/CDN integration without review (transfer + license). Do not embed
+third-party trademarks/logos.
 
-## 4. Marken und Produktnamen
+## 4. Trademarks & product names
 
-- Nominative Benutzung für Interoperabilität ist enger als „beschreibend".
-- Produktname mit fremder Marke (z. B. „<Fremdmarke> Bridge") → Verwechslungs-
-  /Offizialitätsrisiko: `Unknown/High`, nur juristisch entscheidbar.
-  Handlungsoptionen dokumentieren: Umbenennung, Zusatz „inoffiziell",
-  Trademark-Policy des Inhabers prüfen.
-- Keine Logos, keine Trade-Dress-Annäherung, keine Endorsement-Andeutung.
-- Quellen für Markenrecherche: DPMA-Register, EUIPO eSearch, WIPO Global Brand
-  Database (Ergebnis als Beleg mit Datum festhalten).
+- Nominative use for interoperability is narrower than “descriptive” use.
+- Product name containing a third-party mark (e.g. “<third-party mark> Bridge”)
+  → confusion/officiality risk: `Unknown/High`, a legal decision only. Document
+  options: rename, add “unofficial”, check the owner's trademark policy.
+- No logos, trade-dress imitation, or suggestion of endorsement.
+- Trademark research sources: DPMA register, EUIPO eSearch, WIPO Global Brand
+  Database (record the result with its date as evidence).
 
-## 5. Patente und Geschäftsgeheimnisse
+## 5. Patents & trade secrets
 
-- Patentrisiko nicht „wegprüfen": Recherchehinweis dokumentieren
-  (Technologie, Jurisdiktion, Empfehlung: professionelle Recherche).
-- Geschäftsgeheimnisse: keine fremden vertraulichen Informationen im Repo
-  (Kunden-, Arbeitgeber-, NDA-Inhalte); Reverse Engineering nur im Rahmen von
-  § 69d/§ 69e UrhG und § 3 GeschGehG; Clean-Room-Dokumentation.
-- Kein Mitnehmen von Code aus früheren Arbeitgeberprojekten (Rechtekette).
+- Do not “review away” patent risk: document a research pointer (technology,
+  jurisdiction, recommendation: professional search).
+- Trade secrets: no third-party confidential information in the repository
+  (customer, employer, NDA content); reverse engineering only within § 69d/§ 69e
+  UrhG and § 3 GeschGehG; maintain clean-room documentation.
+- Do not take code from former employers' projects (chain of title).
 
-## 6. SBOM & Nachweise
+## 6. SBOM & evidence
 
-- SBOM als CycloneDX 1.7 (JSON) je Release erzeugen (`tools/sbom.mjs`),
-  Komponenten mit `name`, `version`, `purl`, `licenses`, `supplier`,
-  Abhängigkeitskanten, `metadata.timestamp`; CISA-2026-Mindestelemente prüfen.
-- Lizenzinventar als Tabelle (SPDX-ID, Komponente, Version, Distributions-
-  relevanz, Pflicht, erfüllt?).
-- `reuse lint`-Ergebnis als Beleg für Datei-für-Datei-Kennzeichnung.
+- Generate a CycloneDX 1.7 (JSON) SBOM per release (`tools/sbom.mjs`), including
+  components with `name`, `version`, `purl`, `licenses`, `supplier`, dependency
+  edges, and `metadata.timestamp`; check the CISA 2026 minimum elements.
+- License inventory as a table (SPDX ID, component, version, distribution
+  relevance, obligation, fulfilled?).
+- `reuse lint` result as evidence of file-by-file marking.
 
-## 7. Wiederkehrende Fehlannahmen
+## 7. Recurring misconceptions
 
-| Annahme | Realität |
+| Assumption | Reality |
 |---|---|
-| „Kein LICENSE im Repo = frei nutzbar" | Gegenteil: ohne Lizenz keine Rechte. |
-| „Auf GitHub öffentlich = Open Source" | Öffentlich ≠ lizenziert. |
-| „Nur Dev-Dependency, also egal" | Kommt es ins Bundle (Bundler/Minifier, `dist`), zählt es. |
-| „MIT heißt alles erlaubt" | Lizenztext + Copyright muss mitgeliefert werden. |
-| „KI-generiert = frei von Rechten Dritter" | Output kann fremde Rechte verletzen; Schutzfähigkeit unklar. |
-| „Attribution reicht in der README" | Bei Distribution muss sie den Empfänger erreichen (NOTICE/About-Dialog). |
+| “No LICENSE in the repo = free to use” | The opposite: without a license, there are no rights. |
+| “Public on GitHub = open source” | Public ≠ licensed. |
+| “Only a dev dependency, so it does not matter” | If it enters the bundle (bundler/minifier, `dist`), it counts. |
+| “MIT means anything goes” | The license text + copyright must be included. |
+| “AI-generated = free of third-party rights” | Output may infringe third-party rights; protectability is unclear. |
+| “Attribution in the README is enough” | On distribution it must reach the recipient (NOTICE/About dialog). |

@@ -1,56 +1,56 @@
-# Portable Project State — <Projekt>
+# Portable Project State — <project>
 
-Zweck: Übergabe an **jeden** Coding-Agenten ohne Session-Migration. Kurz halten,
-nur was zum Weiterarbeiten nötig ist. Wird bei Abschnittsende aktualisiert, nicht
-in jeder Antwort.
+Purpose: handoff to **any** coding agent without session migration. Keep it
+short and include only what is needed to continue. Update it at section boundaries,
+not in every response.
 
-Stand: <YYYY-MM-DD HH:MM> · Harness der letzten Bearbeitung: <vibe|omp|pi|…>
-· Branch/Worktree: <branch @ path> · Commit: <sha>
+As of: <YYYY-MM-DD HH:MM> · Last editing harness: <vibe|omp|pi|…>
+· Branch/worktree: <branch @ path> · Commit: <sha>
 
-## 1. Ziel (ein Satz)
+## 1. Goal (one sentence)
 
-<Was soll am Ende funktionieren, für wen?>
+<What should work at the end, and for whom?>
 
-## 2. Aktueller Stand
+## 2. Current state
 
-| Feld | Wert |
+| Field | Value |
 |---|---|
-| Zuletzt abgeschlossen | |
-| Verifiziert durch | <Befehl/Test + Ergebnis> |
-| Nicht verifiziert | <was behauptet wird, aber nicht belegt ist> |
-| Bekannte Fehler | |
+| Last completed | |
+| Verified by | <command/test + result> |
+| Not verified | <what is claimed but not evidenced> |
+| Known issues | |
 
-## 3. Offene Aufgaben (priorisiert)
+## 3. Open tasks (prioritized)
 
-| # | Aufgabe | Akzeptanzkriterium | Status |
+| # | Task | Acceptance criterion | Status |
 |---|---|---|---|
 | 1 | | | open / in-progress / blocked |
 
-## 4. Entscheidungen
+## 4. Decisions
 
-| Datum | Entscheidung | Grund | Rückweg |
+| Date | Decision | Reason | Rollback |
 |---|---|---|---|
 | | | | |
 
 ## 5. Constraints
 
-- Technisch: <>
-- Rechtlich/Datenschutz: <Verweis auf compliance/ falls vorhanden>
-- Nicht verhandelbar: <z. B. local-first, keine neuen kostenpflichtigen Dienste>
+- Technical: <>
+- Legal/privacy: <reference to compliance/ if present>
+- Non-negotiable: <e.g. local-first, no new paid services>
 
 ## 6. Tests
 
-| Befehl | Erwartung | Zuletzt |
+| Command | Expectation | Last run |
 |---|---|---|
-| `pnpm typecheck` | grün | |
-| `pnpm test` | grün | |
+| `pnpm typecheck` | green | |
+| `pnpm test` | green | |
 
-## 7. Nächster Schritt (für den nächsten Agenten)
+## 7. Next step (for the next agent)
 
-1. <erste konkrete Handlung>
-2. <zweite>
+1. <first concrete action>
+2. <second>
 
-## 8. Nicht duplizieren
+## 8. Do not duplicate
 
-- Keine Chatverläufe, keine vollständigen Dateiinhalte, keine Secrets.
-- Details stehen im Code und in den verlinkten Dokumenten; hier nur Zeiger.
+- No chat histories, full file contents, or secrets.
+- Details live in the code and linked documents; keep only pointers here.

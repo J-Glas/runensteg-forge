@@ -1,85 +1,85 @@
-# Audit-Playbook — Prüfdimensionen und Vorgehen
+# Audit playbook — review dimensions and procedure
 
-Version 1.0 · Reihenfolge = Ertrag pro Aufwand. Jede Dimension endet mit
-Belegen (Datei:Zeile, Lauf, Messung) oder mit „nicht geprüft + Grund".
+Version 1.0 · Order = return per unit of effort. Each dimension ends with evidence
+(file:line, run, measurement) or “not reviewed + reason”.
 
-## 0. Vorbereitung
+## 0. Preparation
 
-1. Repos/Branches/Worktrees inventarisieren, Duplikate über Hashing erkennen
-   (`git rev-parse HEAD`, gleiche Dateistände nicht doppelt prüfen).
-2. Uncommittete Änderungen und fremde Agentenstände **nicht** anfassen.
-3. Baseline erfassen: Build, Typen, Tests, Audit laufen lassen und Ergebnis
-   notieren (das ist die Vorher-Messung).
+1. Inventory repositories/branches/worktrees and detect duplicates by hashing
+   (`git rev-parse HEAD`; do not review identical file states twice).
+2. Do **not** touch uncommitted changes or other agents' states.
+3. Capture the baseline: run build, types, tests, and audit and record the result
+   (this is the before measurement).
 
-## 1. Bestätigte Fehler zuerst (nicht Stil)
+## 1. Confirmed defects first (not style)
 
-- Build/Typen/Test-Failures, Crash-Pfade, unhandled rejections.
-- Fehlerbehandlung: zu breite `catch`, verschluckte Fehler, fehlender Timeout
-  an Netz-/DB-/Prozessgrenzen, nicht-idempotente Retries.
-- Datenintegrität: nicht-atomare Schreibvorgänge, fehlende Transaktionen,
-  Migrationen ohne Rückweg, Race Conditions bei gleichzeitigen Läufen.
-- Zustand: inkonsistente Caches, doppelte Wahrheiten, Sync ohne Konfliktpfad.
+- Build/type/test failures, crash paths, unhandled rejections.
+- Error handling: overly broad `catch`, swallowed errors, missing timeouts at
+  network/database/process boundaries, non-idempotent retries.
+- Data integrity: non-atomic writes, missing transactions, migrations without a
+  rollback path, race conditions in concurrent runs.
+- State: inconsistent caches, duplicate truths, synchronization without a conflict
+  path.
 
-## 2. Sicherheit (risikobasiert, CodeGuard zuerst)
+## 2. Security (risk-based, CodeGuard first)
 
-- Vertrauensgrenzen auflisten (HTTP-Routen mit `Origin`/Token, MCP-Tools,
-  Extension-Messaging, Dateisystem, Subprozesse, Netzwerk).
-- Je Grenze: Authentisierung, Autorisierung, Eingabevalidierung,
-  Ausgabekodierung, Rate/Size-Limits, Fehlerverhalten.
-- Secrets: `gitleaks`, Konfigdateien, `.env`, Logs, Test-Fixtures.
-- Abhängigkeiten: `osv-scanner`, Lockfile-Pinning, Install-Skripte.
-- KI/Agent-Flächen: was wird gesendet, was kann ein Tool, welche Rechte hat
-  der Agent, Prompt-Injection-Pfade (Dokumentinhalt → Prompt).
+- List trust boundaries (HTTP routes with `Origin`/token, MCP tools, extension
+  messaging, filesystem, subprocesses, network).
+- Per boundary: authentication, authorization, input validation, output encoding,
+  rate/size limits, error behaviour.
+- Secrets: `gitleaks`, configuration files, `.env`, logs, test fixtures.
+- Dependencies: `osv-scanner`, lockfile pinning, install scripts.
+- AI/agent surfaces: what is sent, what a tool can do, the agent's permissions,
+  prompt-injection paths (document content → prompt).
 
-## 3. Architektur
+## 3. Architecture
 
-- Modulgrenzen: Import-Richtung, Zyklen (`import-cycles.mjs`), Schicht-
-  verletzungen (UI → DB direkt), geteilte Contracts.
-- Kopplung an Framework/Provider (ist ein Wechsel vorgesehen und möglich?).
-- Single Points of Failure, Zustandsverantwortung, Fehlerdomänen.
-- Überengineering-Suche: Abstraktion ohne zweiten Nutzer, Konfiguration ohne
-  Variation, Event-Bus für einen Konsumenten.
+- Module boundaries: import direction, cycles (`import-cycles.mjs`), layer
+  violations (UI → database directly), shared contracts.
+- Framework/provider coupling (is a change planned and possible?).
+- Single points of failure, state ownership, error domains.
+- Overengineering: abstraction without a second user, configuration without
+  variation, event bus for one consumer.
 
-## 4. KI-generierter Code (spezifische Muster)
+## 4. AI-generated code (specific patterns)
 
-| Muster | Prüfung |
+| Pattern | Check |
 |---|---|
-| Halluzinierte API/Bibliothek | Import existiert? Signatur stimmt? Version im Lockfile? |
-| Platzhalter/Scheinfunktion | Route/Button tatsächlich verdrahtet? Test, der den Pfad ausübt? |
-| Unbehandelte Edge Cases | leere/große/ungültige Eingabe, Offline, Timeout |
-| `any`/`@ts-ignore`/Lint-off als Lösung | Suche + Begründung vorhanden? |
-| Tests ohne Assertion / Mock-only | Mutation oder Fehlerinjektion |
-| Veraltete Doku | Doku-Aussage gegen Code prüfen |
-| Redundante Features/Dependencies | `knip`, Feature-Matrix |
-| Breite Exception-Handler | `catch` ohne Ne-throw/Log/Klassifizierung |
+| Hallucinated API/library | Does the import exist? Is the signature correct? Version in lockfile? |
+| Placeholder/pseudo-function | Is the route/button actually wired? Does a test exercise the path? |
+| Unhandled edge cases | empty/large/invalid input, offline, timeout |
+| `any`/`@ts-ignore`/lint-off as a solution | search + rationale present? |
+| Tests without assertions / mock-only | mutation or fault injection |
+| Stale documentation | check documentation claims against code |
+| Redundant features/dependencies | `knip`, feature matrix |
+| Broad exception handlers | `catch` without rethrow/log/classification |
 
-## 5. Performance (messen, nicht raten)
+## 5. Performance (measure, do not guess)
 
-Startup, Bundle-Größe, Query-Anzahl je Request (N+1), fehlende Indizes,
-Polling-Intervalle, unnötige Serialisierung, Event-Loop-Blocks (synchrone
-Datei-/CPU-Arbeit im Request-Pfad). Vorher/Nachher mit gleichem Messaufbau.
+Startup, bundle size, queries per request (N+1), missing indexes, polling
+intervals, unnecessary serialization, event-loop blocks (synchronous file/CPU
+work in the request path). Compare before/after with the same measurement setup.
 
-## 6. Testing-Governance
+## 6. Testing governance
 
-Deckt die Suite kritische Pfade, Fehlerfälle, Grenzwerte, Berechtigungen,
-Migrationen? Flaky-Tests? Tests, die bei Fehlerinjektion grün bleiben?
-Coverage nur als Kontext, nie als Kriterium.
+Does the suite cover critical paths, failure cases, boundaries, permissions, and
+migrations? Flaky tests? Tests that stay green under fault injection? Coverage is
+context only, never a criterion.
 
-## 7. Wartbarkeit und Schulden
+## 7. Maintainability and debt
 
-Debt-Liste mit Zins (Änderungshäufigkeit × Reibung): `git log --since` auf
-Dateien, Duplikate (`jscpd`), Datei-/Funktionsgröße, tote Exporte, veraltete
-Konfiguration. Priorisierung: Sicherheit > Fehlerrisiko > Wartung > Stil.
+Debt list with interest (change frequency × friction): `git log --since` on
+files, duplication (`jscpd`), file/function size, dead exports, stale
+configuration. Priority: security > defect risk > maintenance > style.
 
-## 8. Dokumentation und DX
+## 8. Documentation and DX
 
-Installations-/Startbefehle wirklich ausführen; README-Anweisungen prüfen;
-Recovery dokumentiert? Umgebungsvariablen vollständig? Ein Befehl pro
-wiederkehrender Aufgabe?
+Actually run installation/start commands; check README instructions; is recovery
+documented? Are environment variables complete? One command per recurring task?
 
-## 9. Abschluss
+## 9. Conclusion
 
-- Findings nach `findings-schema.md`, sortiert nach Schwere.
-- Behoben: nur was verifiziert wurde.
-- Nicht behoben: Grund, Aufwand, Risiko, Empfehlung.
-- Nicht prüfbar: Werkzeug/Umgebung nennen.
+- Findings according to `findings-schema.md`, sorted by severity.
+- Fixed: only what was verified.
+- Not fixed: reason, effort, risk, recommendation.
+- Unverifiable: name the tool/environment.

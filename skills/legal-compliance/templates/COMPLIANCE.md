@@ -1,64 +1,63 @@
-# COMPLIANCE — <Projekt>
+# COMPLIANCE — <project>
 
-Stand: <YYYY-MM-DD> · Verantwortlich: <Rolle/Person oder „nicht benannt">
-· Geltungsbereich: <Repo/Artefakt/Distributionsweg>
+As of: <YYYY-MM-DD> · Owner: <role/person or “not assigned”>
+· Scope: <repository/artifact/distribution path>
 
-> Ingenieurs-Bewertung, **keine Rechtsberatung**. Offene Rechtsfragen siehe
-> „Juristische Prüfung erforderlich".
+> Engineering assessment, **not legal advice**. For open legal questions, see
+> “Legal review required”.
 
-## 1. Rollen und Anwendbarkeit
+## 1. Roles and applicability
 
-| Frage | Antwort | Beleg/Quelle |
+| Question | Answer | Evidence/source |
 |---|---|---|
-| Rolle DSGVO (Verantwortlicher/Auftragsverarbeiter/keine) | | |
-| Hersteller i. S. d. CRA / ProdHaftG | | |
-| Anbieter/Betreiber eines KI-Systems (AI Act) | | |
-| Verbraucherprodukt/-dienst (BFSG, §§ 327 ff. BGB) | | |
-| Distributionswege (Store, npm, Direktdownload, SaaS) | | |
-| Jurisdiktionen der Nutzer | | |
+| DSGVO role (controller/processor/none) | | |
+| Manufacturer within the meaning of CRA / ProdHaftG | | |
+| Provider/operator of an AI system (AI Act) | | |
+| Consumer product/service (BFSG, §§ 327 ff. BGB) | | |
+| Distribution paths (store, npm, direct download, SaaS) | | |
+| User jurisdictions | | |
 
-## 2. Anwendbare Normen und Standards
+## 2. Applicable rules and standards
 
-| Norm/Standard | Version/Jahr | Status (anwendbar / nicht anwendbar / bevorstehend) | Begründung |
+| Rule/standard | Version/year | Status (applicable / not applicable / upcoming) | Rationale |
 |---|---|---|---|
-| DSGVO (VO (EU) 2016/679) | 2016/679 | | |
-| TDDDG § 25 | Fassung 2026 | | |
-| CRA (VO (EU) 2024/2847) | anwendbar ab 11.12.2027 | | |
-| AI Act (VO (EU) 2024/1689) | gestaffelt | | |
-| BFSG | seit 28.06.2025 | | |
+| DSGVO (Regulation (EU) 2016/679) | 2016/679 | | |
+| TDDDG § 25 | 2026 version | | |
+| CRA (Regulation (EU) 2024/2847) | applicable from 11.12.2027 | | |
+| AI Act (Regulation (EU) 2024/1689) | phased | | |
+| BFSG | since 28.06.2025 | | |
 | OWASP ASVS | 5.0.0 | | |
 | ISO/IEC 27001 | 2022+Amd 1:2024 | | |
 | WCAG / EN 301 549 | 2.2 AA / V4.1.1 | | |
 | … | | | |
 
-## 3. Control-Matrix
+## 3. Control matrix
 
-| ID | Anforderung | Quelle (Norm/Framework + Version) | Beleg (Datei/Test/Scan) | Status | Restrisiko |
+| ID | Requirement | Source (rule/framework + version) | Evidence (file/test/scan) | Status | Residual risk |
 |---|---|---|---|---|---|
-| C-01 | | | | erfüllt / teilweise / offen | |
+| C-01 | | | | fulfilled / partial / open | |
 
-## 4. Automatisierte Gates
+## 4. Automated gates
 
-| Gate | Werkzeug + Version | Umfang | Ergebnis | Datum |
+| Gate | Tool + version | Scope | Result | Date |
 |---|---|---|---|---|
-| Secrets | gitleaks 8.30.1 | Repo + Historie | | |
-| Abhängigkeiten (CVE) | osv-scanner 2.7.1 | Lockfile | | |
-| Lizenzen | license-policy.mjs | SBOM | | |
+| Secrets | gitleaks 8.30.1 | repository + history | | |
+| Dependencies (CVE) | osv-scanner 2.7.1 | lockfile | | |
+| Licenses | license-policy.mjs | SBOM | | |
 | SBOM | sbom.mjs (CycloneDX 1.7) | node_modules | | |
-| Kennzeichnung | reuse 3.3 | Baum | | |
-| Barrierefreiheit | axe-core | UI-Tests | | |
-| Policies | conftest/OPA | Konfigurationen | | |
+| Marking | reuse 3.3 | tree | | |
+| Accessibility | axe-core | UI tests | | |
+| Policies | conftest/OPA | configurations | | |
 
-Ein grünes Gate belegt automatisierbare Anforderungen (Policy § 10), nicht
-Rechtskonformität insgesamt.
+A green gate evidences automatable requirements (Policy § 10), not overall legal
+conformity.
 
-## 5. Offene Punkte / juristische Prüfung erforderlich
+## 5. Open items / legal review required
 
-| ID | Frage | Warum juristisch | Empfohlener Adressat |
+| ID | Question | Why legal review is needed | Suggested recipient |
 |---|---|---|---|
-| | | | |
 
-## 6. Änderungsverlauf
+## 6. Change history
 
-| Datum | Änderung | Auslöser (Trigger) |
+| Date | Change | Trigger |
 |---|---|---|

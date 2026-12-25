@@ -1,24 +1,24 @@
-# trademark sources — Register-Zugänge (ehrlich klassifizieren)
+# Trademark sources — registry access (classified honestly)
 
-**Automatisiert nutzbar (getaktet, WAF-respektierend):**
+**Automated use (rate-limited, WAF-respecting):**
 
-- TMview-API `POST https://www.tmdn.org/tmview/api/search/results?translate=true`,
-  Body `{"basicSearch": "<name>", "page": 1, "pageSize": 100}` — umfasst DE/EM/WO/US/GB +
-  viele weitere Offices; DE-Abdeckung belegt (VOLKSWAGEN AG, App-Nr. 398001855).
-  **WAF-empfindlich:** nach einer Burst-Phase blockt die Web-Application-Firewall die
-  Quell-IP stundenlang; Blockaden dokumentieren (SOURCE_REJECTED_BY_WAF), nicht umgehen;
-  Politeness ≥ 1,8 s zwischen Calls, Backoff bei HTML-Antwort.
+- TMview API `POST https://www.tmdn.org/tmview/api/search/results?translate=true`,
+  body `{"basicSearch": "<name>", "page": 1, "pageSize": 100}` — covers DE/EM/WO/US/GB +
+  many other offices; DE coverage is evidenced (VOLKSWAGEN AG, app. no. 398001855).
+  **WAF-sensitive:** after a burst phase, the web application firewall blocks the
+  source IP for hours; document blocks (SOURCE_REJECTED_BY_WAF), do not bypass them;
+  politeness ≥ 1.8 s between calls, back off on HTML responses.
 
-**Interaktiv (Eigentümer, ~1–2 h für die Finalisten):**
+**Interactive (owner, ~1–2 h for finalists):**
 
-- DPMAregister `https://register.dpma.de` → Marke/Basissuche (JS/AJAX; keine stabile
-  öffentliche API). Suchfelder: Schreibung exakt + Ähnlichkeit; mit Variantenliste aus
-  `variants.mjs` arbeiten.
-- TMview-Web-UI `https://www.tmdn.org/tmview/` → Ähnlichkeitssuche DE+EM+WO.
+- DPMAregister `https://register.dpma.de` → mark/basic search (JS/AJAX; no stable
+  public API). Search fields: exact spelling + similarity; use the variant list
+  from `variants.mjs`.
+- TMview web UI `https://www.tmdn.org/tmview/` → similarity search DE+EM+WO.
 - EUIPO eSearch `https://euipo.europa.eu/eSearch/` · WIPO Global Brand DB
   `https://branddb.wipo.int` (altcha) · Madrid Monitor · USPTO Trademark Search ·
   UKIPO (Captcha) · Swissreg · CIPO · IP Australia.
 
-**Klassifikationsdisziplin:** NO_MATERIAL_MATCH_FOUND nur nach tatsächlich ausgeführter
-Suche; sonst SOURCE_NOT_ACCESSIBLE / SOURCE_CHALLENGED / SOURCE_REJECTED_BY_WAF /
-SEARCH_NOT_EXECUTED. Kontrollnamen verwenden, um 404-/Challenge-Verhalten zu validieren.
+**Classification discipline:** NO_MATERIAL_MATCH_FOUND only after an actual search;
+otherwise SOURCE_NOT_ACCESSIBLE / SOURCE_CHALLENGED / SOURCE_REJECTED_BY_WAF /
+SEARCH_NOT_EXECUTED. Use control names to validate 404/challenge behaviour.

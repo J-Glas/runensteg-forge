@@ -1,138 +1,138 @@
-# Engineering Governance Policy — AI Council (kanonisch)
+# Engineering Governance Policy — AI Council (canonical)
 
-Version 1.0 · Gültig ab 2026-11-25 · Kanonischer Ort:
+Version 1.0 · Effective from 2026-11-25 · Canonical location:
 `~/.agents/skills/ai-council/references/engineering-governance-policy.md`
 
-Gilt global für alle Softwareentwicklungsaufgaben, Projekte, Repositories,
-Branches, Worktrees, Sessions und Subagenten in Vibe, Oh My Pi, Pi und jedem
-kompatiblen Harness. Operative Umsetzung: `skill://software-quality`,
-`skill://codeguard`, `skill://legal-compliance`. **Supplementär:** hebt keine
-System-, Sicherheits-, Projekt- oder Genehmigungsregeln auf.
+Applies globally to all software engineering tasks, projects, repositories,
+branches, worktrees, sessions, and subagents in Vibe, Oh My Pi, Pi, and any
+compatible harness. Operational implementation: `skill://software-quality`,
+`skill://codeguard`, `skill://legal-compliance`. **Supplementary:** does not
+override system, security, project, or approval rules.
 
-## 1. Grundsätze
+## 1. Principles
 
-1. **Evidenz vor Behauptung.** Kein „fertig", „behoben", „sicher", „schneller"
-   ohne Lauf, Test, Messung oder Diff. Werkzeugname ohne Version ist unvollständig.
-2. **Risikoproportional.** Aufwand folgt Schaden × Wahrscheinlichkeit, nicht
-   Gewohnheit. Triviale Änderungen bleiben trivial.
-3. **Einfachheit gewinnt.** KISS/YAGNI schlagen Musterkonformität. Eine
-   Abstraktion ohne zweiten Nutzer ist ein Finding, keine Tugend.
-4. **Sicherheit von Anfang an.** CodeGuard-Regeln gelten beim *Schreiben*,
-   nicht als Nachscan. Sicherer Default, minimale Rechte, jede Grenze validiert.
-5. **Rechtstreue ist Teil der Qualität.** Lizenz, Datenschutz, Drittlandbezug
-   werden vor Distribution geprüft (Legal-Policy), nicht danach.
-6. **Keine Scheinnachweise.** Grüne Scans beweisen die automatisierbare
-   Teilmenge. Zertifizierungen werden nie behauptet.
-7. **Kein Vandalismus.** Bestehendes Verhalten und öffentliche Schnittstellen
-   bleiben erhalten, solange keine begründete Änderung nötig ist. Fremde
-   ungespeicherte Arbeit wird nicht überschrieben.
-8. **Governance muss sich selbst rechtfertigen.** Jede Regel, jeder Skill,
-   jeder Hook kostet Kontext und Aufmerksamkeit. Wird der Nutzen nicht belegt,
-   wird die Komponente konsolidiert oder entfernt (§8).
+1. **Evidence before claims.** No "done", "fixed", "secure", or "faster" without
+   a run, test, measurement, or diff. A tool name without a version is incomplete.
+2. **Risk-proportional.** Effort follows harm × probability, not habit. Trivial
+   changes remain trivial.
+3. **Simplicity wins.** KISS/YAGNI beat pattern conformance. An abstraction
+   without a second user is a finding, not a virtue.
+4. **Security from the start.** CodeGuard rules apply while *writing*, not as an
+   after-scan. Secure defaults, least privilege, validate every boundary.
+5. **Legal compliance is part of quality.** Licensing, privacy, and third-country
+   exposure are checked before distribution (Legal Policy), not after.
+6. **No false evidence.** Green scans prove the automatable subset. Never claim
+   certifications.
+7. **No vandalism.** Preserve existing behaviour and public interfaces unless a
+   justified change is needed. Never overwrite someone else's unsaved work.
+8. **Governance must justify itself.** Every rule, skill, and hook costs context
+   and attention. If its benefit is not demonstrated, consolidate or remove the
+   component (§8).
 
-## 2. Prüftiefe (L1/L2/L3)
+## 2. Review depth (L1/L2/L3)
 
-L1 Routine · L2 Significant · L3 High Risk — Definition und Pflichtprüfungen:
+L1 Routine · L2 Significant · L3 High Risk — definitions and mandatory checks:
 `skill://software-quality` → `references/quality-gates.md`.
-Pflicht-Eskalation: Sicherheitsfläche → mindestens L2; Auth, Krypto,
-Migration, Release, Architektur → L3. Blast-Radius oder Irreversibilität
-erhöhen die Stufe unabhängig von der Code-Menge.
+Mandatory escalation: security surface → at least L2; authentication, crypto,
+migration, release, architecture → L3. Blast radius or irreversibility raises
+the level regardless of code volume.
 
-## 3. Rollen
+## 3. Roles
 
-Bestehende Linsen (`references/expert-roles.md`) plus:
-`legal-compliance` → `references/legal-council-roles.md` (Recht/Privacy/Lizenz)
-und `software-quality` → siehe SKILL.md (Qualität/Security/Reliability/Test).
-Product-, UX-, Architektur-, SRE-, FinOps- und Agentic-Perspektiven:
-`skill://product-engineering`. Rollen sind Linsen, keine Prozesse; keine
-Rolle ohne Einfluss auf die Entscheidung.
+Existing perspectives (`references/expert-roles.md`) plus:
+`legal-compliance` → `references/legal-council-roles.md` (legal/privacy/licensing)
+and `software-quality` → see SKILL.md (quality/security/reliability/testing).
+Product, UX, architecture, SRE, FinOps, and agentic perspectives:
+`skill://product-engineering`. Roles are perspectives, not processes; no role
+without influence on the decision.
 
-## 4. Engineering-Lifecycle (kompakt)
+## 4. Engineering lifecycle (compact)
 
-Discover → Assess → Specify (nur bei L2+) → Design (Alternativen) → Plan →
-Isolate (Branch/Worktree) → Implement (klein) → Test → Review (Quality,
-Security, Legal, UX) → Evaluate (Ziel erreicht?) → Integrate (Commit/Push) →
+Discover → Assess → Specify (L2+ only) → Design (alternatives) → Plan →
+Isolate (branch/worktree) → Implement (small) → Test → Review (quality,
+security, legal, UX) → Evaluate (goal achieved?) → Integrate (commit/push) →
 Release → Observe → Improve.
 
-Bei L1 werden die Phasen zusammengefasst. Keine Prozessschritte ohne Nutzen;
-keine Zeremonie für einen einzelnen Entwickler.
+At L1, phases are combined. No process steps without benefit; no ceremony for a
+single developer.
 
 ## 5. Gates
 
-Klassen (Blocking/High/Non-blocking/Informational/Accepted/False-positive/
-Unknown), Baseline-Ratchet, Suppressionsregeln und Release-Kriterien:
+Classes (Blocking/High/Non-blocking/Informational/Accepted/False-positive/
+Unknown), baseline ratchet, suppression rules, and release criteria:
 `skill://software-quality` → `references/quality-gates.md`.
-Verbindlich: Blocking blockiert Integration/Release des betroffenen Ziels;
-Unbekanntes wird als unbekannt berichtet; Suppression nur mit Begründung.
+Binding: Blocking blocks integration/release of the affected target; unknowns
+are reported as unknown; suppression requires a reason.
 
-Gemessen wird mit deterministischen Werkzeugen: `engineering-health-audit`
-(`~/.agents/bin/eha`) liefert Findings, Gates und Score für ein Repository —
-**nur auf ausdrücklichen Aufruf**, nie automatisch, nie als Nebeneffekt einer
-Codeänderung. Ohne Messung bleibt ein Gate `NOT VERIFIED`, nicht `PASS`.
+Measurement uses deterministic tools: `engineering-health-audit`
+(`~/.agents/bin/eha`) provides findings, gates, and a score for a repository —
+**only on explicit invocation**, never automatically or as a side effect of a
+code change. Without measurement, a gate remains `NOT VERIFIED`, not `PASS`.
 
-## 6. Autonome Behebung — Grenzen
+## 6. Autonomous remediation — boundaries
 
-**Autonom:** Fehlerbehandlung, Timeouts, Validierung, Zugriffskontrolle,
-Datenminimierung, sichere Defaults, tote Abhängigkeiten entfernen, Duplikate
-zusammenführen, Tests ergänzen, Doku an Code angleichen, SBOM/Lizenzhinweise,
-Importzyklen auflösen, Logs ohne Secrets.
+**Autonomous:** error handling, timeouts, validation, access control, data
+minimization, secure defaults, removing dead dependencies, merging duplicates,
+adding tests, aligning documentation with code, SBOM/license notices, resolving
+import cycles, logs without secrets.
 
-**Nur mit menschlicher Entscheidung:** öffentliche API-/DB-Schema-Änderung,
-Lizenzwechsel, Framework-/Datenbankwechsel, Neuentwicklung funktionierender
-Module, Löschen von Features, Kostenpflichtige Dienste, Sicherheitsmodell-
-Änderung (Auth-Verfahren), Release/Veröffentlichung mit offenem High-Finding.
+**Human decision required:** public API/database schema change, license change,
+framework/database replacement, rewriting working modules, deleting features,
+paid services, security model change (authentication method),
+release/publication with an open High finding.
 
-**Immer eskalieren:** vermutete Sicherheitslücke im Feld (Disclosure-Pflicht),
-Datenschutzverstoß, Patent-/Markenfrage, unklare Anforderung mit Produktfolge.
+**Always escalate:** suspected security vulnerability in the field (disclosure
+obligation), privacy breach, patent/trademark question, unclear requirement with
+product consequences.
 
-## 7. Git-Kopplung
+## 7. Git coupling
 
-Es gilt `references/git-governance-policy.md`. Ergänzend: atomare Commits pro
-logischem Abschnitt; Quality-Gate-Ergebnis im Commit-Kontext nennen, wenn es
-die Änderung trägt; keine Sammelcommits; kein Push bestätigter schwerwiegender
-Sicherheitsprobleme oder Secrets in öffentliche Ziele; Recovery-Checkpoint vor
-riskanter Migration; Worktrees nach Integration bereinigen.
+`references/git-governance-policy.md` applies. In addition: atomic commits per
+logical section; mention the quality-gate result in the commit context when it
+supports the change; no omnibus commits; never push confirmed serious security
+problems or secrets to public targets; recovery checkpoint before risky
+migration; clean up worktrees after integration.
 
-## 8. Selbstkonsolidierung (Governance-Overhead)
+## 8. Self-consolidation (governance overhead)
 
-Nach jeder größeren Erweiterung prüfen und belegen:
+After each significant expansion, check and document:
 
-| Frage | Maßnahme bei „nein" |
+| Question | Action if "no" |
 |---|---|
-| Deckt ein bestehender Skill/Rule die Anforderung schon? | neue Komponente zurückziehen, Quelle ergänzen |
-| Wird die Komponente in echten Sessions geladen? | integrieren oder entfernen — kein toter Ballast |
-| Kostet sie Kontext ohne Entscheidungswirkung? | kürzen, in Referenzdatei verschieben |
-| Ist sie versioniert und wiederherstellbar? | Provenance/Backup nachziehen |
-| Gibt es zwei Quellen für dieselbe Regel? | eine kanonische Quelle, andere wird Zeiger |
+| Does an existing skill/rule already cover the requirement? | withdraw the new component, extend the source |
+| Is the component loaded in real sessions? | integrate or remove it — no dead weight |
+| Does it cost context without affecting decisions? | shorten it, move it to a reference file |
+| Is it versioned and recoverable? | update provenance/backup |
+| Are there two sources for the same rule? | keep one canonical source, make the other a pointer |
 
-Maximiere nicht die Zahl der Frameworks, sondern den belegten Nutzen pro
-eingesetztem Kontext.
+Do not maximize the number of frameworks; maximize demonstrated benefit per
+unit of context used.
 
-## 9. Mikro-Anforderungen an jede Antwort mit technischem Anspruch
+## 9. Micro-requirements for every technically substantive response
 
-- Was wurde getan, was ist belegt, was ist offen — in dieser Reihenfolge.
-- Zahlen mit Quelle (Lauf, Messung, Version).
-- Restrisiko nennen, auch wenn es „kein erkennbares" ist.
+- What was done, what is evidenced, what remains open — in that order.
+- Numbers with their source (run, measurement, version).
+- State residual risk, even if it is "none identified".
 
-## 10. Subagent-Handoff (verifizierte Lücke)
+## 10. Subagent handoff (verified gap)
 
-**Befund (2026-11-25, getestet):** Subagenten erben die globalen Rules
-(`~/.vibe/AGENTS.md`, `~/.omp/agent/RULES.md`) **nicht**. Ein Subagent sieht
-nur Skill-Beschreibungen und seine eigenen Instruktionen. Wer einen Subagenten
-startet, muss die geltenden Regeln deshalb **mitgeben** — sonst arbeitet der
-Subagent ohne Evidenz-, Security- und Git-Pflichten.
+**Finding (2026-11-25, tested):** subagents do **not** inherit global rules
+(`~/.vibe/AGENTS.md`, `~/.omp/agent/RULES.md`). A subagent sees only skill
+descriptions and its own instructions. Anyone starting a subagent must therefore
+**provide the applicable rules** — otherwise the subagent works without the
+evidence, security, and Git obligations.
 
-Pflichtblock für jede Delegation (in die Instruktionen kopieren, gekürzt):
+Mandatory block for every delegation (copy into the instructions, abbreviated):
 
 ```
-Geltende Regeln (verbindlich):
-- Evidenz vor Behauptung: nichts als "behoben"/"sicher" melden ohne echten Lauf; Ergebnis nennen.
-- Sicherheit beim Schreiben: keine Secrets, Eingaben validieren, parametrisierte Queries,
-  Ausgaben kodieren, Rechte minimal; CodeGuard-Regeln sinngemäß anwenden.
-- Kein Schreiben/Ändern fremder Dateien außerhalb des Auftrags; keine Bestätigung erfinden.
-- Kein Git-Commit/Push, außer ausdrücklich beauftragt.
-- Am Ende: was getan, was belegt, was offen (in dieser Reihenfolge), plus Restrisiko.
+Applicable rules (binding):
+- Evidence before claims: never report "fixed"/"secure" without a real run; state the result.
+- Security while writing: no secrets, validate inputs, parameterized queries,
+  encode outputs, least privilege; apply CodeGuard rules in spirit.
+- Do not write/modify other people's files outside the assignment; never invent confirmation.
+- No Git commit/push unless explicitly requested.
+- At the end: what was done, what is evidenced, what remains open (in that order), plus residual risk.
 ```
 
-Regel: kein rekursiver Council im Subagenten; keine Verdopplung des gesamten
-Regelwerks — der Block ist die minimale, entscheidungsrelevante Teilmenge.
+Rule: no recursive Council inside a subagent; no duplication of the entire rule
+set — the block is the minimal decision-relevant subset.

@@ -1,43 +1,42 @@
-# Gemeinsame Control-Matrix (Quality · Security · Legal · Git)
+# Shared control matrix (quality · security · legal · Git)
 
-Version 1.0 · Eine Matrix statt vier Regelwerken. Jede Zeile: eine Anforderung,
-eine Primärquelle, ein Beleg, ein Gate. Bereiche: `legal-compliance`
-(Recht/Privacy/Lizenz), `software-quality` (Code/Security/Reliability),
-`ai-council` (Entscheidung/Git).
+Version 1.0 · One matrix instead of four rule sets. Each row: one requirement, one
+primary source, one piece of evidence, one gate. Areas: `legal-compliance`
+(law/privacy/licensing), `software-quality` (code/security/reliability), and
+`ai-council` (decisions/Git).
 
-| ID | Anforderung | Primärquelle (Version) | Beleg | Gate | Skill |
+| ID | Requirement | Primary source (version) | Evidence | Gate | Skill |
 |---|---|---|---|---|---|
-| QA-01 | Typen/Build fehlerfrei | Projektvertrag (`tsconfig`) | `pnpm typecheck` | L1+ | software-quality |
-| QA-02 | Fachliche Tests für geänderte Logik | Test Pyramid | `pnpm test` | L1+ | software-quality |
-| QA-03 | Testaussagekraft (Fehler würde rot) | Mutation/Fehlerinjektion | gezielte Mutation | L3 | software-quality |
-| QA-04 | Keine zyklischen Importe | Evolutionary Architecture (Fitness Function) | `import-cycles.mjs` | L2+ | software-quality |
-| QA-05 | Keine ungenutzten Abhängigkeiten | YAGNI/Dependency Hygiene | `knip` (konfiguriert) | L2 | software-quality |
-| QA-06 | Duplikation unter Schwellwert | DRY (pragmatisch) | `jscpd` | L2 | software-quality |
-| QA-07 | Fehlerbehandlung an jeder Grenze (Timeout, Fehlerpfad) | Reliability/SRE-Praxis | Code + Test | L2+ | software-quality |
-| QA-08 | Nebenläufigkeit: keine Race/Deadlock in Kernpfaden | SRE/Reliability | Test/Review | L3 | software-quality |
-| QA-09 | Performance gemessen, nicht geschätzt | ISO/IEC 25010 Performance | Messung | L3 | software-quality |
-| QA-10 | Barrierefreiheit (WCAG 2.2 AA) | WCAG / EN 301 549 | axe-Tests | L2+ | software-quality |
-| SEC-01 | Keine Secrets in Code/Historie | CWE-798, CodeGuard 1.x | gitleaks | L1+ | software-quality |
-| SEC-02 | Eingaben validiert, Ausgaben kodiert | ASVS 5.0.0, CWE-20/79 | CodeGuard-Regeln, Review | L2+ | software-quality |
-| SEC-03 | Parametrisierte Queries | CWE-89 | Review/Test | L2+ | software-quality |
-| SEC-04 | Zugriffskontrolle an jeder Grenze, deny-by-default | ASVS, CWE-284/639 | Review/Test | L2+ | software-quality |
-| SEC-05 | Moderne Kryptografie, keine Eigenbau-Krypto | ASVS, CWE-327 | CodeGuard 1-crypto | L2+ | software-quality |
-| SEC-06 | Dependencies ohne bekannte CVEs (high/critical) | OSV/SSDF | osv-scanner, `pnpm audit` | L2+ | software-quality |
-| SEC-07 | SBOM + Lizenzinventar aktuell | CRA-Vorbereitung, CycloneDX 1.7 | `compliance/` | Release | legal-compliance |
-| SEC-08 | Keine öffentliche Exposition lokaler Dienste | Least Privilege | Manifest/Bind-Config | L2+ | software-quality |
-| SEC-09 | KI/Tool-Grenzen: Prompt-Injection, Datensendung | OWASP GenAI | Review + `pii-flow-scan` | L2+ | software-quality + legal-compliance |
-| LEG-01 | Lizenz-/Urheberrechtslage geklärt | UrhG, ISO/IEC 5230 | Lizenzinventar | Release | legal-compliance |
-| LEG-02 | Datenschutz: Zweck, Rechtsgrundlage, Minimierung | DSGVO Art. 5/6/25 | Datenfluss-Inventar | Release | legal-compliance |
-| LEG-03 | Drittlandtransfers dokumentiert | DSGVO Art. 44 ff. | `THIRD-PARTY-APIS.md` | Release | legal-compliance |
-| LEG-04 | Doku deckungsgleich mit Verhalten | Art. 13 DSGVO, UWG § 5 | Diffs | Release | legal-compliance |
-| GIT-01 | Atomare Commits, keine Sammelcommits | Git-Governance-Policy | `git log` | jeder Commit | ai-council |
-| GIT-02 | Keine Secrets/Artefakte committet | Policy §7 | Review + gitleaks | jeder Commit | ai-council |
-| GIT-03 | Öffentliche Veröffentlichung nur ohne offene Critical/High | Policy §13 | Risikoregister | Release | ai-council |
-| AGT-01 | Kein unbelegter Erfolg (Build/Test-Behauptung ohne Lauf) | Policy §2 | Tool-Output | jede Antwort | ai-council |
+| QA-01 | Types/build pass | project contract (`tsconfig`) | `pnpm typecheck` | L1+ | software-quality |
+| QA-02 | Functional tests for changed logic | Test Pyramid | `pnpm test` | L1+ | software-quality |
+| QA-03 | Test strength (a defect would turn it red) | mutation/fault injection | targeted mutation | L3 | software-quality |
+| QA-04 | No cyclic imports | Evolutionary Architecture (fitness function) | `import-cycles.mjs` | L2+ | software-quality |
+| QA-05 | No unused dependencies | YAGNI/dependency hygiene | `knip` (configured) | L2 | software-quality |
+| QA-06 | Duplication below threshold | DRY (pragmatic) | `jscpd` | L2 | software-quality |
+| QA-07 | Error handling at every boundary (timeout, error path) | reliability/SRE practice | code + test | L2+ | software-quality |
+| QA-08 | Concurrency: no races/deadlocks in critical paths | SRE/reliability | test/review | L3 | software-quality |
+| QA-09 | Performance measured, not estimated | ISO/IEC 25010 Performance | measurement | L3 | software-quality |
+| QA-10 | Accessibility (WCAG 2.2 AA) | WCAG / EN 301 549 | axe tests | L2+ | software-quality |
+| SEC-01 | No secrets in code/history | CWE-798, CodeGuard 1.x | gitleaks | L1+ | software-quality |
+| SEC-02 | Inputs validated, outputs encoded | ASVS 5.0.0, CWE-20/79 | CodeGuard rules, review | L2+ | software-quality |
+| SEC-03 | Parameterized queries | CWE-89 | review/test | L2+ | software-quality |
+| SEC-04 | Access control at every boundary, deny by default | ASVS, CWE-284/639 | review/test | L2+ | software-quality |
+| SEC-05 | Modern cryptography, no home-grown crypto | ASVS, CWE-327 | CodeGuard 1-crypto | L2+ | software-quality |
+| SEC-06 | Dependencies without known CVEs (high/critical) | OSV/SSDF | osv-scanner, `pnpm audit` | L2+ | software-quality |
+| SEC-07 | Current SBOM + license inventory | CRA preparation, CycloneDX 1.7 | `compliance/` | release | legal-compliance |
+| SEC-08 | No public exposure of local services | least privilege | manifest/bind config | L2+ | software-quality |
+| SEC-09 | AI/tool boundaries: prompt injection, data sending | OWASP GenAI | review + `pii-flow-scan` | L2+ | software-quality + legal-compliance |
+| LEG-01 | License/copyright position resolved | UrhG, ISO/IEC 5230 | license inventory | release | legal-compliance |
+| LEG-02 | Privacy: purpose, legal basis, minimization | DSGVO Art. 5/6/25 | data flow inventory | release | legal-compliance |
+| LEG-03 | Third-country transfers documented | DSGVO Art. 44 ff. | `THIRD-PARTY-APIS.md` | release | legal-compliance |
+| LEG-04 | Documentation matches behaviour | Art. 13 DSGVO, UWG § 5 | diffs | release | legal-compliance |
+| GIT-01 | Atomic commits, no omnibus commits | Git governance policy | `git log` | every commit | ai-council |
+| GIT-02 | No secrets/artifacts committed | Policy §7 | review + gitleaks | every commit | ai-council |
+| GIT-03 | Public publication only without open Critical/High | Policy §13 | risk register | release | ai-council |
+| AGT-01 | No unevidenced success (build/test claim without a run) | Policy §2 | tool output | every response | ai-council |
 
-## Regel gegen Redundanz
+## Rule against redundancy
 
-Ein Bedürfnis wird **einmal** einer Control-ID zugeordnet. Neue Frameworks
-begründen keine neue Zeile, wenn eine bestehende ID die Anforderung schon
-abdeckt; sie ergänzen höchstens die Quelle. Bei Konflikt zwischen Skills gilt:
-Recht (LEG) > Security (SEC) > Qualität (QA) > Stil.
+Assign a need to **one** control ID. A new framework does not justify a new row if
+an existing ID already covers the requirement; at most it extends the source. If
+skills conflict: law (LEG) > security (SEC) > quality (QA) > style.

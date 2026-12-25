@@ -7,71 +7,71 @@ metadata:
   policy: "~/.agents/skills/ai-council/references/engineering-governance-policy.md"
 ---
 
-# Software Quality & Security — operative Umsetzung
+# Software Quality & Security — operational implementation
 
-Betreibt die kanonische Policy
+Operates the canonical policy
 `skill://ai-council` → `~/.agents/skills/ai-council/references/engineering-governance-policy.md`.
-Diese Datei ist der Einstieg; die Policy ist verbindlich.
+This file is the entry point; the policy is binding.
 
-**Grenze, die immer gilt:** Kein Score, keine Zertifizierung, keine Garantie.
-Ein grüner Lauf belegt die *automatisierte* Teilmenge, nicht Sicherheit.
+**Boundary that always applies:** no score, certification, or guarantee. A green
+run evidences the *automated* subset, not security.
 
-## Wann laden
+## When to load
 
-- Vor nicht-trivialem Code (Feature, Modul, Migration, Refactoring)
-- Architektur-/Designentscheidung, Modulgrenzen, neue Abhängigkeit
-- Security-relevante Änderung (Auth, Input, Dateien, Netz, Secrets, MCP/Tools)
-- Fehlersuche bei Build/Test/Performance, Flaky Tests, Speicher/CPU
-- Review eines Diffs oder eines Repositories (Audit)
-- Vor Release/Tag/Push in ein öffentliches Ziel
+- Before nontrivial code (feature, module, migration, refactoring)
+- Architecture/design decision, module boundaries, new dependency
+- Security-relevant change (auth, input, files, network, secrets, MCP/tools)
+- Build/test/performance debugging, flaky tests, memory/CPU
+- Review of a diff or repository (audit)
+- Before release/tag/push to a public target
 
-Nicht laden für triviale, konventionsgedeckte Änderungen (L0) — dann genügt der
-`ai-council`-Entscheid plus `codeguard`-Regeln.
+Do not load for trivial convention-covered changes (L0); the `ai-council`
+decision plus `codeguard` rules are enough.
 
-## Ablauf
+## Procedure
 
-1. **CodeGuard zuerst, nicht zuletzt.** `skill://codeguard` lädt die
-   Regelgruppen (always-apply: hardcoded credentials, crypto algorithms,
-   digital certificates; dann tag-/sprachbasiert). Regeln **vor** dem
-   Schreiben anwenden, nicht als nachgelagerter Scanner.
-2. **Umfang bestimmen** (Policy § 4): L1 Routine / L2 Significant / L3 High Risk.
-3. **Anforderungen belegen**: `references/quality-framework-registry.md`,
-   `references/security-framework-registry.md`, zentrale
-   `references/control-matrix.md`. Jede Anforderung mit Quelle **und Version**.
-4. **Messen statt raten**: `references/toolchain.md` — welche Werkzeuge für
-   welchen Stack, was sie wirklich beweisen, was sie nicht können.
-5. **Findings dokumentieren** nach `references/findings-schema.md`
-   (ID, Repo/Branch, Datei:Zeile, Reproduktion, Framework-Referenz, CWE/CVE,
-   Risiko, Konfidenz). Bestätigt ≠ Verdacht ≠ nicht prüfbar.
-6. **Beheben, was eindeutig lösbar ist** (Policy § 6 Reihenfolge), in kleinen,
-   prüfbaren Schritten; Verhalten und öffentliche Schnittstellen erhalten.
-7. **Verifizieren**: Build/Tests/Scan tatsächlich laufen lassen, Ergebnis
-   nennen; bei Performance Vorher-/Nachher-Messung.
+1. **CodeGuard first, not last.** `skill://codeguard` loads rule groups
+   (always-apply: hardcoded credentials, crypto algorithms, digital certificates;
+   then tag/language-based). Apply rules **before** writing, not as an
+   after-the-fact scanner.
+2. **Determine scope** (Policy § 4): L1 Routine / L2 Significant / L3 High Risk.
+3. **Evidence requirements**: `references/quality-framework-registry.md`,
+   `references/security-framework-registry.md`, and the central
+   `references/control-matrix.md`. Every requirement needs a source **and
+   version**.
+4. **Measure instead of guessing**: `references/toolchain.md` — which tools for
+   which stack, what they actually prove, and what they cannot do.
+5. **Document findings** using `references/findings-schema.md` (ID, repo/branch,
+   file:line, reproduction, framework reference, CWE/CVE, risk, confidence).
+   Confirmed ≠ suspected ≠ unverifiable.
+6. **Fix what is unambiguously solvable** (Policy § 6 order) in small, verifiable
+   steps; preserve behaviour and public interfaces.
+7. **Verify**: actually run builds/tests/scans and state the result; measure
+   before/after for performance work.
 8. **Gate + Git** (Policy § 7, `skill://ai-council` →
-   `~/.agents/skills/ai-council/references/git-governance-policy.md`): atomarer Commit, keine
-   Sammelcommits, keine Secrets, kein Push bestätigter schwerwiegender
-   Findings in öffentliche Ziele.
+   `~/.agents/skills/ai-council/references/git-governance-policy.md`): atomic
+   commit, no omnibus commits, no secrets, no push of confirmed serious findings
+   to public targets.
 
 ## Progressive disclosure
 
-| Datei | Zweck |
+| File | Purpose |
 |---|---|
-| `references/quality-framework-registry.md` | Qualitäts-/Architektur-/Test-Frameworks mit Version |
-| `references/security-framework-registry.md` | Security-Frameworks/Standards mit Version |
-| `references/control-matrix.md` | gemeinsame Matrix Qualität/Security/Legal/Git |
-| `references/quality-gates.md` | Gate-Stufen, Baseline, Suppression-Regeln, Release-Kriterien |
-| `references/audit-playbook.md` | Prüfdimensionen: Code, Architektur, Reliability, Performance, AI-Code, Testing |
-| `references/findings-schema.md` | Finding-Schema inkl. CWE/CVE/Konfidenz |
-| `references/toolchain.md` | Werkzeugauswahl, Aufrufe, Grenzen |
-| `tools/import-cycles.mjs` | zyklische Importe (zero-dep) |
+| `references/quality-framework-registry.md` | quality/architecture/testing frameworks with versions |
+| `references/security-framework-registry.md` | security frameworks/standards with versions |
+| `references/control-matrix.md` | shared quality/security/legal/Git matrix |
+| `references/quality-gates.md` | gate levels, baseline, suppression rules, release criteria |
+| `references/audit-playbook.md` | review dimensions: code, architecture, reliability, performance, AI code, testing |
+| `references/findings-schema.md` | finding schema incl. CWE/CVE/confidence |
+| `references/toolchain.md` | tool selection, invocations, limits |
+| `tools/import-cycles.mjs` | cyclic imports (zero-dependency) |
 
-## Anti-Muster, die diese Skill ausdrücklich verhindert
+## Anti-patterns this skill explicitly prevents
 
-- Dogmatisches SOLID/DRY: Abstraktionen ohne zweiten Nutzer.
-- Coverage als Qualitätsmaß; Tests ohne Assertion; Tests, die auf Mocks statt
-  auf Verhalten prüfen; deaktivierte Tests, um Gates zu bestehen.
-- `any`/`@ts-ignore`/Lint-Disable als Standardlösung; breite `catch`-Blöcke,
-  die Fehler verschlucken.
-- Scannerergebnis als Freigabe; Findings ohne Beleg; erfundene Benchmarks.
-- Vollständige Neuentwicklung funktionierender Komponenten statt gezielter
-  Verbesserung.
+- Dogmatic SOLID/DRY: abstractions without a second user.
+- Coverage as a quality metric; tests without assertions; tests checking mocks
+  instead of behaviour; disabling tests to pass gates.
+- `any`/`@ts-ignore`/lint-disable as default solutions; broad `catch` blocks that
+  swallow errors.
+- Scanner result as approval; findings without evidence; invented benchmarks.
+- Complete rewrites of working components instead of targeted improvement.

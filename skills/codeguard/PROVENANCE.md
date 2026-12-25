@@ -1,43 +1,43 @@
 # CodeGuard — Provenance & Update Record
 
-| Feld | Wert |
+| Field | Value |
 |---|---|
-| Upstream | https://github.com/cosai-oasis/project-codeguard (offizielle Organisation COSAI/OASIS) |
-| Subtree | `skills/codeguard` (native Agent Skill, agentskills.io-Format) |
+| Upstream | https://github.com/cosai-oasis/project-codeguard (official COSAI/OASIS organization) |
+| Subtree | `skills/codeguard` (native Agent Skill, agentskills.io format) |
 | Commit | `1da7e109679306267fab779126a566c1d237fd20` |
-| Commit-Datum | 2026-11-18 16:27:31 -0500 |
-| Skill-Version (Frontmatter) | 1.5.0 |
-| Abgerufen | 2026-11-25 |
-| Lizenz | CC-BY-4.0 (Attribution 4.0 International) — Attribution siehe `LICENSE.md` |
-| Regeln | 23 Dateien: 20 × `codeguard-0-*`, 3 × `codeguard-1-*` |
-| Lokale Modifikationen | **keine** — Inhalt byte-identisch zum Upstream-Subtree (diff-verifiziert 2026-11-25) |
+| Commit date | 2026-11-18 16:27:31 -0500 |
+| Skill version (frontmatter) | 1.5.0 |
+| Retrieved | 2026-11-25 |
+| License | CC-BY-4.0 (Attribution 4.0 International) — attribution in `LICENSE.md` |
+| Rules | 23 files: 20 × `codeguard-0-*`, 3 × `codeguard-1-*` |
+| Local modifications | **none** — content is byte-identical to the upstream subtree (diff-verified 2026-11-25) |
 
-## Abgrenzung zum alten Repository
+## Boundary with the old repository
 
-Das frühere Repository `project-codeguard/rules` wird **nicht** verwendet. Geprüft
-am 2026-11-25: keine Referenzen auf `project-codeguard/rules` in den lokalen
-Konfigurationen. Einzige Quelle ist `cosai-oasis/project-codeguard`.
+The former `project-codeguard/rules` repository is **not** used. Checked on
+2026-11-25: no references to `project-codeguard/rules` in local configurations.
+The sole source is `cosai-oasis/project-codeguard`.
 
-## Update-Verfahren (reproduzierbar, kein Auto-Update)
+## Update procedure (reproducible, no auto-update)
 
 ```bash
 git clone --depth 1 https://github.com/cosai-oasis/project-codeguard.git /tmp/cg
 cp -r /tmp/cg/skills/codeguard/. ~/.agents/skills/codeguard/
 cp /tmp/cg/LICENSE.md ~/.agents/skills/codeguard/LICENSE.md
-git -C /tmp/cg rev-parse HEAD   # neuen Commit hier eintragen
+git -C /tmp/cg rev-parse HEAD   # record the new commit here
 diff -r /tmp/cg/skills/codeguard ~/.agents/skills/codeguard
 ```
 
-Regeln: (1) Update nur nach Sichtung des Upstream-Diffs (Regeln sind
-Sicherheitsinhalt, kein Code). (2) Kein unkontrolliertes Auto-Update.
-(3) Lokale Anpassungen nie im Upstream-Subtree, sondern als separate Datei
-(z. B. `PROJECT-NOTES.md`) — sonst ist die Integritätsprüfung wertlos.
-(4) Nach dem Update Frontmatter-Version prüfen und hier eintragen.
+Rules: (1) update only after reviewing the upstream diff (rules are security
+content, not code). (2) No uncontrolled auto-update. (3) Never make local changes
+in the upstream subtree; use a separate file (e.g. `PROJECT-NOTES.md`) — otherwise
+the integrity check is worthless. (4) After updating, check the frontmatter version
+and record it here.
 
-## Integritätsprüfung
+## Integrity check
 
 ```bash
 git clone --depth 1 https://github.com/cosai-oasis/project-codeguard.git /tmp/cg-check
 diff -r /tmp/cg-check/skills/codeguard ~/.agents/skills/codeguard
-# Erwartung: nur PROVENANCE.md/LICENSE.md unterscheiden sich
+# Expected: only PROVENANCE.md/LICENSE.md differ
 ```

@@ -1,53 +1,52 @@
-# Toolchain — Qualität & Security (Stand 2026-11-25)
+# Toolchain — quality & security (as of 2026-11-25)
 
-Alle genannten Werkzeuge sind lokal, read-only gegenüber dem Projekt, ohne
-Telemetrie. Die Tabelle nennt auch, was **nicht** funktioniert — das ist Teil
-des Ergebnisses.
+All listed tools are local, read-only toward the project, and send no telemetry.
+The table also states what **does not** work — that is part of the result.
 
-## 1. Installiert und wirksam (verifiziert)
+## 1. Installed and effective (verified)
 
-| Werkzeug | Version | Zweck | Grenze |
+| Tool | Version | Purpose | Limit |
 |---|---|---|---|
-| `tsc` (`pnpm typecheck`) | Projekt | Typen, Build-Vertrag | keine Logikfehler |
-| `vitest` | Projekt | Unit-/Integrationstests | Qualität hängt an den Assertions |
-| `axe-core` + Playwright | Projekt | Barrierefreiheit, UI-Flows | prüft nicht Verständlichkeit |
-| `gitleaks` | 8.30.1 | Secrets in History + Baum | Musterbasiert |
-| `osv-scanner` | 2.7.1 | bekannte CVEs | nur bekannte |
-| `knip` | 6.48.0 | ungenutzte Dateien/Exports/Dependencies | **braucht Entry-Point-Konfiguration**, sonst False Positives (Manifest-Entry-Points, CLI-Skripte) |
-| `jscpd` | 5.4.3 | Codeduplikation | Token-Schwelle subjektiv |
-| `import-cycles.mjs` (eigenes, zero-dep) | 1.0 | zyklische relative Importe, Self-Imports | löst keine Alias-/Paket-Importe |
-| `opengrep`/`semgrep` | nicht installierbar (Py 3.15: `ruamel.yaml.clib` kein Wheel) | SAST | über CI-Action oder Python 3.12 nutzen |
-| `dependency-cruiser` | 18.9.0 global | Architekturregeln | **wirkungslos global** (0 Module ohne lokale TS-Auflösung) → nur als devDependency + Config |
+| `tsc` (`pnpm typecheck`) | project | types, build contract | no logic errors |
+| `vitest` | project | unit/integration tests | quality depends on assertions |
+| `axe-core` + Playwright | project | accessibility, UI flows | does not check comprehensibility |
+| `gitleaks` | 8.30.1 | secrets in history + tree | pattern-based |
+| `osv-scanner` | 2.7.1 | known CVEs | known only |
+| `knip` | 6.48.0 | unused files/exports/dependencies | **requires entry-point configuration**, otherwise false positives (manifest entry points, CLI scripts) |
+| `jscpd` | 5.4.3 | code duplication | token threshold is subjective |
+| `import-cycles.mjs` (own, zero-dependency) | 1.0 | cyclic relative imports, self-imports | does not resolve alias/package imports |
+| `opengrep`/`semgrep` | not installable (Py 3.15: no `ruamel.yaml.clib` wheel) | SAST | use CI Action or Python 3.12 |
+| `dependency-cruiser` | 18.9.0 global | architecture rules | **ineffective globally** (0 modules without local TS resolution) → only as devDependency + config |
 
-## 2. Bewusst nicht installiert (Begründung)
+## 2. Deliberately not installed (rationale)
 
-| Werkzeug | Grund |
+| Tool | Reason |
 |---|---|
-| SonarQube | Server + DB, für lokale Einzelprojekte unverhältnismäßig |
-| CodeQL | nur in GitHub-CI sinnvoll (Lizenz/Setup), lokal nicht praktikabel |
-| Trivy/Grype | redundant zu osv-scanner + syft (keine Container im Repo) |
-| Stryker (Mutation) | teuer; gezielt einsetzen, nicht global |
-| ESLint/Biome | Projekt hat keine Lint-Konfiguration; ein Neuaufsetzen erzeugt hunderte Findings ohne Baseline → separater, geplanter Schritt statt Nebenwirkung |
-| Lighthouse/k6 | nur bei Web-Performance-/Lastzielen sinnvoll |
+| SonarQube | server + database, disproportionate for local individual projects |
+| CodeQL | practical only in GitHub CI (license/setup), not locally |
+| Trivy/Grype | redundant with osv-scanner + syft (no containers in repo) |
+| Stryker (mutation) | expensive; use selectively, not globally |
+| ESLint/Biome | project has no lint configuration; adding one creates hundreds of findings without a baseline → separate planned step, not a side effect |
+| Lighthouse/k6 | useful only for web performance/load targets |
 
-## 3. Aufrufe
+## 3. Invocations
 
 ```bash
-# Typen + Tests + Audit (Projektstandard)
+# Types + tests + audit (project standard)
 pnpm typecheck && pnpm test:vitest
-# Dead code / ungenutzte Abhängigkeiten (nach knip.json-Konfiguration)
+# Dead code / unused dependencies (after knip.json configuration)
 knip --no-progress
-# Duplikation
+# Duplication
 jscpd --min-lines 12 --min-tokens 90 --reporters console --ignore "**/node_modules/**,**/dist/**" packages scripts
-# Import-Zyklen
+# Import cycles
 node ~/.agents/skills/software-quality/tools/import-cycles.mjs packages/*/src
-# Secrets + CVEs (siehe legal-compliance)
+# Secrets + CVEs (see legal-compliance)
 gitleaks git . --redact ; osv-scanner scan source --lockfile=pnpm-lock.yaml
 ```
 
-## 4. Was ein grüner Lauf beweist
+## 4. What a green run proves
 
-Nur die automatisierbare Teilmenge: Typen, bekannte CVEs, Muster,
-Kennzeichnung, Importzyklen, Duplikation. **Nicht** bewiesen: Korrektheit der
-Fachlogik, Sicherheit gegen unbekannte Angriffe, Verständlichkeit, UX,
-Performance unter realer Last. Diese Punkte brauchen Review, Test, Messung.
+Only the automatable subset: types, known CVEs, patterns, marking, import cycles,
+duplication. **Not proven:** correctness of domain logic, security against unknown
+attacks, comprehensibility, UX, or performance under real load. These require
+review, testing, and measurement.

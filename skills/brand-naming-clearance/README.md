@@ -1,13 +1,13 @@
 # brand-naming-clearance
 
-Reproduzierbarer Markenfindungs- und Clearance-Workflow für Software-Produkte:
-Kandidatenpool → deterministisches Screening → hartes Domain-Gate (RDAP/WHOIS) →
-Kollisions-Screening → adversariale Nachbarschaftsprüfung → gewichtete Bewertung →
-deutschsprachiger Entscheidungsvorlage-Bericht.
+Reproducible brand discovery and clearance workflow for software products:
+candidate pool → deterministic screening → hard domain gate (RDAP/WHOIS) →
+collision screening → adversarial neighborhood review → weighted assessment →
+decision-template report in clear English.
 
-Enthält das Gate **BRAND_AND_TRADEMARK_CLEARANCE** mit den Stufen
-INTERNAL_WORKING_NAME / CLOSED_BETA_BRAND / PUBLIC_COMMERCIAL_BRAND und die
-deterministischen Node-Skripte (keine Abhängigkeiten) aus R-NAME-02.
+Contains the **BRAND_AND_TRADEMARK_CLEARANCE** gate with the levels
+INTERNAL_WORKING_NAME / CLOSED_BETA_BRAND / PUBLIC_COMMERCIAL_BRAND and the
+deterministic Node scripts (no dependencies) from R-NAME-02.
 
-Eintrag: `SKILL.md` · Referenzen: `references/` · Vorlagen: `templates/` · Skripte: `scripts/`
-Erstanwendung: R-NAME-02 (2026-11-26), Evidenz-Artefakte: `~/agentic-coding/brand-research/`.
+Entry point: `SKILL.md` · References: `references/` · Templates: `templates/` · Scripts: `scripts/`
+First use: R-NAME-02 (2026-11-26), evidence artifacts: `~/agentic-coding/brand-research/`.

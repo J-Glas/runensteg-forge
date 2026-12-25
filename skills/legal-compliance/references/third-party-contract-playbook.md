@@ -1,89 +1,88 @@
 # Third-Party API & Contract Compliance Playbook
 
-Version 1.0 · Prüft Dienste, APIs, SDKs, Modelle und externe Integrationen auf
-vertragliche und tatsächliche Zulässigkeit. Rechtsanker: BGB (§§ 305–310 AGB,
-§§ 327 ff. digitale Produkte, §§ 535, 631), UWG (§§ 3, 4, 16), UrhG (§ 44b
-TDM-Vorbehalt, §§ 69d/69e), DSGVO (Art. 28, 44 ff.), GeschGehG, AI Act
-(Art. 25 bei Weiterverwendung als eigenes KI-System), CRA (Lieferkette).
+Version 1.0 · Reviews services, APIs, SDKs, models, and external integrations for
+contractual and actual permissibility. Legal anchors: BGB (§§ 305–310 standard
+terms, §§ 327 ff. digital products, §§ 535, 631), UWG (§§ 3, 4, 16), UrhG (§ 44b
+TDM reservation, §§ 69d/69e), DSGVO (Art. 28, 44 ff.), GeschGehG, AI Act (Art. 25
+when reused as one's own AI system), CRA (supply chain).
 
-**Ausgangsregel:** Technische Möglichkeit ≠ rechtliche/vertragliche Zulässigkeit.
-ToS, AUP und API-Policies sind Vertragsbedingungen, keine Empfehlungen.
+**Starting rule:** technical possibility ≠ legal/contractual permissibility. ToS,
+AUP, and API policies are contract terms, not recommendations.
 
-## 1. Inventar je Integration
+## 1. Inventory per integration
 
-| Feld | Inhalt |
+| Field | Content |
 |---|---|
-| Dienst / API / SDK | Name, Version, Betreiber, Sitz, Konzernmutter |
-| Zweck im Produkt | konkret, mit Codeverweis |
-| Datenfluss | gesendete Felder, Richtung, Häufigkeit, Volumen |
-| Personenbezug | ja/nein/möglich; besondere Kategorien |
-| Vertragsbasis | ToS-Version + Datum, DPA/AVV (vorhanden? verlinkt? **nicht erfinden**), Enterprise-/Free-Tier-Unterschiede |
-| Nutzungsgrenzen | kommerzielle Nutzung, Weitergabe, Automatisierung, Scraping, Rate Limits, Concurrent-Limits, Caching |
-| Datenverwendung | Training mit Eingaben? Retention? Menschliche Einsicht? Subprozessoren? |
-| Transfer | Land, Grundlage (Adequacy/SCC/TIA), Sub-Prozessoren |
-| Kosten | Free-Tier-Grenzen, Preisänderungsrisiko, Abrechnung |
-| Pflichten | Attribution, Branding-Regeln, „Powered by"-Anforderungen, Logo-Nutzung |
-| Kündigung/Exit | Datenexport, Löschung, Lock-in |
+| Service / API / SDK | name, version, operator, registered office, parent company |
+| Product purpose | specific, with code reference |
+| Data flow | fields sent, direction, frequency, volume |
+| Personal data | yes/no/possible; special categories |
+| Contract basis | ToS version + date, DPA (present? linked? **do not invent**), enterprise/free-tier differences |
+| Usage limits | commercial use, redistribution, automation, scraping, rate limits, concurrency limits, caching |
+| Data use | training on inputs? retention? human access? subprocessors? |
+| Transfer | country, basis (adequacy/SCC/TIA), subprocessors |
+| Cost | free-tier limits, price-change risk, billing |
+| Obligations | attribution, branding rules, “Powered by” requirements, logo use |
+| Termination/exit | data export, deletion, lock-in |
 
-## 2. Prüfpunkte mit typischen Fallen
+## 2. Review points and common pitfalls
 
-**Nutzungsrechte & Grenzen**
-- Kommerzielle Nutzung im Free-Tier oft untersagt oder an Bedingungen geknüpft.
-- Weitergabe von API-Ergebnissen an Endnutzer teils limitiert.
-- Automatisierung/Scraping: oft ausdrücklich verboten, auch wenn technisch
-  trivial (relevant: Moodle-/Hochschul-Systeme, Ticket- und Shop-Systeme).
-- Rate Limits: Verstoß = Vertragsverletzung + technisches Sperrrisiko; lokal
-  durch Backoff/Budget begrenzen.
-- Caching/Storing von Ergebnissen: häufig untersagt (z. B. bei Such-APIs).
+**Usage rights & limits**
+- Commercial use on a free tier is often prohibited or conditional.
+- Redistribution of API results to end users is sometimes limited.
+- Automation/scraping is often explicitly prohibited even when technically trivial
+  (relevant: Moodle/university systems, ticketing and shop systems).
+- Rate limits: violation = contract breach + blocking risk; constrain locally with
+  backoff/budgets.
+- Caching/storing results is frequently prohibited (e.g. search APIs).
 
-**Datenverwendung**
-- „Wir nutzen Ihre Daten zur Verbesserung unserer Dienste" = mögliche
-  Trainingsnutzung; Opt-out prüfen und dokumentieren.
-- Retention beim Anbieter (Tage/„so lange wie nötig") festhalten.
-- Menschliche Review-Klauseln bei Freitext/Dokumenten beachten.
+**Data use**
+- “We use your data to improve our services” = possible training use; check and
+  document the opt-out.
+- Record provider retention (days/“as long as necessary”).
+- Observe human-review clauses for free text/documents.
 
-**Datenschutzvertraglich**
-- AVV/DPA vorhanden? Wenn nicht belegbar: Finding (Art. 28 DSGVO), nicht
-  einfach annehmen.
-- Subprozessoren-Liste und Änderungsmechanismus (Widerspruchsrecht).
-- Drittlandtransfer: Standardvertragsklauseln + Transfer Impact Assessment
-  (TIA) mit Bewertung der Rechtslage im Zielland; bei fehlender Grundlage
-  High/Critical.
-- Rollenklarheit: Ist der Anbieter Verantwortlicher (eigene Zwecke) oder
-  Auftragsverarbeiter? Bestimmt Pflichten und Informationsbedarf.
+**Data protection terms**
+- DPA present? If not evidenced: finding (Art. 28 DSGVO), do not simply assume.
+- Subprocessor list and change mechanism (right to object).
+- Third-country transfer: standard contractual clauses + Transfer Impact
+  Assessment (TIA) evaluating the legal situation in the destination country;
+  missing basis = High/Critical.
+- Role clarity: is the provider a controller (own purposes) or a processor? This
+  determines obligations and information needs.
 
-**KI-spezifisch**
-- Werden Eingaben zum Training verwendet (Default vs. Opt-out)?
-- Ist die Weiterverwendung als eigenes Produkt eine „wesentliche Änderung"
-  i. S. d. AI Act (dann neue Anbieterrolle, Art. 25)?
-- Transparenz: Nutzer muss erkennen, dass KI beteiligt ist (Art. 50 AI Act,
-  sofern anwendbar).
-- Keine Nutzung von Marken/Modellnamen in irreführender Weise (§§ 3, 5 UWG).
+**AI-specific**
+- Are inputs used for training (default vs. opt-out)?
+- Does reuse as one's own product constitute a “substantial modification” under
+  the AI Act (new provider role, Art. 25)?
+- Transparency: users must recognize AI involvement (Art. 50 AI Act, where
+  applicable).
+- Do not use trademarks/model names misleadingly (§§ 3, 5 UWG).
 
-**Barrierefreiheit/Consumer**
-- Embed-Widgets müssen WCAG 2.2 AA nicht verschlechtern.
-- Verbraucherinformationen (Preise, Laufzeit, Kündigung) korrekt (§§ 312 ff.,
+**Accessibility/consumer**
+- Embedded widgets must not degrade WCAG 2.2 AA conformance.
+- Consumer information (prices, term, termination) must be correct (§§ 312 ff.,
   327 ff. BGB, PAngV).
 
-## 3. Bewertungsschema
+## 3. Assessment schema
 
-Für jede Integration eine Zeile im Legal Risk Register mit:
-`zulässig` · `zulässig mit Bedingungen (dokumentiert)` · `unzulässig →
-Alternative` · `Unknown / Requires Legal Review`.
-Bei „unklar": konkrete offene Frage + welche Quelle die Frage beantwortet
-(ToS-Abschnitt, Anbieterauskunft, juristische Prüfung). Keine Behauptung
-„ToS erlaubt das", ohne zitierte Klausel + Datum.
+For each integration, add one line to the Legal Risk Register:
+`permissible` · `permissible with conditions (documented)` · `not permissible →
+alternative` · `Unknown / Requires Legal Review`.
+For “unclear”: state the concrete open question and which source will answer it
+(ToS section, provider statement, legal review). Never claim “ToS permits this”
+without a cited clause + date.
 
-## 4. Bevorzugte technische Lösungen bei Konflikt
+## 4. Preferred technical solutions in case of conflict
 
-1. Lokale/offline Alternative (Local-first, Self-Hosting) — entfällt
-   Transfer- und ToS-Risiko.
-2. Anbieterwechsel zu einem mit klarer DPA/SCC und ohne Trainingsnutzung.
-3. Funktion streichen statt Risiko tragen (Scope-Reduktion).
-4. Opt-in + Datenminimierung + Redaktion, wenn Nutzen den Restrisikopreis
-   rechtfertigt (Entscheidung dokumentieren, nicht stillschweigend).
+1. Local/offline alternative (local-first, self-hosting) — removes transfer and
+   ToS risk.
+2. Switch to a provider with a clear DPA/SCC and no training use.
+3. Remove the feature rather than carry the risk (scope reduction).
+4. Opt-in + data minimization + redaction when the benefit justifies the residual
+   risk (document the decision, never silently).
 
-## 5. Nachweise
+## 5. Evidence
 
-ToS-/AUP-Auszug mit URL, Abschnitt, Abrufdatum; DPA-Verweis (oder „nicht
-belegt"); Subprozessor-Seite; TIA-Notiz; Code-Beleg der Sendestelle.
+ToS/AUP excerpt with URL, section, retrieval date; DPA reference (or “not
+evidenced”); subprocessor page; TIA note; code evidence for the sending location.

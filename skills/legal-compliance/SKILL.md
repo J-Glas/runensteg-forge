@@ -7,93 +7,88 @@ metadata:
   policy: "~/.agents/skills/ai-council/references/legal-compliance-governance-policy.md"
 ---
 
-# Legal & Compliance — operative Umsetzung
+# Legal & Compliance — operational implementation
 
-Betreibt die kanonische Policy
+Operates the canonical policy
 `skill://ai-council` → `~/.agents/skills/ai-council/references/legal-compliance-governance-policy.md`.
-Diese Datei ist der Einstieg; die Policy ist die verbindliche Quelle.
+This file is the entry point; the policy is the binding source.
 
-**Grenze, die immer gilt:** KI-generierte Bewertungen sind keine anwaltliche
-Prüfung und keine verbindliche Rechtsberatung. Ergebnisse werden als
-Ingenieurs-Bewertung mit Belegen und Konfidenz ausgewiesen; rechtlich offene
-Fragen werden eskaliert, nicht entschieden.
+**Boundary that always applies:** AI-generated assessments are not legal review
+or binding legal advice. Present results as engineering assessments with evidence
+and confidence; escalate open legal questions rather than deciding them.
 
-## Wann laden
+## When to load
 
-Trigger (Policy § 6): neue Dependency/Lizenz · neue API/Integration/ToS ·
-neue Datenfelder oder Schemaänderung · neue Logs/Telemetrie/Cookies · neue
-Assets (Bilder, Icons, Fonts, Modelle, Testdaten) · Änderungen an Auth,
-Session, Zugriffskontrolle · neue KI-Funktion oder Providerwechsel ·
-Cloud-/Sync-Integration · neue Zielgruppe/Markt · Reverse Engineering ·
-Vor Release, Store-Einreichung, Repo-Sichtbarkeit, kommerzieller Nutzung.
+Triggers (Policy § 6): new dependency/license · new API/integration/ToS · new data
+fields or schema change · new logs/telemetry/cookies · new assets (images, icons,
+fonts, models, test data) · changes to authentication, sessions, or access control
+· new AI feature or provider change · cloud/synchronization integration · new
+audience/market · reverse engineering · before release, store submission,
+repository visibility change, or commercial use.
 
-Nicht laden bei reinen Formatierungs-, Kommentar- oder Testfixes ohne
-Datenfluss- und Außenwirkung.
+Do not load for pure formatting, comment, or test fixes without data-flow or
+external impact.
 
-## Ablauf
+## Procedure
 
-1. **Anwendbarkeit** (`references/legal-source-registry.md`): Rolle
-   (Verantwortlicher/Hersteller/Anbieter/Steward), territorial, sachlich,
-   zeitlich. Nicht anwendbar ⇒ begründet dokumentieren, fertig.
-2. **Umfang** proportional: leicht / vertieft / vollständig (Policy § 6).
-3. **Prüfen** mit den Playbooks:
-   - `references/privacy-audit-playbook.md` — Dateninventar,
-     Datenflussdiagramm, Rechtsgrundlagen, Rechte, Retention, Transfers,
-     TOM, DPIA-Screening, KI-Grenzflächen.
-   - `references/ip-license-playbook.md` — Codebase, Assets, Dependencies,
-     Lizenzkompatibilität, Copyleft, Attribution, Herkunft, Marken, Patente,
-     Geschäftsgeheimnisse, KI-generierter Code.
-   - `references/third-party-contract-playbook.md` — ToS/API/AUP,
-     Automatisierung, Rate Limits, Trainingsnutzung, Subprozessoren,
-     DPA, Kosten, Attribution.
-   - `references/toolchain.md` — welche lokalen Werkzeuge wann (SBOM,
-     Lizenzen, Secrets, SAST, Policies, Barrierefreiheit); keine
-     redundanten Scanner, keine externen Scan-Dienste ohne Autorisierung.
-4. **Bewerten** nach `references/risk-classification.md` (Critical/High/
-   Medium/Low/Informational/Unknown — Requires Legal Review) mit allen
-   Pflichtfeldern inkl. Konfidenz.
-5. **Beheben**, was eindeutig und technisch lösbar ist (Policy § 8):
-   Datenminimierung, sichere Defaults, Local-first, Lizenz-/Copyright-
-   Kennzeichnung, NOTICE, SBOM, Zugriffskontrolle, Löschmechanismen.
-   Alles andere: eskalieren oder Restrisiko dokumentieren.
-6. **Dokumentieren** nach `references/documentation-artifacts.md` — nur
-   erforderliche Artefakte, deckungsgleich mit dem realen Verhalten.
-   Vorlagen: `templates/`.
-7. **Gate** (Policy § 9): offene Critical/High in Lizenz, Datenschutz oder
-   Sicherheit blockieren öffentliche Veröffentlichung — nicht die lokale
-   Entwicklung.
-8. **Verifizieren**: Nachweis je Finding (Datei/Zeile, Scanlauf, Test,
-   Vertragsklausel). Ein grüner Scan ist Evidenz für automatisierbare
-   Anforderungen, kein Konformitätsnachweis.
+1. **Applicability** (`references/legal-source-registry.md`): role
+   (controller/manufacturer/provider/steward), territorial, material, and temporal.
+   If inapplicable ⇒ document the reason and stop.
+2. **Scope** proportional: light / in-depth / complete (Policy § 6).
+3. **Review** with the playbooks:
+   - `references/privacy-audit-playbook.md` — data inventory, data flow diagram,
+     legal bases, rights, retention, transfers, TOM, DPIA screening, AI interfaces.
+   - `references/ip-license-playbook.md` — codebase, assets, dependencies, license
+     compatibility, copyleft, attribution, provenance, trademarks, patents, trade
+     secrets, AI-generated code.
+   - `references/third-party-contract-playbook.md` — ToS/API/AUP, automation, rate
+     limits, training use, subprocessors, DPA, costs, attribution.
+   - `references/toolchain.md` — which local tools to use when (SBOM, licenses,
+     secrets, SAST, policies, accessibility); no redundant scanners and no external
+     scanning services without authorization.
+4. **Assess** using `references/risk-classification.md` (Critical/High/Medium/Low/
+   Informational/Unknown — Requires Legal Review), including all mandatory fields
+   and confidence.
+5. **Remediate** what is unambiguous and technically solvable (Policy § 8): data
+   minimization, secure defaults, local-first, license/copyright marking, NOTICE,
+   SBOM, access control, deletion mechanisms. For everything else, escalate or
+   document residual risk.
+6. **Document** according to `references/documentation-artifacts.md` — only
+   required artifacts, matching actual behaviour. Templates: `templates/`.
+7. **Gate** (Policy § 9): open Critical/High findings in licensing, privacy, or
+   security block public publication — not local development.
+8. **Verify**: evidence for each finding (file/line, scan run, test, contract
+   clause). A green scan is evidence for automatable requirements, not proof of
+   conformity.
 
 ## Progressive disclosure
 
-Nur laden, was der Schritt braucht — nie den ganzen Ordner:
+Load only what the current step requires — never the entire directory:
 
-| Datei | Zweck |
+| File | Purpose |
 |---|---|
-| `references/framework-registry.md` | verifizierte Standards, Versionen, Stand, Quelle |
-| `references/legal-source-registry.md` | DE/EU-Normen, Anwendungsdaten, Software-Relevanz |
-| `references/legal-council-roles.md` | zehn Compliance-Linsen, Verdrahtung mit dem Council |
-| `references/privacy-audit-playbook.md` | Privacy-Prüfschritte + LINDDUN/SDM-Mapping |
-| `references/ip-license-playbook.md` | Urheberrecht, OSS-Lizenzen, Assets, Marken |
-| `references/third-party-contract-playbook.md` | ToS/DPA/Transfers/Subprozessoren |
-| `references/toolchain.md` | Werkzeugauswahl und Grenzen |
-| `references/risk-classification.md` | Stufen, Pflichtfelder, Konfidenz, Beispiele |
-| `references/documentation-artifacts.md` | Artefaktkatalog + Erforderlichkeitsprüfung |
-| `references/event-trigger-matrix.md` | Trigger → Prüftiefe → Artefakte (Kurzform) |
-| `templates/` | COMPLIANCE.md, RISK-REGISTER, PRIVACY-NOTICE-Checkliste, VVT, DSFA-Screening, TOM |
-| `tools/` | lokale Skripte (SBOM, Lizenzinventar, Secret-/PII-Muster, Gate) |
+| `references/framework-registry.md` | verified standards, versions, date, source |
+| `references/legal-source-registry.md` | DE/EU rules, application dates, software relevance |
+| `references/legal-council-roles.md` | ten compliance perspectives and Council integration |
+| `references/privacy-audit-playbook.md` | privacy review steps + LINDDUN/SDM mapping |
+| `references/ip-license-playbook.md` | copyright, OSS licenses, assets, trademarks |
+| `references/third-party-contract-playbook.md` | ToS/DPA/transfers/subprocessors |
+| `references/toolchain.md` | tool selection and limitations |
+| `references/risk-classification.md` | levels, mandatory fields, confidence, examples |
+| `references/documentation-artifacts.md` | artifact catalogue + necessity check |
+| `references/event-trigger-matrix.md` | trigger → review depth → artifacts (summary) |
+| `templates/` | COMPLIANCE.md, RISK-REGISTER, PRIVACY-NOTICE checklist, VVT, DSFA screening, TOM |
+| `tools/` | local scripts (SBOM, license inventory, secret/PII patterns, gate) |
 
-## Qualitätsregeln
+## Quality rules
 
-- Version + Jahr jeder Framework-/Normnennung; Entwurfsstände nicht als final
-  zitieren.
-- Pflicht vs. freiwillig vs. Empfehlung explizit kennzeichnen.
-- Keine generischen Rechtstexte; keine erfundenen Verantwortlichen,
-  Verträge, Einwilligungen, Prüfungen.
-- Fehlende Lizenzinformation ist **keine** Nutzungserlaubnis.
-- Bestehende Copyright-Hinweise nicht ohne nachgewiesene Grundlage entfernen.
-- Unlösbare Eigentums-/Herkunftsfragen bleiben offene Risiken mit
-  Verantwortlichem „Eigentümer/juristische Prüfung".
-- Für alle Runtimes identisch; nichts davon in System-Prompts kopieren.
+- Version + year for every framework/standard reference; do not cite drafts as
+  final.
+- Clearly distinguish mandatory vs. voluntary vs. recommended.
+- No generic legal texts; no invented responsible parties, contracts, consents,
+  or reviews.
+- Missing license information is **not** permission to use.
+- Do not remove existing copyright notices without a demonstrated basis.
+- Unresolvable ownership/provenance questions remain open risks assigned to
+  “owner/qualified legal review”.
+- Identical across all runtimes; do not copy any of this into system prompts.

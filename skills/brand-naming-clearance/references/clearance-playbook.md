@@ -1,50 +1,52 @@
-# clearance playbook — der Trichter im Detail
+# Clearance playbook — the funnel in detail
 
-### Stufe 1 — Kandidaten-Generierung
+### Stage 1 — Candidate generation
 
-Strategie-Familien statt Zufallssilben (jede Kandidatin trägt `cat`, `strat`, `why`, `quality`):
+Strategy families instead of random syllables (each candidate has `cat`, `strat`,
+`why`, `quality`):
 
-- Klassische Wurzeln (lat./gr.: scire, noscere, memoria, ordo, pons, liber, …)
-- Deutsche kohärente Compounds (Denk-, Merk-, Klar- …, Vorsicht vor Wörterbuch-Wörtern)
-- Internationale Abstracta (7–9 Buchstaben, 3 Silben, weiche Endungen)
-- Konzept-Metaphern (Garten, Archiv, Licht, Brücke, Karte)
-- Legacy-Kandidaten (faire Neu-Bewertung mit Evidenz)
+- Classical roots (Lat./Gk.: scire, noscere, memoria, ordo, pons, liber, …)
+- Coherent German compounds (Denk-, Merk-, Klar- …, beware of dictionary words)
+- International abstract forms (7–9 letters, 3 syllables, soft endings)
+- Concept metaphors (garden, archive, light, bridge, map)
+- Legacy candidates (fair reassessment with evidence)
 
-**Evidenzbasierte Lektion (2026-11-26, R-NAME-02):** kurze klassische Wörter (5–6 Buchstaben)
-und reine Latinismen sind im Software-Feld nahezu vollständig besetzt; überleben meist nur
-längere Wurzel-Blends („scivona-Muster“: Wurzel + unverwechselbare Endung) oder unberührte
-Compounds. Wer nach Masseneliminierung neue Kandidaten generiert, sollte das Muster der
-Überlebenden kopieren, nicht das der Gefallenen.
+**Evidence-based lesson (2026-11-26, R-NAME-02):** short classical words (5–6
+letters) and pure Latinisms are almost entirely taken in software; usually only
+longer root blends (“scivona pattern”: root + distinctive ending) or untouched
+compounds survive. When generating new candidates after mass elimination, copy the
+pattern of the survivors, not the fallen.
 
-### Stufe 2 — Screening-Regeln (deterministisch, `screen.mjs`)
+### Stage 2 — Screening rules (deterministic, `screen.mjs`)
 
-Hard-Discards: Non-ASCII, <4 Buchstaben, 4-Konsonanten-Run, Verbots-Substrings
-(Fremdmarken), Negative-Substrings (DE/EN), verbotene Komposita (word+AI/GPT/Cloud/Hub/
-Flow/Sync/Pro/Smart). Warnungen (kein Discard): Phonetik-Nähe zu bekannten Marken
-(Kölner Phonetik + Jaro-Winkler ≥0.86), th/ph-Anfänge, j/y/v/w-Mischungen, 3-Vokal-Runs.
+Hard discards: non-ASCII, <4 letters, 4-consonant run, forbidden substrings
+(third-party marks), negative substrings (DE/EN), forbidden compounds
+(word+AI/GPT/Cloud/Hub/Flow/Sync/Pro/Smart). Warnings (not discards): phonetic
+proximity to known marks (Cologne phonetics + Jaro-Winkler ≥0.86), th/ph initials,
+j/y/v/w mixes, 3-vowel runs.
 
-### Stufe 5 — Kollisions-Screening (Suchmaschinen wirksam einsetzen)
+### Stage 5 — Collision screening (using search engines effectively)
 
-Pro Kandidatin mindestens: `"<name>" software OR app OR company OR trademark` und
-`"<name>" trademark OR marke OR DPMA OR EUIPO`; bei Verdacht: OR-Kombinationen,
-GitHub/npm/pypi separat, Firmenregister-Spiegel. **Kontrollexperiment:** bei
-ungewöhnlich leeren Ergebnissen einen Nonsense-Kontrollnamen gegenprüfen (deckt
-Client-Challenge-Seiten wie PyPI auf, die HTTP 200 + Challenge statt 404 liefern).
+Per candidate, at least: `"<name>" software OR app OR company OR trademark` and
+`"<name>" trademark OR marke OR DPMA OR EUIPO`; on suspicion: OR combinations,
+GitHub/npm/pypi separately, company-register mirrors. **Control experiment:** for
+unusually empty results, check a nonsense control name (catches client-challenge
+pages such as PyPI returning HTTP 200 + challenge instead of 404).
 
-### Stufe 6 — Adversariale Nachbarschaft (der wichtigste Qualitätsschritt)
+### Stage 6 — Adversarial neighborhood (the most important quality step)
 
-Variantenliste erzeugen (`variants.mjs`), dann die realistisch verwwechselbaren Fälle
-explizit suchen: 1-Edit-Nachbarn, k/c-Schreibungen, stumme Konsonanten im EN, Autokorrektur-
-Kandidaten („hört man X, schreibt man Y?“). Belegte Fälle aus R-NAME-02:
-Noscova ↔ Noskova (Wimbledon, Autokorrektur), libessa ↔ Libresse (DE-Markenwerbung),
-denkara ↔ Tenkara, gnosira ↔ Nosira. **Die Nachbarschaft ist nie leer — die Frage ist,
-wer dort wohnt und in welcher Warenklasse.**
+Generate a variant list (`variants.mjs`), then explicitly search realistic
+confusion cases: 1-edit neighbors, k/c spellings, silent consonants in English,
+autocorrect candidates (“does X sound right but get written Y?”). Documented cases
+from R-NAME-02: Noscova ↔ Noskova (Wimbledon, autocorrect), libessa ↔ Libresse
+(German trademark advertising), denkara ↔ Tenkara, gnosira ↔ Nosira. **The
+neighborhood is never empty — the question is who lives there and in which class
+of goods.**
 
-### Scoring & Gates
+### Scoring & gates
 
-Gewichte: Recht 30 · Domain/Kosten 20 · Distinktivität 15 · Merkbarkeit 10 ·
-Internationalität 10 · Erweiterung 5 · SEO 5 · Ökosystem 5. Gate-Werte:
-PASS / FAIL / BLOCKED / NOT VERIFIED. **GATE RESEARCH_COMPLETENNESS bleibt NOT VERIFIED,
-solange die interaktive Register-Kollaboration offen ist — ein Preliminary-Bericht
-vergibt kein vollständiges Gate-Grün.** Ein gefallenes Gate kann durch Punkte nie
-kompensiert werden.
+Weights: law 30 · domain/cost 20 · distinctiveness 15 · memorability 10 ·
+internationality 10 · extension 5 · SEO 5 · ecosystem 5. Gate values: PASS / FAIL /
+BLOCKED / NOT VERIFIED. **RESEARCH_COMPLETENESS remains NOT VERIFIED while
+interactive registry collaboration is open — a preliminary report does not earn a
+full green gate.** A failed gate can never be compensated by points.

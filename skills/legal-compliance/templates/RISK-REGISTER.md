@@ -1,41 +1,42 @@
-# LEGAL RISK REGISTER — <Projekt>
+# LEGAL RISK REGISTER — <project>
 
-Stand: <YYYY-MM-DD> · Schema: `references/risk-classification.md` (14 Pflichtfelder)
+As of: <YYYY-MM-DD> · Schema: `references/risk-classification.md` (14 mandatory
+fields)
 
-Legende Stufen: **C**ritical · **H**igh · **M**edium · **L**ow · **I**nformational
-· **U**nknown / Requires Legal Review. Gate: `offen` · `behoben` ·
-`Restrisiko akzeptiert (wer/wann)` · `juristische Prüfung`.
+Level legend: **C**ritical · **H**igh · **M**edium · **L**ow · **I**nformational ·
+**U**nknown / Requires Legal Review. Gate: `open` · `remediated` · `residual risk
+accepted (who/when)` · `legal review`.
 
 ## Register
 
-### LR-001 — <Titel>
+### LR-001 — <title>
 
-| Feld | Inhalt |
+| Field | Content |
 |---|---|
-| Stufe | |
-| Beschreibung | |
-| Betroffene Dateien/Komponenten | |
-| Rechtsgrundlage/Framework | |
-| Belege | |
-| Eintrittswahrscheinlichkeit | |
-| Potenzielle Auswirkung | |
-| Empfohlene Maßnahme | |
-| Technische Umsetzung | |
-| Validierung | |
-| Restrisiko | |
-| Konfidenz | hoch / mittel / niedrig — Begründung |
-| Gate-Entscheidung | |
-| Status / Datum | |
+| Level | |
+| Description | |
+| Affected files/components | |
+| Legal basis/framework | |
+| Evidence | |
+| Likelihood | |
+| Potential impact | |
+| Recommended action | |
+| Technical implementation | |
+| Validation | |
+| Residual risk | |
+| Confidence | high / medium / low — rationale |
+| Gate decision | |
+| Status / date | |
 
-<!-- Weitere Findings als LR-002, LR-003 … im gleichen Format. -->
+<!-- Add further findings as LR-002, LR-003 … in the same format. -->
 
-## Übersicht
+## Overview
 
-| ID | Titel | Stufe | Dimension (Privacy/IP/Contract/Regulatory/A11y/Security) | Status |
+| ID | Title | Level | Dimension (privacy/IP/contract/regulatory/a11y/security) | Status |
 |---|---|---|---|---|
 | LR-001 | | | | |
 
-## Nicht geprüft (bewusst)
+## Not reviewed (deliberately)
 
-| Bereich | Grund | Nächster Schritt |
+| Area | Reason | Next step |
 |---|---|---|

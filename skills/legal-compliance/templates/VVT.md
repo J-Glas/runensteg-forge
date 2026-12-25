@@ -1,25 +1,25 @@
-# Verzeichnis von Verarbeitungstätigkeiten (Art. 30 DSGVO) — <Projekt>
+# Record of processing activities (Art. 30 DSGVO) — <project>
 
-Stand: <YYYY-MM-DD> · Nur ausfüllen, wenn die Verarbeitung tatsächlich so
-stattfindet. Keine Tätigkeiten erfinden, keine Verantwortlichen erfinden.
+As of: <YYYY-MM-DD> · Complete only when processing actually takes place this way.
+Do not invent activities or responsible parties.
 
-| Feld | Inhalt |
+| Field | Content |
 |---|---|
-| Verantwortlicher (Name, Kontakt) | <nicht benannt = offener Punkt> |
-| Ggf. gemeinsame Verantwortlichkeit (Art. 26) | |
-| Datenschutzbeauftragter | |
-| Zweck der Verarbeitung | |
-| Kategorien betroffener Personen | |
-| Kategorien personenbezogener Daten | |
-| Kategorien von Empfängern | |
-| Drittlandübermittlung + Grundlage (Art. 45/46, SCC, TIA) | |
-| Löschfristen | |
-| TOM-Verweis | `TOM.md` |
-| Rechtsgrundlage (Art. 6, ggf. § 26 BDSG, Art. 9) | |
+| Controller (name, contact) | <not assigned = open item> |
+| Joint controllership, if applicable (Art. 26) | |
+| Data protection officer | |
+| Purpose of processing | |
+| Categories of data subjects | |
+| Categories of personal data | |
+| Categories of recipients | |
+| Third-country transfer + basis (Art. 45/46, SCC, TIA) | |
+| Deletion deadlines | |
+| TOM reference | `TOM.md` |
+| Legal basis (Art. 6, where applicable § 26 BDSG, Art. 9) | |
 
-## Auftragsverarbeiter
+## Processors
 
-| Dienst | Rolle | Vertrag (AVV) belegt? | Subprozessoren | Ort |
+| Service | Role | Processing agreement (DPA) evidenced? | Subprocessors | Location |
 |---|---|---|---|---|
 
-Nicht belegte AVV sind ein Finding (Art. 28 Abs. 3 DSGVO) — nicht annehmen.
+An unevidenced DPA is a finding (Art. 28(3) DSGVO) — do not assume one exists.

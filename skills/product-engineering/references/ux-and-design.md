@@ -1,81 +1,80 @@
-# UX, UI und Designsystem
+# UX, UI, and design system
 
-Version 1.0 · Grundlagen sind Methodik (Heuristiken, Prinzipien), WCAG 2.2 AA
-ist der prüfbare Maßstab. Kein erfundener SUS-Score, keine erfundenen
-Nutzerinterviews.
+Version 1.0 · Foundations are methodology (heuristics, principles); WCAG 2.2 AA is
+the verifiable benchmark. No invented SUS scores or user interviews.
 
-## 1. Prüfmaßstab
+## 1. Review benchmark
 
-| Quelle | Art | Nutzung |
+| Source | Type | Use |
 |---|---|---|
-| **WCAG 2.2 AA** | Standard (W3C) | prüfbar: Kontrast 4.5:1, Tastatur, Fokus sichtbar, Labels, Fehlermeldungen, Reflow |
-| **EN 301 549 V4.1.1** | harmonisierte Norm | nur relevant, wenn BFSG/EAA-Anwendungsbereich erfüllt |
-| **ISO 9241-210** | Standard (Human-Centred Design) | Prozess: Nutzungskontext → Anforderungen → Gestaltung → Evaluation |
-| **Nielsen 10 Heuristiken** | Guideline | Review-Raster (siehe §3) |
-| **Laws of UX** (Fitts, Hick, Jakob, Miller, Prägnanz) | Prinzipien | Begründung von Layout-/Interaktionsentscheidungen |
-| **Gestalt-Prinzipien** | Prinzipien | Gruppierung, Nähe, Ähnlichkeit |
-| **Cognitive Load Theory** | Prinzip | progressive disclosure, chunking |
-| **Atomic Design / Design Tokens** | Methodik | Wiederverwendung statt neuer Varianten |
-| **HEART** | Methodik | Erfolgsmaße — nur mit echten Daten |
-| **SUS** | Methodik | nur mit echter Erhebung; nie schätzen |
+| **WCAG 2.2 AA** | Standard (W3C) | verifiable: contrast 4.5:1, keyboard, visible focus, labels, errors, reflow |
+| **EN 301 549 V4.1.1** | harmonized standard | relevant only when BFSG/EAA scope applies |
+| **ISO 9241-210** | Standard (Human-Centred Design) | process: usage context → requirements → design → evaluation |
+| **Nielsen 10 heuristics** | Guideline | review checklist (see §3) |
+| **Laws of UX** (Fitts, Hick, Jakob, Miller, Prägnanz) | Principles | justify layout/interaction decisions |
+| **Gestalt principles** | Principles | grouping, proximity, similarity |
+| **Cognitive Load Theory** | Principle | progressive disclosure, chunking |
+| **Atomic Design / Design Tokens** | Methodology | reuse instead of new variants |
+| **HEART** | Methodology | success measures — real data only |
+| **SUS** | Methodology | real study only; never estimate |
 
-## 2. Zustände sind Pflicht (nicht Deko)
+## 2. States are mandatory (not decoration)
 
-Jede Ansicht, die Daten lädt oder schreibt, braucht belegt: **loading**
-(skelett/Spinner ohne Layout-Sprung) · **empty** (Erklärung + nächster Schritt)
-· **error** (was passiert ist, was tun, Retry) · **success/feedback**
-(was wurde geändert) · **partial/degraded** (Offline, veraltete Daten) ·
-**long content** (Overflow, Scroll, Truncation mit Zugriff auf Volltext).
-Fehlt ein Zustand, ist das ein Befund — kein „nice to have".
+Every view that loads or writes data needs evidence for: **loading** (skeleton or
+spinner without layout shift) · **empty** (explanation + next step) · **error**
+(what happened, what to do, retry) · **success/feedback** (what changed) ·
+**partial/degraded** (offline, stale data) · **long content** (overflow, scrolling,
+truncation with access to full text). A missing state is a finding, not a “nice to
+have”.
 
-## 3. Review-Checkliste (schnell, reproduzierbar)
+## 3. Review checklist (fast, reproducible)
 
-| # | Prüfung | Wie |
+| # | Check | How |
 |---|---|---|
-| 1 | Systemstatus sichtbar? (lädt/speichert/fehlgeschlagen) | UI-Lauf |
-| 2 | Sprache des Nutzers? (keine internen Begriffe, konsistente Begriffe) | Texte lesen |
-| 3 | Kontrolle: Undo, Abbrechen, Rückgängig bei destruktiven Aktionen | Klickpfad |
-| 4 | Konsistenz: gleiche Aktion → gleiches Muster/Icon/Wort | Vergleich Ansichten |
-| 5 | Fehlervermeidung: Bestätigung nur wo nötig, Validierung vor Absenden | Formular |
-| 6 | Wiedererkennen statt Erinnern (Kontext sichtbar halten) | Ablauf |
-| 7 | Effizienz: unnötige Klicks/Dialoge entfernt | Ablauf zählen |
-| 8 | Fehlermeldung: Ursache + Lösung, kein Stacktrace | Fehler provozieren |
-| 9 | Hilfe/Doku im Kontext erreichbar | Ansicht |
-| 10 | Tastatur: alles erreichbar, Fokus sichtbar, kein Trap, ESC schließt | nur Tastatur |
-| 11 | Screenreader-Namen für Icons/Buttons, `aria-*` korrekt | axe + manuell |
-| 12 | Kontrast/Farbunabhängigkeit (Status nicht nur über Farbe) | axe + Sicht |
-| 13 | Responsive/Reflow 320 px, Zoom 200 %, kein horizontales Scrollen | Viewport |
-| 14 | Dark Mode: Kontrast und Semantik konsistent | Theme-Wechsel |
-| 15 | Konsistenz mit Designsystem: Tokens statt Einzelwerte | Code + UI |
-| 16 | Performance-Wahrnehmung: kein Layout-Sprung, kein Flackern | Lauf |
-| 17 | Keine Falschangaben (Zustand, Fortschritt, „gespeichert") | Lauf |
-| 18 | Lokalisierung: keine hardcodierten Strings, Plural/Format korrekt | Code |
+| 1 | System status visible? (loading/saving/failed) | UI run |
+| 2 | User's language? (no internal terms, consistent terminology) | read text |
+| 3 | Control: undo, cancel, revert for destructive actions | click path |
+| 4 | Consistency: same action → same pattern/icon/word | compare views |
+| 5 | Error prevention: confirmation only where needed, validation before submit | form |
+| 6 | Recognition over recall (keep context visible) | flow |
+| 7 | Efficiency: unnecessary clicks/dialogs removed | count steps |
+| 8 | Error message: cause + solution, no stacktrace | provoke error |
+| 9 | Help/docs reachable in context | view |
+| 10 | Keyboard: everything reachable, visible focus, no trap, ESC closes | keyboard only |
+| 11 | Screen-reader names for icons/buttons, correct `aria-*` | axe + manual |
+| 12 | Contrast/color independence (status not conveyed by color alone) | axe + visual |
+| 13 | Responsive/reflow at 320 px, 200% zoom, no horizontal scrolling | viewport |
+| 14 | Dark mode: consistent contrast and semantics | theme switch |
+| 15 | Design-system consistency: tokens instead of individual values | code + UI |
+| 16 | Perceived performance: no layout shift, no flicker | run |
+| 17 | No false claims (state, progress, “saved”) | run |
+| 18 | Localization: no hardcoded strings, correct plurals/formats | code |
 
-## 4. Designsystem (leichtgewichtig)
+## 4. Design system (lightweight)
 
-- **Tokens**: Farben (semantisch: `surface`, `danger` — nicht `#ff0000`),
-  Abstände (Skala), Typografie (Rolle>Größe), Radien, Schatten, Motion.
-- **Komponenten**: genau eine Implementierung je Rolle (Button, Input, Dialog,
-  Toast, Table). Zweite Variante nur mit Begründung, sonst zusammenführen.
-- **Dokumentation**: wann welche Komponente, welche Zustände, Do/Don't.
-- **Durchsetzung**: Tokens statt Rohwerten im Code (grep-basiert prüfbar);
-  neue Rohfarben sind ein Finding.
+- **Tokens:** colors (semantic: `surface`, `danger` — not `#ff0000`), spacing
+  (scale), typography (role>size), radii, shadows, motion.
+- **Components:** exactly one implementation per role (button, input, dialog,
+  toast, table). A second variant needs a reason; otherwise merge it.
+- **Documentation:** when to use each component, its states, do/don't.
+- **Enforcement:** tokens instead of raw values in code (checkable with grep); new
+  raw colors are a finding.
 
-## 5. Barrierefreiheit als Gate
+## 5. Accessibility as a gate
 
-`axe-core`-Lauf (vorhanden im Projekt) + manuelle Punkte, die axe nicht prüft:
-Tastaturreihenfolge, Fokus-Sichtbarkeit, Screenreader-Lesbarkeit von
-Statusänderungen, Verständlichkeit der Fehlermeldungen, Zeitlimits,
-Bewegung/Animation (prefers-reduced-motion).
+`axe-core` run (present in the project) + manual checks axe does not cover:
+keyboard order, focus visibility, screen-reader intelligibility of status changes,
+error-message comprehensibility, time limits, motion/animation
+(prefers-reduced-motion).
 
-## 6. Vorgehen bei Reviews ohne Live-Zugriff
+## 6. Reviews without live access
 
-Wenn keine laufende App/Screenshots verfügbar sind: Befund auf Code-Basis
-formulieren und als **nicht visuell verifiziert** kennzeichnen. Keine Aussage
-über „wirkt aufgeräumt" ohne Ansicht.
+When no running app/screenshots are available: state the finding based on code and
+mark it **not visually verified**. Make no claim that something “looks clean”
+without seeing it.
 
-## 7. Local-first UX (spezifisch)
+## 7. Local-first UX (specific)
 
-Offline-Zustand sichtbar machen · Sync-Konflikte erklären und auflösbar machen ·
-„lokal gespeichert" ehrlich anzeigen · Export/Backup als Erstklass-Funktion ·
-keine blockierenden Netzabhängigkeiten im Startpfad.
+Make offline state visible · explain sync conflicts and make them resolvable ·
+show “saved locally” honestly · make export/backup a first-class feature · no
+blocking network dependency in the startup path.

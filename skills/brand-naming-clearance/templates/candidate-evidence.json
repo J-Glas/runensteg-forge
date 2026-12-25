@@ -1,16 +1,16 @@
 {
-  "_template": "Evidenz-Akte je Finalist (Kopie je Kandidat, ausfüllen, niemals leere Felder als Erfolg werten)",
+  "_template": "Evidence record for each finalist (copy per candidate, complete it, never treat empty fields as success)",
   "name": "",
   "recordVersion": 1,
   "lastUpdated": "ISO-8601-Z",
   "namingRationale": "",
-  "trademarkSpectrum": "FANCIFUL | ARBITRARY | SUGGESTIVE | (DESCRIPTIVE/GENERIC: nicht empfehlbar)",
+  "trademarkSpectrum": "FANCIFUL | ARBITRARY | SUGGESTIVE | (DESCRIPTIVE/GENERIC: not recommended)",
   "pronunciation": { "de": "", "en": "" },
   "researchLog": [
     {
-      "source": "exakte Query oder Endpoint",
+      "source": "exact query or endpoint",
       "checkedAt": "ISO-8601-Z",
-      "finding": "NO_MATERIAL_MATCH_FOUND | SOURCE_NOT_ACCESSIBLE | SOURCE_CHALLENGED | SOURCE_REJECTED_BY_WAF | SEARCH_NOT_EXECUTED | RESEARCH_INCONCLUSIVE — plus konkreter Inhalt"
+      "finding": "NO_MATERIAL_MATCH_FOUND | SOURCE_NOT_ACCESSIBLE | SOURCE_CHALLENGED | SOURCE_REJECTED_BY_WAF | SEARCH_NOT_EXECUTED | RESEARCH_INCONCLUSIVE — plus specific content"
     }
   ],
   "linguisticScreen": { "de": "", "en": "", "fr": "", "es": "", "it": "", "pt": "", "nl": "" },
@@ -18,7 +18,7 @@
   "costs": { "registrarEvidence": [], "firstYear": "", "threeYear": "", "fiveYear": "" },
   "gates": { "DOMAIN": "", "MATERIAL_TRADEMARK_CONFLICT": "", "EXISTING_SOFTWARE_BRAND": "", "DISTINCTIVENESS": "", "THIRD_PARTY_RIGHTS": "", "LINGUISTIC_RISK": "", "RESEARCH_COMPLETENESS": "", "EVIDENCE_INTEGRITY": "" },
   "weightedScore": { "total": null, "subscores": {}, "subscoreEvidence": {} },
-  "legalRisk": "LOW_PRELIMINARY | MEDIUM | HIGH | INCOMPLETE (nie 100_PERCENT_LEGALLY_SAFE o. ä.)",
+  "legalRisk": "LOW_PRELIMINARY | MEDIUM | HIGH | INCOMPLETE (never 100_PERCENT_LEGALLY_SAFE or similar)",
   "residualRisks": [],
   "neighborhoodFindings": []
 }

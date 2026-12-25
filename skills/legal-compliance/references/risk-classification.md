@@ -1,66 +1,65 @@
-# Risk Classification — Findings, Stufen, Pflichtfelder
+# Risk Classification — findings, levels, mandatory fields
 
-Version 1.0. Jedes Compliance-Finding folgt diesem Schema, unabhängig vom
-Framework. Schema dient dem Legal Risk Register (`templates/RISK-REGISTER.md`).
+Version 1.0. Every compliance finding follows this schema regardless of the
+framework. The schema feeds the Legal Risk Register (`templates/RISK-REGISTER.md`).
 
-## Stufen
+## Levels
 
-| Stufe | Bedeutung | Typische Folge |
+| Level | Meaning | Typical consequence |
 |---|---|---|
-| **Critical** | Rechtsverstoß mit Sanktions-, Straf- oder Existenzrisiko; irreversible Offenlegung personenbezogener Daten; Lizenzverstoß, der die Distribution rechtlich unmöglich macht. | Blockiert öffentliche Veröffentlichung; sofortige Eskalation (juristische Prüfung); ggf. Isolierung/Rollback. |
-| **High** | Klare Pflichtverletzung oder hohes Drittland-/Copyleft-/Markenrisiko; fehlende Pflichtinformation. | Blockiert Release des betroffenen Distributionswegs, bis behoben oder dokumentiert entschieden. |
-| **Medium** | Pflicht mit Ermessens-/Konkretisierungsspielraum, unscharfer Scope oder mehrere kleine Lücken mit Summenwirkung. | Vor Release beheben oder mit Restrisiko + Frist dokumentieren. |
-| **Low** | Formfehler, fehlende Quellenangabe ohne Rechtsfolge, Härtungspotenzial. | Backlog, gebündelt beheben. |
-| **Informational** | Beobachtung, künftige Pflicht, kein Handlungsbedarf heute. | Registereintrag mit Datum der Wirksamkeit. |
-| **Unknown / Requires Legal Review** | Sachverhalt oder Normlage nicht abschließend bewertbar (fehlende Herkunft, auslegungsbedürftig, Patentfrage, Markenähnlichkeit). | Als offenes Risiko führen, Verantwortlicher „Eigentümer/juristische Prüfung", Gate-Entscheidung dokumentieren. |
+| **Critical** | Legal violation with sanction, criminal, or business-existence risk; irreversible disclosure of personal data; license violation that makes distribution legally impossible. | Blocks public publication; immediate escalation (legal review); isolation/rollback where appropriate. |
+| **High** | Clear obligation breach or high third-country/copyleft/trademark risk; missing mandatory information. | Blocks release of the affected distribution path until remediated or a documented decision is made. |
+| **Medium** | Obligation with discretion or scope ambiguity, or several small gaps with cumulative effect. | Fix before release or document with residual risk and a deadline. |
+| **Low** | Formal defect, missing source attribution without legal consequence, hardening opportunity. | Backlog; fix in batches. |
+| **Informational** | Observation or future obligation; no action needed today. | Register entry with the effective date. |
+| **Unknown / Requires Legal Review** | Facts or legal situation cannot be conclusively assessed (missing provenance, interpretive question, patent issue, trademark similarity). | Track as an open risk, owner “owner/qualified legal review”, document the gate decision. |
 
-Kein Finding darf ohne Stufe bleiben. „Nicht prüfbar" ist **keine** Stufe
-„konform".
+No finding may remain without a level. “Not verifiable” is **not** a level of
+“conformant”.
 
-## Pflichtfelder je Finding
+## Mandatory fields per finding
 
-1. `ID` — stabil, z. B. `LR-001` (Legal Risk 001).
-2. `Titel` — ein Satz, konkret.
-3. `Beschreibung` — was ist der Sachverhalt, ohne Bewertung.
-4. `Betroffene Dateien/Komponenten` — Pfade, Module, Konfigurationen, Verträge.
-5. `Rechtsgrundlage / Framework-Referenz` — Norm (Artikel/§ + Gesetz) oder
-   Framework + **Version**.
-6. `Belege` — Datei:Zeile, Scanlauf, Laufzeitbeobachtung, Vertragsklausel,
-   Screenshot; ohne Beleg kein Finding.
-7. `Risikobewertung` — Stufe (oben).
-8. `Eintrittswahrscheinlichkeit` — niedrig/mittel/hoch + Begründung
-   (technisch erreichbar? ausgelöst durch Nutzer, Dritte, Update?).
-9. `Potenzielle Auswirkung` — personell, finanziell (Ordnungsrahmen), reputativ,
-   operativ.
-10. `Empfohlene Maßnahme` — prüfbar formuliert.
-11. `Technische Umsetzung` — konkrete Änderung (Datei, Konfiguration, Default).
-12. `Validierung` — wie die Wirksamkeit belegt wurde (Test, Lauf, Scan, Diff).
-13. `Verbleibendes Restrisiko` — was bleibt, abschätzbar beschrieben.
-14. `Konfidenz` — hoch/mittel/niedrig, mit Grund (z. B. „Normlage
-    auslegungsbedürftig", „Herkunft nicht belegbar").
+1. `ID` — stable, e.g. `LR-001` (Legal Risk 001).
+2. `Title` — one specific sentence.
+3. `Description` — the facts, without assessment.
+4. `Affected files/components` — paths, modules, configurations, contracts.
+5. `Legal basis / framework reference` — provision (article/§ + law) or framework
+   + **version**.
+6. `Evidence` — file:line, scan run, runtime observation, contract clause,
+   screenshot; no finding without evidence.
+7. `Risk assessment` — level (above).
+8. `Likelihood` — low/medium/high + rationale (technically reachable? triggered by
+   users, third parties, updates?).
+9. `Potential impact` — personnel, financial (regulatory framework), reputational,
+   operational.
+10. `Recommended action` — phrased so it can be verified.
+11. `Technical implementation` — concrete change (file, configuration, default).
+12. `Validation` — how effectiveness was evidenced (test, run, scan, diff).
+13. `Residual risk` — what remains, described with an estimate.
+14. `Confidence` — high/medium/low, with a reason (e.g. “legal situation requires
+    interpretation”, “provenance cannot be evidenced”).
 
-## Bewertungsregeln
+## Assessment rules
 
-- **Risiko = Eintrittswahrscheinlichkeit × Auswirkung**, nicht „Aufwand, das
-  zu beheben".
-- **Summenwirkung** mehrerer Low-Findings kann ein Medium/High ergeben
-  (z. B. mehrere fehlende Attributions).
-- **Automatisierte Scans** erzeugen Belege für Kategorie 1 (Policy § 10), nie
-  eine Gesamtfreigabe.
-- **Nachweislast**: Wer „konform" behauptet, nennt Beleg + Datum; wer keine
-  Belege hat, schreibt `Unknown`.
-- **Künftige Pflichten** erhalten Stufe „Informational" mit
-  `wirksam ab <Datum>` — nicht „High, weil irgendwann Pflicht".
-- **Restrisiko** wird immer formuliert, auch wenn es „kein erkennbares" heißt.
+- **Risk = likelihood × impact**, not “effort to fix”.
+- **Cumulative effect** of several Low findings can produce Medium/High (e.g.
+  multiple missing attributions).
+- **Automated scans** produce evidence for category 1 (Policy § 10), never overall
+  approval.
+- **Burden of proof:** anyone claiming “conformant” names evidence + date; anyone
+  without evidence records `Unknown`.
+- **Future obligations** receive level “Informational” with `effective from
+  <date>` — not “High because it will be mandatory at some point”.
+- **Residual risk** is always stated, even if it is “none identified”.
 
-## Beispielhafte Zuordnung
+## Example classifications
 
-| Sachverhalt | Stufe | Begründung |
+| Facts | Level | Reason |
 |---|---|---|
-| Cloud-KI-Anbieter in Drittland ohne Adequacy/SCC, Empfang von Metadaten mit Personenbezug | High–Critical | Art. 44 ff. DSGVO; Abhilfe: lokal/opt-in mit SCC + TIA oder Providerwechsel |
-| Keine LICENSE-Datei im Distributionsbaum | High | Ohne Lizenz keine Nutzungserlaubnis; Distribution angreifbar |
-| GPL/AGPL im ausgelieferten Bundle ohne Quellcodeangebot | Critical | Copyleft-Verletzung; Distribution blockiert |
-| Produktname enthält fremde eingetragene Marke | Unknown/High | Verwechslungsgefahr; nur juristisch entscheidbar |
-| Fehlender Copyright-Hinweis in einer Quelldatei | Low | Formfehler; REUSE/Attribution |
-| Telemetrie-SDK ohne opt-in | High | Art. 25/§ 25 TDDDG, Transparenz |
-| Asset ohne belegte Herkunft (Foto/Stock) | Unknown | Eigentumsfrage offen |
+| Cloud AI provider in a third country without adequacy/SCC, receiving personal metadata | High–Critical | Art. 44 ff. DSGVO; remedy: local/opt-in with SCC + TIA or provider change |
+| No LICENSE file in the distribution tree | High | Without a license there is no permission to use; distribution is vulnerable |
+| GPL/AGPL in the shipped bundle without a source offer | Critical | Copyleft violation; distribution blocked |
+| Product name contains a third-party registered mark | Unknown/High | likelihood of confusion; legal decision only |
+| Missing copyright notice in one source file | Low | formal defect; REUSE/attribution |
+| Telemetry SDK without opt-in | High | Art. 25/§ 25 TDDDG, transparency |
+| Asset without evidenced provenance (photo/stock) | Unknown | ownership question open |

@@ -1,103 +1,97 @@
-# Agentic Engineering — Muster, Kontext, Evaluation, Kosten
+# Agentic Engineering — patterns, context, evaluation, cost
 
-Version 1.0 · Betrifft die eigene Arbeitsweise (Harness, Prompts, Skills,
-Delegation, Modellwahl). Grundlage: Anthropic „Building Effective Agents"
-(https://www.anthropic.com/research/building-effective-agents), Praktiken aus
-Context-/Harness-Engineering. Alles hier ist **Methodik**, keine Norm.
+Version 1.0 · Concerns our own working method (harness, prompts, skills,
+delegation, model choice). Basis: Anthropic “Building Effective Agents”
+(https://www.anthropic.com/research/building-effective-agents) and context/harness
+engineering practices. Everything here is **methodology**, not a standard.
 
-## 1. Wann überhaupt ein Agent?
+## 1. When to use an agent at all
 
-| Aufgabe | Werkzeug |
+| Task | Tool |
 |---|---|
-| deterministisch, wiederholbar, prüfbar | **Skript/CI** (kein Agent) |
-| Urteil nötig, Kontext muss gelesen werden | **Agent** |
-| viele unabhängige Teilaufgaben | **parallele Subagenten** |
-| eine Aufgabe, lange Kette | **ein Agent mit Plan** |
+| Deterministic, repeatable, verifiable | **Script/CI** (no agent) |
+| Judgement needed, context must be read | **Agent** |
+| Many independent subtasks | **Parallel subagents** |
+| One task, long chain | **One agent with a plan** |
 
-Regel: Ein Agent, der ein Skript ersetzen würde, ist eine Fehlerquelle mit
-Tokenkosten. Umgekehrt: ein Skript, das Urteilsvermögen braucht, scheitert
-still.
+Rule: an agent that would replace a script is a source of errors with token costs.
+Conversely, a script that needs judgement fails silently.
 
-## 2. Muster
+## 2. Patterns
 
-| Muster | Einsatz | Kosten/Risiko |
+| Pattern | Use | Cost/risk |
 |---|---|---|
-| **Prompt-Chaining** (feste Schritte) | klare Teilaufgaben, Validierung je Schritt | starr bei unerwartetem Verlauf |
-| **Routing** | Klassifikation vor Bearbeitung (z. B. „Security-Review" vs. „Feature") | Fehlroute → falsche Werkzeuge |
-| **Parallelization** (Sectioning/Voting) | unabhängige Prüfungen, Gegenprüfung | Token × n, aber echte Unabhängigkeit |
-| **Orchestrator–Worker** | Teilaufgaben mit Isolation | Koordinationsaufwand, Kontextverlust |
-| **Evaluator–Optimizer** | Qualität iterativ erhöhen (Code→Review→Fix) | Schleifenrisiko ohne Abbruchkriterium |
-| **Plan-and-Execute** | mehrstufige Änderungen | Plan veraltet bei neuen Befunden |
-| **Reflection** | Selbstkritik vor Abgabe | Selbstbestätigung statt Kritik, wenn unstrukturiert |
-| **Progressive Disclosure** | Skills/Referenzen nur bei Bedarf laden | falsche Trigger → falsche Regeln |
+| **Prompt chaining** (fixed steps) | clear subtasks, validation per step | rigid when events take an unexpected turn |
+| **Routing** | classify before processing (e.g. “security review” vs. “feature”) | wrong route → wrong tools |
+| **Parallelization** (sectioning/voting) | independent reviews, counter-review | tokens × n, but genuine independence |
+| **Orchestrator–Worker** | isolated subtasks | coordination overhead, context loss |
+| **Evaluator–Optimizer** | iteratively improve quality (code→review→fix) | loop risk without a stop condition |
+| **Plan-and-Execute** | multi-step changes | plan becomes stale when new findings appear |
+| **Reflection** | self-critique before delivery | self-confirmation instead of critique when unstructured |
+| **Progressive Disclosure** | load skills/references only when needed | wrong triggers → wrong rules |
 
-## 3. Context-Engineering
+## 3. Context engineering
 
-- Kontext ist Budget: nur laden, was die Entscheidung braucht
-  (SKILL.md → Referenzdatei → Detaildatei).
-- Struktur vor Masse: Ziel, Constraints, Belege, offene Fragen — nicht
-  Romanform.
-- Verweise statt Kopien: eine kanonische Quelle, andere Stellen zeigen darauf.
-- Kompression nach Abschluss eines Abschnitts: Ergebnisse als Datei
-  (Plan/Findings), nicht als Chatverlauf.
-- Nach Compaction: Artefakte (Register, Pläne) sind das Gedächtnis, nicht die
-  Konversation.
+- Context is a budget: load only what the decision needs (SKILL.md → reference file
+  → detail file).
+- Structure over volume: goal, constraints, evidence, open questions — not prose.
+- References instead of copies: one canonical source, other locations point to it.
+- Compress after completing a section: results as a file (plan/findings), not chat
+  history.
+- After compaction: artifacts (registers, plans) are the memory, not the
+  conversation.
 
-## 4. Tool- und Harness-Engineering
+## 4. Tool and harness engineering
 
-- Werkzeuge klein und zweckgebunden; Ausgabe maschinenlesbar (`--json`), wenn
-  ein Agent sie weiterverarbeitet.
-- Fehlermeldungen enthält den nächsten Schritt (kein Stacktrace als UX).
-- Deterministische Werkzeuge für Reproduzierbarkeit; Agenten für Urteil.
-- Berechtigungen minimal; keine Auto-Approve-Erweiterung ohne Notwendigkeit.
-- Hooks/Extensions nur, wenn sie eine Regel durchsetzen, die sonst vergessen
-  wird — und dann idempotent und schnell.
+- Keep tools small and purpose-built; machine-readable output (`--json`) when an
+  agent processes it further.
+- Error messages include the next step (no stacktrace as UX).
+- Deterministic tools for reproducibility; agents for judgement.
+- Minimal permissions; no automatic approval expansion without need.
+- Hooks/extensions only when they enforce a rule that would otherwise be
+  forgotten — and then idempotent and fast.
 
 ## 5. Delegation
 
-Delegieren, wenn: Teilaufgabe unabhängig, Ergebnis knapp (nur Antwort nötig),
-Kontext des Hauptagenten sonst überliefe, oder eine echte Gegenprüfung gewünscht
-ist. Nicht delegieren, wenn: die Aufgabe Verständnis des Gesamtkontexts
-braucht, das Ergebnis nur aus einem Satz besteht, oder Koordination teurer ist
-als die Arbeit. Jeder Subagent bekommt: Ziel, Inputs, Erfolgskriterien,
-Rückgabeformat. Nie „mach das mal".
+Delegate when: the subtask is independent, the result is concise (only the answer
+is needed), the main agent's context would otherwise overflow, or a genuine
+counter-review is wanted. Do not delegate when: the task needs whole-context
+understanding, the result is one sentence, or coordination costs more than the
+work. Every subagent gets: goal, inputs, success criteria, return format. Never
+“just do this”.
 
-## 6. Evaluation (reproduzierbar, nicht behauptet)
+## 6. Evaluation (reproducible, not claimed)
 
-1. **Aufgaben-Set** aus echten Projekttypen: Bugfix, Feature, Refactoring,
-   Architekturentscheidung, Security-Review, Quality-Review, Git-Operation,
-   Merge-Konflikt, Skill-Discovery, Test-Generierung, Doku, Recovery.
-2. **Pro Aufgabe:** Akzeptanzkriterien, Startzustand (fixture), Bewertung
-   durch **Test/Skript**, nicht durch Selbstauskunft des Agenten.
-3. **Metriken:** Erfolgsquote (Kriterien erfüllt), Tests grün, Regressionen,
-   Sicherheitsbefunde, Laufzeit, Token, Kosten, Anzahl Interventionen,
-   fehlgeschlagene Versuche.
-4. **Fairness:** gleiche Fixtures, gleiche Zeit-/Tokenlimits, keine
-   Lösungs-Hinweise im Prompt, Bewertungsskript für den Agenten unveränderbar.
-5. **Ergebnis:** Vergleich von Konfigurationen (Modell, Denktiefe, Skills) mit
-   Zahlen; keine Behauptung von Verbesserung ohne Messung.
-6. Öffentliche Benchmarks nur als Orientierung, nie als Entscheidungsgrundlage.
+1. **Task set** from real project types: bugfix, feature, refactoring, architecture
+   decision, security review, quality review, Git operation, merge conflict, skill
+   discovery, test generation, documentation, recovery.
+2. **Per task:** acceptance criteria, initial state (fixture), evaluation by
+   **test/script**, not the agent's self-report.
+3. **Metrics:** success rate (criteria met), tests green, regressions, security
+   findings, runtime, tokens, cost, number of interventions, failed attempts.
+4. **Fairness:** same fixtures, same time/token limits, no solution hints in the
+   prompt, evaluation script immutable to the agent.
+5. **Result:** compare configurations (model, reasoning depth, skills) with numbers;
+   no improvement claim without measurement.
+6. Public benchmarks are orientation only, never a basis for decisions.
 
-## 7. Modell- und Kosten-Routing
+## 7. Model and cost routing
 
-- Denktiefe nach Aufgabenrisiko: trivial/mechanisch → niedrig; Architektur,
-  Security, Recht → hoch.
-- Teures Modell für Urteil und Planung, günstiges für mechanische Umsetzung —
-  aber nur, wenn die Qualität gemessen wurde (billigeres Modell, das zweimal
-  nacharbeitet, ist teurer).
-- Token sparen: Hashes/Caches statt Neuanalyse, inkrementelle Prüfungen,
-  gezielte Greps statt Vollrepo-Lesen, Ausgabe filtern (`head`, `--json` +
-  Selektion).
-- Kosten pro validiertem Feature / behobenem Bug erfassen, nicht Token pro
-  Antwort.
-- Keine kostenpflichtigen Abos/Provider-Änderungen ohne ausdrückliche
-  Entscheidung des Eigentümers.
+- Reasoning depth by task risk: trivial/mechanical → low; architecture, security,
+  law → high.
+- Expensive model for judgement and planning, cheap for mechanical implementation —
+  but only when quality was measured (a cheaper model that needs two rework passes
+  costs more).
+- Save tokens: hashes/caches instead of re-analysis, incremental checks, targeted
+  greps instead of full-repository reads, filtered output (`head`, `--json` +
+  selection).
+- Record cost per validated feature / fixed bug, not tokens per response.
+- No paid subscriptions/provider changes without an explicit owner decision.
 
-## 8. Anti-Muster (in dieser Infrastruktur beobachtet oder vermieden)
+## 8. Anti-patterns (observed or avoided in this infrastructure)
 
-Unnötige Council-Runden für triviale Aufgaben · zwei Frameworks über derselben
-Entscheidung · Regeln in drei Kopien · Agenten, die Skripte ersetzen ·
-Behauptungen ohne Lauf · Aufgabenabbruch nach Teilimplementierung ·
-Wiederholung des gleichen fehlgeschlagenen Ansatzes · Kontext ohne
-Struktur · Telemetrie/Netzaufrufe ohne Notwendigkeit · endlose
-Optimierungsschleifen ohne Abbruchkriterium.
+Unnecessary Council rounds for trivial tasks · two frameworks over the same
+decision · rules in three copies · agents replacing scripts · claims without a run
+· stopping after a partial implementation · repeating the same failed approach ·
+context without structure · telemetry/network calls without need · endless
+optimization loops without a stop condition.

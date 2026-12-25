@@ -1,6 +1,6 @@
 // Deterministic string/phonetic similarity toolkit for R-NAME-02.
 // Reference implementations (no dependencies): Levenshtein, Damerau-Levenshtein,
-// Jaro-Winkler, character n-grams, Double Metaphone (compact), Cologne Phonetics (Kölner Phonetik).
+// Jaro-Winkler, character n-grams, Double Metaphone (compact), Cologne Phonetics.
 
 export function levenshtein(a, b) {
   if (a === b) return 0;
@@ -133,7 +133,7 @@ function dmCore(prefix, s) {
   return out;
 }
 
-// Kölner Phonetik (Cologne Phonetics) — canonical German phonetic index.
+// Cologne Phonetics — canonical German phonetic index.
 const COLOGNE = {
   A: "0", E: "0", I: "0", J: "0", O: "0", U: "0", V: "0", Y: "0",
   B: "1", P: "1", F: "1", W: "1",

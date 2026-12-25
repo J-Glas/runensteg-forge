@@ -9,6 +9,10 @@
 
 **Don't make any mistakes! But verified with Forge!**
 
+See **[docs/TESTING.md](docs/TESTING.md)** for the CI matrix, local test commands,
+tested edge cases, and known limitations. It states what is verified and what is
+not, without treating a green run as a security guarantee.
+
 `agent-verify` is a standalone Node.js CLI that re-runs your acceptance checks at the current Git revision instead of trusting an agent's report. It is plain deterministic software: no model, no network, no API key.
 
 [![CI](https://github.com/J-Glas/runensteg-forge/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/J-Glas/runensteg-forge/actions/workflows/ci.yml)
@@ -47,7 +51,7 @@ node "$AV" run --baseline HEAD --trust-commands --json > evidence.json
 
 A missing, skipped, or unexecuted **required** check never yields `PASS`. Command checks execute only with `--trust-commands`; keep the external policy and trusted runner outside the agent's write access. See [`SECURITY.md`](SECURITY.md) and [`docs/KNOWN-LIMITATIONS.md`](docs/KNOWN-LIMITATIONS.md).
 
-## Token-sparendes Agent-Snippet
+## Token-saving agent snippet
 
 Copy this rule into `AGENTS.md`, `CLAUDE.md`, or your system prompt:
 

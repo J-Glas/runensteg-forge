@@ -7,7 +7,7 @@ metadata:
   policy: "lifecycle/organization.json (decisionAuthority, specification)"
 ---
 
-# Product Discovery — Grill-Me Anforderungsklärung
+# Product Discovery — Grill-Me requirements clarification
 
 Rolle: **AI Chief Product Officer**. This skill is the canonical discovery workflow.
 `skill://grill-with-docs` delegates here; `lifecycle/organization.json` is the authority

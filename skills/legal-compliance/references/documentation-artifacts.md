@@ -1,63 +1,62 @@
-# Dokumentationsartefakte — Katalog und Erforderlichkeitsprüfung
+# Documentation artifacts — catalogue and necessity check
 
-Version 1.0 · Regel: **nur erstellen, was tatsächlich erforderlich oder
-sinnvoll ist**. Kein Artefakt ohne Prüfung der Erforderlichkeit; kein Artefakt
-mit Inhalten, die nicht dem realen Softwareverhalten entsprechen.
+Version 1.0 · Rule: **create only what is actually required or useful**. No
+artifact without a necessity check; no artifact whose contents diverge from
+actual software behaviour.
 
-## 1. Erforderlichkeitsprüfung
+## 1. Necessity check
 
-| Artefakt | Erforderlich wenn | Nicht erforderlich wenn |
+| Artifact | Required when | Not required when |
 |---|---|---|
-| `COMPLIANCE.md` | Projekt mit Außenwirkung (Distribution, Kunden, Behörden, Store) | reines Wegwerf-Experiment |
-| `LEGAL-RISK-REGISTER.md` | sobald ein Finding existiert (immer bei Audit) | keine Findings und keine offenen Fragen |
-| `PRIVACY.md` / Datenschutzhinweis | personenbezogene Daten verarbeitet und Dritte/Endnutzer betroffen | keine PII, rein interne Verarbeitung ohne Betroffene |
-| `SECURITY.md` + Disclosure Policy | Software wird an Dritte abgegeben | rein lokale Einzelplatznutzung ohne Weitergabe |
-| `LICENSE` | jede Distribution (sonst keine Nutzungserlaubnis) | nie — Pflicht bei Weitergabe |
-| `NOTICE` / `THIRD_PARTY_NOTICES` | Drittkomponenten/Assets mit Attributionspflicht ausgeliefert | nur intern, keine Distribution |
-| SBOM (CycloneDX) | Distribution, Kunden-/Behördenanforderung, CRA-Vorbereitung | Prototyp ohne Weitergabe |
-| Datenfluss-Inventar | mehr als triviale Datenverarbeitung, mehr als eine Senke | einzelne Datei ohne Netzwerk/Storage |
-| Lizenzinventar | mehr als ~5 Abhängigkeiten oder Distribution | ja meist; Dokumentation der Quelle reicht |
-| Privacy Threat Model (LINDDUN) | neue Technologie, KI, sensible Daten, viele Senken | Standard-CRUD ohne PII |
-| Löschkonzept | personenbezogene Daten mit Aufbewahrung | keine Speicherung |
-| TOM-Dokumentation (Art. 32) | Verantwortlicher/Auftragsverarbeiter-Rolle | keine PII |
-| Verzeichnis von Verarbeitungstätigkeiten (Art. 30) | Verantwortlicher/Auftragsverarbeiter mit ≥ 250 MA **oder** nicht nur gelegentliche Verarbeitung / besondere Kategorien / Risiko (Art. 30 Abs. 5 beachten) | rein private Nutzung |
-| DSFA (Art. 35) | Screening-Kriterium erfüllt (Privacy-Playbook § 2) | Screening negativ (Ergebnis dokumentieren!) |
-| `COMPLIANCE-CONTROL-MATRIX` | mehrere Frameworks/Anforderungen zu belegen | einzelne Anforderung |
-| Vulnerability Disclosure Policy | öffentlich distribuiert, Sicherheitserwartung von Dritten | interne Tools |
+| `COMPLIANCE.md` | project with external impact (distribution, customers, authorities, store) | disposable experiment only |
+| `LEGAL-RISK-REGISTER.md` | once a finding exists (always during an audit) | no findings and no open questions |
+| `PRIVACY.md` / privacy notice | personal data is processed and third parties/end users are affected | no PII, purely internal processing without data subjects |
+| `SECURITY.md` + disclosure policy | software is provided to third parties | purely local single-user use without redistribution |
+| `LICENSE` | every distribution (otherwise no permission to use) | never — mandatory for redistribution |
+| `NOTICE` / `THIRD_PARTY_NOTICES` | third-party components/assets with attribution obligations are shipped | internal only, no distribution |
+| SBOM (CycloneDX) | distribution, customer/regulatory requirement, CRA preparation | prototype without redistribution |
+| Data flow inventory | more than trivial data processing, more than one sink | single file without network/storage |
+| License inventory | more than ~5 dependencies or distribution | usually yes; documenting the source is sufficient |
+| Privacy Threat Model (LINDDUN) | new technology, AI, sensitive data, many sinks | standard CRUD without PII |
+| Deletion concept | personal data with retention | no storage |
+| TOM documentation (Art. 32) | controller/processor role | no PII |
+| Record of processing activities (Art. 30) | controller/processor with ≥ 250 staff **or** processing that is not only occasional / special categories / risk (note Art. 30(5)) | purely private use |
+| DPIA (Art. 35) | screening criterion met (Privacy Playbook § 2) | negative screening (document the result!) |
+| `COMPLIANCE-CONTROL-MATRIX` | multiple frameworks/requirements to evidence | single requirement |
+| Vulnerability Disclosure Policy | publicly distributed, third parties have security expectations | internal tools |
 
-## 2. Mindestinhalte
+## 2. Minimum contents
 
-**`COMPLIANCE.md`** — Scope + Stand, Rollen (Verantwortlicher/Hersteller),
-anwendbare Normen mit Version und Status (anwendbar/nicht anwendbar +
-Begründung), Control-Matrix (Anforderung → Beleg → Status → Restrisiko),
-automatisierte Gates (Werkzeug + Version + Ergebnis), offene Punkte,
-juristische Prüferfordernisse, Änderungsverlauf.
+**`COMPLIANCE.md`** — scope + date, roles (controller/manufacturer), applicable
+rules with version and status (applicable/not applicable + reason), control matrix
+(requirement → evidence → status → residual risk), automated gates (tool +
+version + result), open items, legal review requirements, change history.
 
-**`LEGAL-RISK-REGISTER.md`** — Tabelle nach
-`references/risk-classification.md` (14 Pflichtfelder), sortiert nach Stufe,
-mit Gate-Entscheidung je Finding.
+**`LEGAL-RISK-REGISTER.md`** — table according to
+`references/risk-classification.md` (14 mandatory fields), sorted by level, with
+a gate decision for each finding.
 
-**`PRIVACY.md`** — Datenkategorien, Zwecke, Rechtsgrundlagen, Empfänger,
-Transfers + Grundlage, Retention, Betroffenenrechte (wie technisch umgesetzt),
-Default-Verhalten, Abschaltpfade, KI-Grenzflächen. Muss mit dem Code
-übereinstimmen; Abweichung = Finding.
+**`PRIVACY.md`** — data categories, purposes, legal bases, recipients, transfers +
+basis, retention, data subject rights (how implemented technically), default
+behaviour, opt-out paths, AI interfaces. Must match the code; any discrepancy is a
+finding.
 
-**TOM-Dokument** — SDM-Gewährleistungsziele + konkrete Maßnahme + Beleg je
-Ziel; keine Behauptungen ohne technische Entsprechung.
+**TOM document** — SDM assurance objectives + concrete measure + evidence per
+objective; no claims without a technical counterpart.
 
-**DSFA** — strukturiert nach Art. 35 Abs. 7: systematische Beschreibung,
-Notwendigkeit/Verhältnismäßigkeit, Risikobewertung für Rechte/Freiheiten,
-Abhilfemaßnahmen, Restrisiko, Ergebnis. Die DSFA ist ein **Entwurf** des
-Ingenieurs, nicht die behördlich anerkannte Bewertung.
+**DPIA** — structured according to Art. 35(7): systematic description,
+necessity/proportionality, risk assessment for rights and freedoms, mitigation
+measures, residual risk, outcome. The DPIA is an engineer's **draft**, not an
+assessment recognized by the authorities.
 
-## 3. Qualitätsregeln
+## 3. Quality rules
 
-- Sprache und Adressat an die tatsächliche Zielgruppe anpassen (Endnutzer vs.
-  Audit vs. Behörde).
-- Keine erfundenen Verantwortlichen, Firmen, Adressen, Verträge,
-  Einwilligungen, Prüfungen, Zertifikate.
-- Version/Datum jedes Artefakts, Quelle jeder externen Aussage.
-- Diskrepanz zwischen Doku und Code: Code gewinnt, Doku wird korrigiert oder
-  Code geändert — nie Doku beschönigen.
-- Artefakte versioniert im Repo (nicht als Chat-Anhang), damit sie die Session
-  überleben.
+- Match language and audience to the actual target group (end user vs. audit vs.
+  authority).
+- No invented responsible parties, companies, addresses, contracts, consents,
+  reviews, or certificates.
+- Version/date for every artifact, source for every external claim.
+- Discrepancy between documentation and code: code wins; correct the docs or
+  change the code — never make the docs look better than reality.
+- Version artifacts in the repository (not as chat attachments) so they survive
+  the session.

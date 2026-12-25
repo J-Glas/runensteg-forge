@@ -3,74 +3,79 @@ name: brand-naming-clearance
 description: Reproducible brand naming, domain availability and preliminary trademark clearance for software products. Defines the three-stage BRAND_AND_TRADEMARK_CLEARANCE gate (internal working name, closed-beta brand, public commercial brand), the evidence rules (authoritative registry data, documented screening scope, no invented results) and the boundary between internal rebranding work and public brand activation. Use when a product name is selected, changed or published, when domain or mailbox or package namespaces are claimed, or when a rebranding decision needs documented legal and naming evidence.
 ---
 
-# Brand-Naming & Trademark-Clearance — kanonischer Workflow
+# Brand Naming & Trademark Clearance — canonical workflow
 
-Reproduzierbare Markenfindung, Domain-Verfügbarkeitsprüfung und markenrechtliche
-Vorabklärung für Software-Produkte. Das Gate **BRAND_AND_TRADEMARK_CLEARANCE**
-unterscheidet drei Stufen und blockiert gezielt:
+Reproducible brand discovery, domain availability checks, and preliminary trademark
+clearance for software products. The **BRAND_AND_TRADEMARK_CLEARANCE** gate defines
+three levels and blocks selectively:
 
-| Stufe | Bedeutung | Gate-Anforderung |
+| Level | Meaning | Gate requirement |
 |---|---|---|
-| **INTERNAL_WORKING_NAME** | interner Projektname, nie öffentlich sichtbar | kein Clearance nötig; keine Veröffentlichung des Namens in Stores/Website |
-| **CLOSED_BETA_BRAND** | Name erscheint bei Beta-Testern (Listings, Installer, E-Mails) | harte Domain-Gates bestanden + Kollisions-Screening ohne materialen Befund + dokumentierte Restrisiken |
-| **PUBLIC_COMMERCIAL_BRAND** | öffentliche Vermarktung, Store-Publish, Werbung | CLOSEDBETA-Anforderungen **plus** interaktive Register-Kollaboration (DPMAregister/TMview/WIPO, Variantenliste) **plus** vorzugsweise angemeldete/angemeldete Marke |
+| **INTERNAL_WORKING_NAME** | internal project name, never publicly visible | no clearance needed; do not publish the name in stores/website |
+| **CLOSED_BETA_BRAND** | name shown to beta testers (listings, installer, emails) | hard domain gates passed + collision screening with no material finding + documented residual risks |
+| **PUBLIC_COMMERCIAL_BRAND** | public marketing, store publication, advertising | CLOSED_BETA requirements **plus** interactive registry collaboration (DPMAregister/TMview/WIPO, variant list) **plus** preferably a filed/registered mark |
 
-**Regel:** Entwicklung wird durch ein offenes Public-Gate nie unnötig blockiert; öffentliche
-Markenschaltung wird durch unvollständige Recherche nie freigegeben. Eine hohe
-Marketing-Punktzahl darf keine gefallene Rechts-/Domain-Gate kompensieren.
+**Rule:** an open public gate must never block development unnecessarily;
+incomplete research must never authorize public brand activation. A high marketing
+score cannot compensate for a failed legal/domain gate.
 
-## Wann laden
+## When to load
 
-- Ein Produkt braucht einen ersten öffentlichen Namen (Arbeitstitel trägt Fremdmarke oder ist generisch).
-- Vor Domain-Kauf, Markenanmeldung, Store-Listing oder Rebranding.
-- Revalidation früherer Finalisten (Domains sind first-come-first-served).
+- A product needs its first public name (working title carries a third-party mark
+  or is generic).
+- Before domain purchase, trademark filing, store listing, or rebranding.
+- Revalidation of previous finalists (domains are first-come-first-served).
 
-## Grenzen (immer)
+## Boundaries (always)
 
-KI-Einschätzungen sind keine Rechtsberatung. „LOW_PRELIMINARY“ gilt nur für den
-abgeschlossenen Screening-Scope; amtliche Register-Kollaboration und professionelle
-Prüfung bleiben Eigentümer-/Anwaltsschritte. Nichts kaufen/registrieren ohne Eigentümer;
-Kandidaten nicht veröffentlichen; keine Anti-Bot-Mechanismen umgehen — CAPTCHA/WAF/
-Proof-of-Work werden als SOURCE_CHALLENGED/SOURCE_REJECTED_BY_WAF dokumentiert,
-nie als „keine Treffer“.
+AI assessments are not legal advice. “LOW_PRELIMINARY” applies only to the
+completed screening scope; official registry collaboration and professional review
+remain owner/legal steps. Do not buy/register anything without the owner; do not
+publish candidates; do not bypass anti-bot mechanisms — document CAPTCHA/WAF/
+proof-of-work as SOURCE_CHALLENGED/SOURCE_REJECTED_BY_WAF, never as “no matches”.
 
-## Ablauf (Trichter, deterministisch wo möglich)
+## Procedure (funnel, deterministic where possible)
 
-1. **GENERIEREN** (~100–200 Kandidaten, Strategie-Familien, jede mit Rationale — kein Silben-Zufall).
-2. **NORMALISIEREN/SCREENEN** — `scripts/screen.mjs` (+ eigene Kandidatendatei via `CANDIDATES_FILE`):
-   ASCII, Länge, Verbotsmuster (X+AI/GPT/Hub/…), Negative-Substrings, Phonetik-Warnungen
-   (Kölner Phonetik, Double Metaphone), bekannte Marken.
-3. **DOMAIN-GATE (hart)** — `scripts/domains.mjs "<liste>"`:
-   RDAP (.app→pubapi.registry.google, .de→rdap.denic.de, .tech→rdap.org) +
-   WHOIS port 43 (.de→whois.denic.de „Status: free“, .ai→whois.nic.ai) +
-   Supplementär-TLDs (com/net/org/io/eu) mit `--supplementary` und `DOMAIN_DELAY_MS=3000`.
-   ≥1 verifizierbare Pflicht-Domain (.app/.de/.tech/.ai) ist harte Mindestbedingung;
-   .tech/.ai Preise sind Premium-verdächtig bis zur Registrar-Bestätigung.
-4. **KOLLISIONS-SCREENING** — Multi-Engine-Suche je Kandidat (quotiert, +software/app/company/
-   trademark/marke/GmbH/GitHub), Firmenregister-Spiegel, App-Store-Spiegel, Paket-Registries;
-   `scripts/trademarks.mjs` für die offizielle TMview-API (DE/EM/WO/US/GB/…; WAF-freundlich
-   getaktet, Blockaden dokumentieren).
-5. **NACHBARSCHAFT (adversarial)** — `scripts/variants.mjs "<finalisten>"` liefert
-   1-Edit-Phonetik-Nachbarschaft + Kölner-Codes; High-Risk-Varianten explizit nachsuchen
-   (das findet reale Konflikte: z. B. Noscova→Noskova, libessa→Libresse).
-6. **BEWERTEN** — `scripts/score.mjs` mit gewichteten Subscores + Gates
-   (30 Recht/20 Domain/15 Distinktivität/10 Merkbarkeit/10 International/5 Erweiterung/5 SEO/5 Ökosystem;
-   Gates: DOMAIN, MATERIAL_TRADEMARK_CONFLICT, EXISTING_SOFTWARE_BRAND, DISTINCTIVENESS,
-   THIRD_PARTY_RIGHTS, LINGUISTIC_RISK, RESEARCH_COMPLETENESS, EVIDENCE_INTEGRITY).
-7. **RE-VERIFIZIEREN** — Finalisten-Domains unmittelbar vor der Empfehlung erneut prüfen.
-8. **DOKUMENTIEREN** — `templates/decision-report.md`, Evidenz je Kandidat nach
-   `templates/candidate-evidence.json`; Klassifikationen NEVER als
-   NO_MATERIAL_MATCH_FOUND ausgeben, wenn die Quelle nicht zugänglich war.
+1. **GENERATE** (~100–200 candidates, strategy families, each with a rationale — no
+   random syllables).
+2. **NORMALIZE/SCREEN** — `scripts/screen.mjs` (+ custom candidate file via
+   `CANDIDATES_FILE`): ASCII, length, forbidden patterns (X+AI/GPT/Hub/…), negative
+   substrings, phonetic warnings (Cologne phonetics, Double Metaphone), known marks.
+3. **DOMAIN GATE (hard)** — `scripts/domains.mjs "<list>"`: RDAP
+   (.app→pubapi.registry.google, .de→rdap.denic.de, .tech→rdap.org) + WHOIS port 43
+   (.de→whois.denic.de “Status: free”, .ai→whois.nic.ai) + supplementary TLDs
+   (com/net/org/io/eu) with `--supplementary` and `DOMAIN_DELAY_MS=3000`. At least one
+   verifiable required domain (.app/.de/.tech/.ai) is a hard minimum; .tech/.ai
+   prices are suspected premium until registrar confirmation.
+4. **COLLISION SCREENING** — multi-engine search per candidate (rate-limited,
+   +software/app/company/trademark/marke/GmbH/GitHub), company-register mirrors,
+   app-store mirrors, package registries; `scripts/trademarks.mjs` for the official
+   TMview API (DE/EM/WO/US/GB/…; WAF-friendly pacing, document blocks).
+5. **NEIGHBORHOOD (adversarial)** — `scripts/variants.mjs "<finalists>"` provides
+   1-edit phonetic neighbors + Cologne codes; explicitly search high-risk variants
+   (this finds real conflicts: e.g. Noscova→Noskova, libessa→Libresse).
+6. **SCORE** — `scripts/score.mjs` with weighted subscores + gates (30 law/20
+   domain/15 distinctiveness/10 memorability/10 international/5 extension/5 SEO/5
+   ecosystem; gates: DOMAIN, MATERIAL_TRADEMARK_CONFLICT, EXISTING_SOFTWARE_BRAND,
+   DISTINCTIVENESS, THIRD_PARTY_RIGHTS, LINGUISTIC_RISK, RESEARCH_COMPLETENESS,
+   EVIDENCE_INTEGRITY).
+7. **RE-VERIFY** — recheck finalists' domains immediately before recommendation.
+8. **DOCUMENT** — `templates/decision-report.md`, evidence per candidate according
+   to `templates/candidate-evidence.json`; never output NEVER classifications as
+   NO_MATERIAL_MATCH_FOUND when the source was inaccessible.
 
-## Evidenz-Quellen
+## Evidence sources
 
-- `references/clearance-playbook.md` — Trichter, Gates, Scoring, Eliminierungs-Gründe.
-- `references/domain-gate.md` — RDAP/WHOIS-Endpoints, Registrar-Zweitquellen, Kosten-Profile.
-- `references/trademark-sources.md` — Register-Zugänge + interaktive Kollaborations-Anleitung.
-- `scripts/` — deterministisch, reine Node-Stdlib, ohne Abhängigkeiten.
+- `references/clearance-playbook.md` — funnel, gates, scoring, elimination reasons.
+- `references/domain-gate.md` — RDAP/WHOIS endpoints, registrar secondary sources,
+  cost profiles.
+- `references/trademark-sources.md` — registry access + interactive collaboration
+  instructions.
+- `scripts/` — deterministic, pure Node standard library, no dependencies.
 
-Bindet die Legal-&-Compliance-Policy ein (`skill://ai-council` → legal-compliance-governance);
-bei Compliance-Triggern gilt die Legal-Linse als Pflicht (Council ≥ L2).
+Integrates the Legal & Compliance policy (`skill://ai-council` →
+legal-compliance-governance); on compliance triggers the legal perspective is
+mandatory (Council ≥ L2).
 
 ## Release evidence
 

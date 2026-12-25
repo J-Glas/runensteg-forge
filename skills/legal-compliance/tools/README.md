@@ -1,16 +1,16 @@
-# tools/ — lokale Compliance-Skripte (zero dependencies, Node ≥ 20)
+# tools/ — local compliance scripts (zero dependencies, Node ≥ 20)
 
-Alle Skripte sind offline, read-only gegenüber dem Projekt, ohne Telemetrie.
+All scripts work offline, are read-only toward the project, and send no telemetry.
 
-| Skript | Zweck | Aufruf |
+| Script | Purpose | Invocation |
 |---|---|---|
-| `sbom.mjs` | CycloneDX-1.7-SBOM aus `node_modules`/Workspace (Lizenz, purl, Version) | `node sbom.mjs --dir . --out compliance/sbom.cdx.json` |
-| `license-policy.mjs` | Lizenzklassifikation + Gate (allowed/conditional/forbidden/unknown) | `node license-policy.mjs --sbom compliance/sbom.cdx.json --fail-on forbidden` |
-| `pii-flow-scan.mjs` | Statische Senken-Inventur: Endpunkte, Storage, Telemetrie, KI-Anbieter, Logs, PII-Feldnamen | `node pii-flow-scan.mjs --dir . --ext .ts,.tsx,.mjs` |
+| `sbom.mjs` | CycloneDX 1.7 SBOM from `node_modules`/workspace (license, purl, version) | `node sbom.mjs --dir . --out compliance/sbom.cdx.json` |
+| `license-policy.mjs` | license classification + gate (allowed/conditional/forbidden/unknown) | `node license-policy.mjs --sbom compliance/sbom.cdx.json --fail-on forbidden` |
+| `pii-flow-scan.mjs` | static sink inventory: endpoints, storage, telemetry, AI providers, logs, PII field names | `node pii-flow-scan.mjs --dir . --ext .ts,.tsx,.mjs` |
 
-Grenzen (verbindlich, siehe `../references/toolchain.md`): Ergebnisse sind
-Zeiger für die Prüfung, keine Befunde. Ein Endpunkt im Code ist kein Beweis
-eines Sendens; ein `console.log` ist kein Beweis für PII. Lizenzangaben aus
-Paketmetadaten sind Herausgeberangaben.
+Limits (binding, see `../references/toolchain.md`): results are pointers for
+review, not findings. An endpoint in code is not proof that data is sent; a
+`console.log` is not proof of PII. License information from package metadata is
+provided by publishers.
 
-Exit-Codes: `0` ok, `1` Policy-Verstoß, `2` Bedienfehler.
+Exit codes: `0` OK, `1` policy violation, `2` usage error.

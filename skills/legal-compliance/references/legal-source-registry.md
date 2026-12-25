@@ -1,86 +1,87 @@
-# Rechtsquellen-Registry (Deutschland / EU) — Legal & Compliance
+# Legal Sources Registry (Germany / EU) — Legal & Compliance
 
-Verifikationsstand: **2026-11-25**, geprüft gegen EUR-Lex, gesetze-im-internet.de,
-recht.bundesgesetzblatt.de, BSI, BfDI. Nichts hiervon ist Rechtsberatung.
-Vor Zitierung nach 180 Tagen erneut prüfen (Rechtsentwicklung, Omnibus-Verfahren).
+Verification date: **2026-11-25**, checked against EUR-Lex, gesetze-im-internet.de,
+recht.bundesgesetzblatt.de, BSI, and BfDI. None of this is legal advice.
+Recheck after 180 days before citing (legal developments, omnibus procedure).
 
-## 0. Anwendbarkeitsprüfung (immer zuerst)
+## 0. Applicability review (always first)
 
-1. **Rolle** — Verantwortlicher (Art. 4 Nr. 7 DSGVO)? Auftragsverarbeiter
-   (Art. 28)? Hersteller eines Produkts mit digitalen Elementen (CRA)?
-   Anbieter/Betreiber eines KI-Systems (AI Act)? Anbieter digitaler Dienste
-   (DDG)? Open-Source-Steward (CRA-Erwägungsgründe)? Arbeitgeber (§ 26 BDSG)?
-   Verbraucher oder Unternehmer (§ 13/§ 14 BGB)?
-2. **Territorial** — Niederlassung in der EU (Art. 3 Abs. 1 DSGVO) oder
-   Marktortprinzip (Art. 3 Abs. 2 DSGVO, „Angebot von Diensten an
-   Unionsbürger")? Export in Drittländer (Art. 44 ff. DSGVO)?
-3. **Sachlich** — Produkt, Dienst, KI-System, Cloud-Dienst, Website/App,
-   Verbraucherprodukt mit Barrierefreiheitspflicht?
-4. **Zeitlich** — In Kraft / anwendbar / künftig anwendbar (mit Datum).
-   Künftige Pflichten sind „bevorstehend", nicht „verletzt".
-5. **Ausnahmen** — Kleinunternehmen (BFSG § 3 Abs. 3, CRA-Erwägungsgründe für
-   FOSS, NIS2-Größenschwellen), rein private/hobbyistische Nutzung,
-   Forschung.
+1. **Role** — controller (Art. 4 no. 7 DSGVO)? processor (Art. 28)? manufacturer
+   of a product with digital elements (CRA)? provider/operator of an AI system (AI
+   Act)? digital services provider (DDG)? open-source steward (CRA recitals)?
+   employer (§ 26 BDSG)? consumer or business (§ 13/§ 14 BGB)?
+2. **Territorial** — establishment in the EU (Art. 3(1) DSGVO) or market location
+   principle (Art. 3(2) DSGVO, “offering services to Union citizens”)? exports to
+   third countries (Art. 44 ff. DSGVO)?
+3. **Material** — product, service, AI system, cloud service, website/app, consumer
+   product with accessibility obligations?
+4. **Temporal** — in force / applicable / future application (with date). Future
+   obligations are “upcoming”, not “violated”.
+5. **Exceptions** — microenterprises (BFSG § 3(3), CRA recitals for FOSS, NIS2
+   size thresholds), purely private/hobby use, research.
 
-## 1. EU-Recht
+## 1. EU law
 
-| Instrument | Norm | In Kraft | Anwendbar ab | Status 2026-11-25 | Software-Relevanz | Konfidenz |
+| Instrument | Provision | In force | Applicable from | Status 2026-11-25 | Software relevance | Confidence |
 |---|---|---|---|---|---|---|
-| DSGVO | VO (EU) 2016/679 (CELEX 32016R0679) | 24.05.2016 | 25.05.2018 | in Kraft, unverändert; Verfahrens-VO (EU) 2025/2518 ab 02.04.2027; „Data Omnibus" **nicht** beschlossen | Art. 5/6 Rechtsgrundlage, 12–22 Betroffenenrechte, 25 PbD/Default, 28 AVV, 30 VVT, 32 TOM, 35 DSFA, 44 ff. Transfers | hoch |
-| AI Act | VO (EU) 2024/1689 (CELEX 32024R1689), geänd. durch VO (EU) 2026/1744 („AI Omnibus", in Kraft 27.07.2026) | 01.08.2024 | gestaffelt: 02.02.2025 Kap. I–II (inkl. Art. 4 KI-Kompetenz) · 02.08.2025 Kap. III § 4, Kap. V (GPAI), VII, XII · **02.12.2026** neue Verbote Art. 5(1)(ba),(bb), Art. 5(1a),(1b), Art. 50(2) Kennzeichnung · **02.12.2027** Annex-III-Hochrisiko (Art. 6(2)) · **02.08.2028** Art. 6(1)/Annex I | in Kraft, teilweise anwendbar; Art.-6(5)-Leitlinien noch Entwurf (nicht bestätigt) | Risikoklasse, Transparenz (Art. 50), GPAI-Doku, Hochrisiko-QMS/Konformität (Art. 11, 43), Art. 99 Bußgelder bis 35 Mio./7 % | hoch (Daten), mittel (Leitlinien) |
-| Cyber Resilience Act | VO (EU) 2024/2847 (CELEX 32024R2847) | 10.12.2024 | **11.12.2027**; Meldepflichten Art. 14 **11.09.2026**; Kap. IV (notifizierte Stellen) 11.06.2026 | in Kraft; Meldepflichten bereits anwendbar; harmonisierte Normen in Arbeit | Secure-by-design, Schwachstellenmanagement, SBOM, 24h/72h/14-Tage-Meldung, CE | hoch |
-| Data Act | VO (EU) 2023/2854 (CELEX 32023R2854) | 11.01.2024 | **12.09.2025**; Art. 3(1) für nach 12.09.2026 in Verkehr gebrachte Produkte; Kap. IV Altverträge 12.09.2027 | in Kraft, anwendbar | Datenzugang/-portabilität, Cloud-Wechsel (Kap. VI); für rein lokale Apps regelmäßig **nicht einschlägig** (begründen!) | hoch |
-| NIS2 | RL (EU) 2022/2555 (CELEX 32022L2555) | 16.01.2023 | Umsetzung bis 17.10.2024, Maßnahmen ab 18.10.2024 | Frist verstrichen; DE-Umsetzung in Kraft (s. u.) | Risikomanagement Art. 21, Meldungen Art. 23, Lieferkette | hoch |
-| Produkthaftungs-RL | RL (EU) 2024/2853 (CELEX 32024L2853) | 08.12.2024 | Umsetzung bis **09.12.2026**; alte RL 85/374 ab 09.12.2026 aufgehoben | beschlossen; DE-Umsetzung erlassen (s. u.) | **Software ist „Produkt"** (Art. 4 Abs. 1), SaaS eingeschlossen; KI-Anbieter wie Hersteller (ErwG 13); FOSS teilweise außerhalb; Update-Pflicht relevant | hoch |
-| European Accessibility Act | RL (EU) 2019/882 (CELEX 32019L0882) | 28.06.2019 | Umsetzung bis 28.06.2022; **anwendbar ab 28.06.2025**; Dienstleistungen übergangsweise bis 28.06.2030 | in Kraft, anwendbar | Barrierefreiheit E-Commerce, Banking, E-Kommunikation, E-Books, Terminals | hoch |
-| Geschäftsgeheimnis-RL | RL (EU) 2016/943 | 05.07.2016 | 09.06.2018 | in DE via GeschGehG | Reverse Engineering, Know-how-Abfluss | hoch |
+| DSGVO | Regulation (EU) 2016/679 (CELEX 32016R0679) | 24.05.2016 | 25.05.2018 | in force, unchanged; Procedural Regulation (EU) 2025/2518 from 02.04.2027; “Data Omnibus” **not** adopted | Art. 5/6 legal basis, 12–22 data subject rights, 25 PbD/default, 28 DPA, 30 records, 32 TOM, 35 DPIA, 44 ff. transfers | high |
+| AI Act | Regulation (EU) 2024/1689 (CELEX 32024R1689), amended by Regulation (EU) 2026/1744 (“AI Omnibus”, in force 27.07.2026) | 01.08.2024 | phased: 02.02.2025 Ch. I–II (incl. Art. 4 AI literacy) · 02.08.2025 Ch. III § 4, Ch. V (GPAI), VII, XII · **02.12.2026** new prohibitions Art. 5(1)(ba),(bb), Art. 5(1a),(1b), Art. 50(2) labeling · **02.12.2027** Annex III high-risk (Art. 6(2)) · **02.08.2028** Art. 6(1)/Annex I | in force, partially applicable; Art. 6(5) guidelines still draft (unconfirmed) | risk class, transparency (Art. 50), GPAI documentation, high-risk QMS/conformity (Art. 11, 43), Art. 99 fines up to €35m/7% | high (dates), medium (guidelines) |
+| Cyber Resilience Act | Regulation (EU) 2024/2847 (CELEX 32024R2847) | 10.12.2024 | **11.12.2027**; Art. 14 reporting obligations **11.09.2026**; Ch. IV (notified bodies) 11.06.2026 | in force; reporting obligations already applicable; harmonized standards in progress | secure-by-design, vulnerability management, SBOM, 24h/72h/14-day reporting, CE | high |
+| Data Act | Regulation (EU) 2023/2854 (CELEX 32023R2854) | 11.01.2024 | **12.09.2025**; Art. 3(1) for products placed on the market after 12.09.2026; Ch. IV legacy contracts 12.09.2027 | in force, applicable | data access/portability, cloud switching (Ch. VI); generally **not applicable** to purely local apps (document why!) | high |
+| NIS2 | Directive (EU) 2022/2555 (CELEX 32022L2555) | 16.01.2023 | transposition by 17.10.2024, measures from 18.10.2024 | deadline passed; German transposition in force (below) | risk management Art. 21, reporting Art. 23, supply chain | high |
+| Product Liability Directive | Directive (EU) 2024/2853 (CELEX 32024L2853) | 08.12.2024 | transposition by **09.12.2026**; old Directive 85/374 repealed from 09.12.2026 | adopted; German transposition enacted (below) | **software is a “product”** (Art. 4(1)), including SaaS; AI providers treated as manufacturers (recital 13); FOSS partly outside scope; update obligation relevant | high |
+| European Accessibility Act | Directive (EU) 2019/882 (CELEX 32019L0882) | 28.06.2019 | transposition by 28.06.2022; **applicable from 28.06.2025**; transitional services until 28.06.2030 | in force, applicable | accessibility for e-commerce, banking, e-communications, e-books, terminals | high |
+| Trade Secrets Directive | Directive (EU) 2016/943 | 05.07.2016 | 09.06.2018 | implemented in Germany via GeschGehG | reverse engineering, know-how leakage | high |
 
-## 2. Deutsches Recht
+## 2. German law
 
-| Instrument | Norm | In Kraft | Status 2026-11-25 | Software-Relevanz | Konfidenz |
+| Instrument | Provision | In force | Status 2026-11-25 | Software relevance | Confidence |
 |---|---|---|---|---|---|
-| BDSG | BDSG 2018, zuletzt geänd. durch Art. 3 G v. 03.07.2026 (BGBl. 2026 I Nr. 199) | 25.05.2018 | in Kraft | § 26 Beschäftigtendaten, § 35 Löschung, § 38 DSB, § 4 Videoüberwachung, §§ 22–25 Verarbeitung zu anderen Zwecken/Übermittlung, §§ 30–32 Scoring/Information, § 42 Straf-, § 43 Bußgeldvorschriften. **Hinweis:** Videoüberwachung ist § 4 BDSG (nicht §§ 22–25); § 31 BDSG weggefallen (Scoring nun § 30). | hoch |
-| TDDDG (ex TTDSG) | Telekommunikation-Digitale-Dienste-Datenschutz-Gesetz, zuletzt geänd. Art. 3 G v. 10.03.2026 (BGBl. 2026 I Nr. 64) | 01.12.2021 | in Kraft; **§ 25 inhaltlich unverändert** | Speichern/Zugriff auf Endgeräteinformation nur mit klarer, umfassender Einwilligung (DSGVO-Maßstab); Ausnahmen: Übertragung, unbedingt erforderlicher Dienst; § 26 Consent-Management-Dienste; §§ 27/28 Bußgeld/Straf | hoch |
-| DDG | Digitale-Dienste-Gesetz v. 06.05.2024 (BGBl. 2024 I Nr. 149), zuletzt geänd. Art. 1 G v. 12.05.2026 (BGBl. 2026 I Nr. 138) | 14.05.2024 | in Kraft; ersetzt TMG und NetzDG-Regime | DSA-Durchsetzung national: Hosting-/Plattformpflichten, Notice-and-Action, Art. 14 DSA; für reine Endnutzer-Apps meist nicht einschlägig (begründen) | hoch |
-| UrhG | UrhG v. 09.09.1965, zuletzt geänd. Art. 2 G v. 26.05.2026 (BGBl. 2026 I Nr. 157) | 1966 | in Kraft | §§ 69a–69g Software (Schutz, § 69d Dekompilierung, § 69e Reverse Engineering zu Interoperabilität), § 44a flüchtige Vervielfältigung, § 44b TDM + Nutzungsvorbehalt, §§ 51/51a Zitat/Pastiche, § 63 Quellenangabe, § 13 Urheberbenennung, §§ 106/108b Straf | hoch |
-| MarkenG | zuletzt geänd. Art. 2 G v. 22.10.2026 (BGBl. 2026 I Nr. 322) | — | in Kraft | Produktname, Kennzeichnung, § 14 Verwechslungsgefahr, § 23 Benutzung als Hinweis, § 143 Straf | hoch |
-| PatG | zuletzt geänd. Art. 13 G v. 20.05.2026 (BGBl. 2026 I Nr. 152) | — | in Kraft | Softwarepatente (technischer Beitrag), § 142 Straf, Recherchepflicht vor Produktstart | hoch |
-| UWG | zuletzt geänd. Art. 6 G v. 22.10.2026 (BGBl. 2026 I Nr. 322) | — | in Kraft | § 3 unlauter, § 4 Mitbewerberschutz, § 16 strafbare Werbung; **§ 17 UWG ist aufgehoben** (Verrat von Geschäftsgeheimnissen nun § 23 GeschGehG) | hoch |
-| GeschGehG | G v. 18.04.2019 (BGBl. I S. 466) | 01.01.2019 | in Kraft | § 2 Definition, § 3 erlaubte Handlungen (Reverse Engineering eines rechtmäßig erlangten Produkts), § 4 Verbote, § 5 Ausnahmen, § 23 Straf | hoch |
-| BGB | zuletzt geänd. Art. 6 G v. 23.07.2026 (BGBl. 2026 I Nr. 226) | — | in Kraft | §§ 433/434 Kauf inkl. digitaler Produkte, § 535 Miete (SaaS-Einordnung richterrechtlich, nicht gesetzlich — vor Aussage prüfen), §§ 611a/631, §§ 305–310 AGB-Kontrolle, §§ 327 ff. Verbraucherverträge über digitale Produkte | hoch (Normen), mittel (SaaS-Einordnung) |
-| BFSG | Barrierefreiheitsstärkungsgesetz v. 16.07.2021, zuletzt geänd. Art. 32 G v. 06.05.2024 | **28.06.2025** | in Kraft | § 1 Abs. 2 Produkte (Verbraucher-Hardware/OS, SB-Terminals inkl. Software), § 1 Abs. 3 Dienstleistungen (E-Commerce, Banking, E-Kommunikation, E-Books, Personenverkehr); **§ 3 Abs. 3: keine Pflicht für Kleinstunternehmen bei Dienstleistungen** (<10 MA, ≤ 2 Mio. €) — Produkte nicht befreit | hoch |
-| ProdHaftG (neu) | G. zur Modernisierung des Produkthaftungsrechts v. 22.10.2026 (BGBl. 2026 I Nr. 321) | **09.12.2026** | **erlassen, noch nicht in Kraft** | Software ausdrücklich Produkt; fehlende Sicherheitsupdates relevant; neue Paragraphenzählung im Internetauftritt noch nicht bestätigt | hoch (Erlass/Datum), mittel (Details) |
-| BSIG / NIS2-Umsetzung | NIS-2-Umsetzungsgesetz v. 02.12.2025 (BGBl. 2025 I Nr. 301), zuletzt geänd. Art. 8 G v. 22.10.2026 (BGBl. 2026 I Nr. 318) | **06.12.2025**, ohne Übergangsfristen | **in Kraft** | Registrierung, Risikomanagement, Meldungen (24 h/72 h/1 Monat), Managementhaftung, Bußgelder; Größen-/Sektorschwellen prüfen | hoch |
+| BDSG | BDSG 2018, last amended by Art. 3 G of 03.07.2026 (BGBl. 2026 I no. 199) | 25.05.2018 | in force | § 26 employee data, § 35 deletion, § 38 DPO, § 4 video surveillance, §§ 22–25 processing for other purposes/disclosure, §§ 30–32 scoring/information, § 42 criminal, § 43 administrative offences. **Note:** video surveillance is § 4 BDSG (not §§ 22–25); § 31 BDSG was removed (scoring now § 30). | high |
+| TDDDG (formerly TTDSG) | Telecommunications-Digital Services-Data Protection Act, last amended by Art. 3 G of 10.03.2026 (BGBl. 2026 I no. 64) | 01.12.2021 | in force; **§ 25 materially unchanged** | storing/accessing end-device information only with clear, informed consent (DSGVO standard); exceptions: transmission, strictly necessary service; § 26 consent management services; §§ 27/28 fines/criminal liability | high |
+| DDG | Digital Services Act of 06.05.2024 (BGBl. 2024 I no. 149), last amended by Art. 1 G of 12.05.2026 (BGBl. 2026 I no. 138) | 14.05.2024 | in force; replaces TMG and NetzDG regime | national DSA enforcement: hosting/platform obligations, notice-and-action, Art. 14 DSA; generally not applicable to pure end-user apps (document why) | high |
+| UrhG | UrhG of 09.09.1965, last amended by Art. 2 G of 26.05.2026 (BGBl. 2026 I no. 157) | 1966 | in force | §§ 69a–69g software (protection, § 69d decompilation, § 69e reverse engineering for interoperability), § 44a transient copying, § 44b TDM + reservation of rights, §§ 51/51a quotation/pastiche, § 63 source attribution, § 13 author identification, §§ 106/108b criminal liability | high |
+| MarkenG | last amended by Art. 2 G of 22.10.2026 (BGBl. 2026 I no. 322) | — | in force | product name, marking, § 14 likelihood of confusion, § 23 referential use, § 143 criminal liability | high |
+| PatG | last amended by Art. 13 G of 20.05.2026 (BGBl. 2026 I no. 152) | — | in force | software patents (technical contribution), § 142 criminal liability, research obligation before product launch | high |
+| UWG | last amended by Art. 6 G of 22.10.2026 (BGBl. 2026 I no. 322) | — | in force | § 3 unfair practices, § 4 competitor protection, § 16 unlawful advertising; **§ 17 UWG repealed** (trade secret betrayal now § 23 GeschGehG) | high |
+| GeschGehG | G of 18.04.2019 (BGBl. I p. 466) | 01.01.2019 | in force | § 2 definition, § 3 permitted acts (reverse engineering of a lawfully obtained product), § 4 prohibitions, § 5 exceptions, § 23 criminal liability | high |
+| BGB | last amended by Art. 6 G of 23.07.2026 (BGBl. 2026 I no. 226) | — | in force | §§ 433/434 sale incl. digital products, § 535 rental (SaaS classification is case law, not statutory — check before claiming), §§ 611a/631, §§ 305–310 standard terms control, §§ 327 ff. consumer contracts for digital products | high (provisions), medium (SaaS classification) |
+| BFSG | Accessibility Strengthening Act of 16.07.2021, last amended by Art. 32 G of 06.05.2024 | **28.06.2025** | in force | § 1(2) products (consumer hardware/OS, payment terminals incl. software), § 1(3) services (e-commerce, banking, e-communications, e-books, passenger transport); **§ 3(3): no obligation for microenterprises providing services** (<10 staff, ≤ €2m) — products not exempt | high |
+| ProdHaftG (new) | G modernizing product liability law of 22.10.2026 (BGBl. 2026 I no. 321) | **09.12.2026** | **enacted, not yet in force** | software expressly a product; missing security updates relevant; new section numbering not yet confirmed on official websites | high (enactment/date), medium (details) |
+| BSIG / NIS2 transposition | NIS2 Implementation Act of 02.12.2025 (BGBl. 2025 I no. 301), last amended by Art. 8 G of 22.10.2026 (BGBl. 2026 I no. 318) | **06.12.2025**, without transitional periods | **in force** | registration, risk management, reporting (24h/72h/1 month), management liability, fines; check size/sector thresholds | high |
 
+## 3. Administrative offences and criminal provisions (relevant to developers)
 
-## 3. Sanktions- und Strafnormen (fuer Entwickler relevant)
-
-| Norm | Reichweite |
+| Provision | Scope |
 |---|---|
-| § 202a StGB (Ausspähen von Daten), § 202b (Abfangen), § 303a (Datenveränderung), § 269 (Fälschung beweiserheblicher Daten) | Scraping, Umgehen von Authentifizierung, unautorisierte Zugriffe |
-| § 106 UrhG, § 108b UrhG (Umgehung technischer Schutzmaßnahmen), § 108 UrhG | gewerbliche unerlaubte Verwertung |
-| § 143 MarkenG, § 142 PatG | gewerbliche Verletzung |
-| § 23 GeschGehG | Verletzung von Geschäftsgeheimnissen (ersetzt § 17 UWG) |
-| § 42 BDSG (Straf), § 43 BDSG (Bußgeld); Art. 83 DSGVO (10 Mio./2 % bzw. 20 Mio./4 %) | Datenschutz |
-| §§ 27, 28 TDDDG | Endgerätezugriff |
-| Art. 99 AI Act (bis 35 Mio./7 %), Art. 64 CRA, Art. 40 Data Act, BSIG-Bußgeld | Marktüberwachung |
+| § 202a StGB (data interception), § 202b (interception), § 303a (data alteration), § 269 (forging evidentiary data) | scraping, bypassing authentication, unauthorized access |
+| § 106 UrhG, § 108b UrhG (circumventing technical protection), § 108 UrhG | commercial unauthorized exploitation |
+| § 143 MarkenG, § 142 PatG | commercial infringement |
+| § 23 GeschGehG | trade secret violations (replaces § 17 UWG) |
+| § 42 BDSG (criminal), § 43 BDSG (fines); Art. 83 DSGVO (€10m/2% or €20m/4%) | data protection |
+| §§ 27, 28 TDDDG | end-device access |
+| Art. 99 AI Act (up to €35m/7%), Art. 64 CRA, Art. 40 Data Act, BSIG fines | market surveillance |
 
-## 4. Termine der naechsten 24 Monate (Stand 2026-11-25)
+## 4. Dates in the next 24 months (as of 2026-11-25)
 
-- **02.12.2026** — AI Act: neue Verbote (Art. 5(1)(ba),(bb), 5(1a),(1b)); Art. 50(2)-Kennzeichnung fuer Bestandssysteme.
-- **09.12.2026** — neues ProdHaftG in Kraft; Umsetzungsfrist der Produkthaftungs-RL.
-- **02.04.2027** — DSGVO-Verfahrens-VO (EU) 2025/2518 anwendbar.
-- **11.12.2027** — CRA Hauptanwendbarkeit (CE, Secure-by-design, Update-Pflichten).
-- **02.12.2027** — AI Act Annex III Hochrisiko (inkl. Bildung).
-- **12.09.2027** — Data Act Kap. IV fuer Altvertraege.
-- **02.08.2028** — AI Act Annex I Hochrisiko.
-- Dauerhaft: BSIG/NIS2 (seit 06.12.2025), BFSG (seit 28.06.2025), Data Act (seit 12.09.2025), CRA-Meldepflichten (seit 11.09.2026).
-- Beobachten: Data-Omnibus (DSGVO/ePrivacy) — **nicht** als geltendes Recht planen; CRA-harmonisierte Normen; AI-Act-Leitlinien Art. 6(5).
+- **02.12.2026** — AI Act: new prohibitions (Art. 5(1)(ba),(bb), 5(1a),(1b));
+  Art. 50(2) labeling for legacy systems.
+- **09.12.2026** — new ProdHaftG in force; Product Liability Directive transposition
+  deadline.
+- **02.04.2027** — DSGVO Procedural Regulation (EU) 2025/2518 applicable.
+- **11.12.2027** — CRA main applicability (CE, secure-by-design, update obligations).
+- **02.12.2027** — AI Act Annex III high-risk (including education).
+- **12.09.2027** — Data Act Ch. IV for legacy contracts.
+- **02.08.2028** — AI Act Annex I high-risk.
+- Ongoing: BSIG/NIS2 (since 06.12.2025), BFSG (since 28.06.2025), Data Act (since
+  12.09.2025), CRA reporting obligations (since 11.09.2026).
+- Watch: Data Omnibus (DSGVO/ePrivacy) — do **not** plan for it as current law;
+  CRA harmonized standards; AI Act Art. 6(5) guidelines.
 
-## 5. Nicht-EU (nur bei internationaler Veroeffentlichung)
+## 5. Non-EU (international publication only)
 
-| Rechtsordnung | Instrument | Kernpunkt |
+| Jurisdiction | Instrument | Core point |
 |---|---|---|
-| USA | CCPA/CPRA (Kalifornien), DMCA § 1201, FTC Act § 5 | Verbraucherrechte, Anti-Umgehung, Lauterkeit; State-Privacy-Gesetze einzeln pruefen |
-| UK | UK GDPR + DPA 2018, CDPA 1988 | eigenstaendiges Regime nach Brexit; EU-Angemessenheitsbeschluss befristet — pruefen |
-| Drittlandtransfer | Art. 44 ff. DSGVO: Angemessenheitsbeschluss (Art. 45), SCC (Art. 46 Abs. 2 lit. c), TIA | Transfer-Folgenabschaetzung dokumentieren; Schrems-II-Rechtsprechung |
+| USA | CCPA/CPRA (California), DMCA § 1201, FTC Act § 5 | consumer rights, anti-circumvention, unfair practices; check state privacy laws individually |
+| UK | UK GDPR + DPA 2018, CDPA 1988 | separate regime after Brexit; EU adequacy decision is time-limited — check |
+| Third-country transfer | Art. 44 ff. DSGVO: adequacy decision (Art. 45), SCC (Art. 46(2)(c)), TIA | document transfer impact assessment; Schrems II case law |

@@ -1,30 +1,30 @@
-# Technische und organisatorische Maßnahmen (TOM) — <Projekt>
+# Technical and organizational measures (TOM) — <project>
 
-Stand: <YYYY-MM-DD> · Grundlage: Art. 32 DSGVO, SDM 3.1a Gewährleistungsziele.
-Nur Maßnahmen eintragen, die tatsächlich umgesetzt **und** belegt sind.
+As of: <YYYY-MM-DD> · Basis: Art. 32 DSGVO, SDM 3.1a assurance objectives.
+Record only measures actually implemented **and** evidenced.
 
-| SDM-Gewährleistungsziel | Maßnahme | Technischer Beleg (Datei/Config/Test) | Wirksam? |
+| SDM assurance objective | Measure | Technical evidence (file/config/test) | Effective? |
 |---|---|---|---|
-| Datenminimierung | | | |
-| Verfügbarkeit | | | |
-| Integrität | | | |
-| Vertraulichkeit | | | |
-| Nichtverkettbarkeit | | | |
-| Transparenz | | | |
-| Intervenierbarkeit | | | |
+| Data minimization | | | |
+| Availability | | | |
+| Integrity | | | |
+| Confidentiality | | | |
+| Unlinkability | | | |
+| Transparency | | | |
+| Intervenability | | | |
 
-## Querschnitt
+## Cross-cutting
 
-| Bereich | Maßnahme | Beleg |
+| Area | Measure | Evidence |
 |---|---|---|
-| Zugriffskontrolle (Auth, Rollen, Tokens) | | |
-| Verschlüsselung at rest / in transit | | |
-| Schlüssel-/Secret-Verwaltung | | |
-| Logging (ohne Secrets/PII) | | |
-| Backup (Ort, Verschlüsselung, Aufbewahrung) | | |
-| Löschung (Mechanismus, Fristen, Vollständigkeit) | | |
-| Schwachstellenmanagement | | |
-| Patch-/Update-Prozess | | |
-| Wiederherstellbarkeit | | |
+| Access control (auth, roles, tokens) | | |
+| Encryption at rest / in transit | | |
+| Key/secret management | | |
+| Logging (without secrets/PII) | | |
+| Backup (location, encryption, retention) | | |
+| Deletion (mechanism, deadlines, completeness) | | |
+| Vulnerability management | | |
+| Patch/update process | | |
+| Recoverability | | |
 
-Offen: <Liste> — je Punkt Verantwortlicher und Frist.
+Open: <list> — owner and deadline for each item.

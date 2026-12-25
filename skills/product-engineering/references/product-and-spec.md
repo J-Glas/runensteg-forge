@@ -1,92 +1,91 @@
-# Product, Priorisierung & Spezifikation
+# Product, prioritization & specification
 
-Version 1.0 · Alles hier ist **Methodik**, kein Standard. Anwendung adaptiv;
-keine Zeremonie ohne Entscheidungswirkung. Zahlen ohne Nutzerdaten sind
-Annahmen und werden als solche gekennzeichnet.
+Version 1.0 · Everything here is **methodology**, not a standard. Apply adaptively;
+no ceremony without decision impact. Numbers without user data are assumptions
+and are labelled as such.
 
-## 1. Problemklärung (vor jeder Lösung)
+## 1. Problem clarification (before any solution)
 
-| Frage | Warum |
+| Question | Why |
 |---|---|
-| Welches konkrete Problem, in welcher Situation? | verhindert Lösungsfixierung |
-| Wer hat es, wie oft, wie schmerzhaft? | Häufigkeit × Schmerz = Wert |
-| Was tut die Person heute stattdessen? | Alternativen sind der Maßstab |
-| Woran erkennt man Erfolg (beobachtbar)? | sonst kein „fertig" |
-| Was passiert, wenn wir es **nicht** bauen? | Nicht-Bauen ist eine Option |
+| What concrete problem, in which situation? | prevents solution fixation |
+| Who has it, how often, how painful? | frequency × pain = value |
+| What does the person do today instead? | alternatives are the benchmark |
+| How is success recognized (observably)? | otherwise there is no “done” |
+| What happens if we **do not** build it? | not building is an option |
 
-**Jobs to Be Done**: „Wenn ich \<Situation\> bin, will ich \<Motivation\>, damit
-\<erwartetes Ergebnis\>." Ein Job, keine Persona-Fiktion.
+**Jobs to Be Done:** “When I am in \<situation\>, I want \<motivation\>, so that
+\<expected outcome\>.” One job, not a fictional persona.
 
-## 2. Priorisierung (Werkzeugkasten, nicht Dogma)
+## 2. Prioritization (toolbox, not dogma)
 
-| Methode | Wann | Fallstrick |
+| Method | When | Pitfall |
 |---|---|---|
-| **RICE** (Reach × Impact × Confidence / Effort) | viele Kandidaten vergleichen | Confidence ist Schätzung → kennzeichnen |
-| **WSJF** (Cost of Delay / Job Size) | wenn Verzögerung Geld kostet | CoD ohne Daten = Annahme |
-| **MoSCoW** | Scope-Verhandlung in einem Release | „Could" wird zur Wunschliste |
-| **Kano** | Zufriedenheitswirkung verstehen | braucht echte Nutzerbefragung |
-| **Impact/Effort-Matrix** | schnelle Triage | verleitet zu „quick wins" ohne Strategie |
-| **Cost of Delay / CD3** | Reihenfolge bei knapper Zeit | Zahlen nur mit Belegen |
-| **Pareto** | Fokus auf die 20 % Wirkung | Rest nicht ignorieren, wenn er Risiko trägt |
-| **Opportunity Solution Tree** | Discovery-Struktur (Ziel → Chancen → Lösungen → Tests) | Baum ohne Tests ist Meinung |
-| **Double Diamond** | Problemraum vor Lösungsraum | nicht als Phasen-Theater |
-| **Value Proposition Canvas** | Fit Problem ↔ Lösung | Canvas ersetzt kein Gespräch |
-| **Lean Startup / Build–Measure–Learn** | Unsicherheit hoch, billige Tests möglich | „MVP" ≠ unfertiges Produkt |
-| **ODI** | wenn Kundenwünsche oberflächlich sind | aufwändig, nur bei großen Entscheidungen |
-| **Story Mapping** | Release-Schnitt in Nutzerfluss | Karten ohne Akzeptanzkriterien sind Dekoration |
+| **RICE** (Reach × Impact × Confidence / Effort) | compare many candidates | confidence is an estimate → label it |
+| **WSJF** (Cost of Delay / Job Size) | when delay costs money | CoD without data = assumption |
+| **MoSCoW** | scope negotiation within a release | “Could” becomes a wish list |
+| **Kano** | understand satisfaction effects | needs real user research |
+| **Impact/Effort matrix** | quick triage | tempts “quick wins” without strategy |
+| **Cost of Delay / CD3** | ordering when time is scarce | numbers only with evidence |
+| **Pareto** | focus on the 20% of impact | do not ignore the rest if it carries risk |
+| **Opportunity Solution Tree** | discovery structure (goal → opportunities → solutions → tests) | a tree without tests is opinion |
+| **Double Diamond** | problem space before solution space | not phase theatre |
+| **Value Proposition Canvas** | problem ↔ solution fit | canvas does not replace conversation |
+| **Lean Startup / Build–Measure–Learn** | high uncertainty, cheap tests possible | “MVP” ≠ unfinished product |
+| **ODI** | when customer requests are superficial | costly, only for major decisions |
+| **Story Mapping** | release slice along user flow | cards without acceptance criteria are decoration |
 
-**Bewertungsdimensionen (immer gemeinsam):** Nutzen (Häufigkeit × Schmerz ×
-Reichweite) · Aufwand (Bau **+** Wartung **+** Betrieb) · Risiko (Security,
-Privacy, Recht, Zuverlässigkeit) · Strategie (passt es zum Produkt?) ·
-Alternativen (gibt es Wiederverwendung/Nicht-Bauen?).
+**Assessment dimensions (always together):** value (frequency × pain × reach) ·
+effort (build **+** maintenance **+** operations) · risk (security, privacy, law,
+reliability) · strategy (does it fit the product?) · alternatives (is there reuse
+or a no-build option?).
 
-## 3. Feature-Bloat-Erkennung
+## 3. Feature bloat detection
 
-Ein Feature ist verdächtig, wenn: es eine zweite Variante eines bestehenden
-Elements ist · es nur „vollständig" wirkt · niemand es beschrieben hat, bevor es
-gebaut wurde · es Konfiguration ohne Variation erzeugt · es dauerhaft Daten
-oder Aufmerksamkeit kostet · es keinen beobachtbaren Erfolg hat.
-Konsequenz: verkleinern, zusammenlegen, entfernen — nicht ausbauen.
-Bestehende, vom Eigentümer gewünschte Funktionen werden **nicht** allein
-aufgrund eines Scores entfernt; Vorschlag + Begründung genügt.
+A feature is suspicious when: it is a second variant of an existing element · it
+only looks “complete” · nobody described it before it was built · it creates
+configuration without variation · it permanently costs data or attention · it has
+no observable success. Consequence: shrink, merge, or remove — do not expand.
+Do not remove existing owner-requested functions solely because of a score; a
+proposal + rationale is enough.
 
 ## 4. Specification-Driven Development
 
-### Systemwahl (Entscheidung, nicht Menü)
+### System choice (a decision, not a menu)
 
-| Option | Stand | Eignung |
+| Option | Status | Suitability |
 |---|---|---|
-| **Bestehende Projektkonvention** (z. B. `docs/ANFORDERUNGEN.md` als Single Source of Truth) | projektintern | **erste Wahl**, wenn vorhanden — kein zweites System daneben |
-| **GitHub Spec Kit** (`github/spec-kit`, MIT, aktiv gepflegt) | verifiziert 2026-11-25 | gut für neue Projekte, CLI-getrieben (`/specify`, `/plan`, `/tasks`) |
-| **OpenSpec** (`Fission-AI/OpenSpec`, MIT, aktiv gepflegt) | verifiziert 2026-11-25 | gut für Änderungs-Specs („change proposals") in bestehenden Repos |
-| Gherkin/BDD | Werkzeug | bei Fachsprache und Abnahmetests, nicht für jede Story |
-| ADR | Praxis | Architekturentscheidungen, je ≤ 1 Seite |
+| **Existing project convention** (e.g. `docs/ANFORDERUNGEN.md` as single source of truth) | project-internal | **first choice** when present — no second system alongside it |
+| **GitHub Spec Kit** (`github/spec-kit`, MIT, actively maintained) | verified 2026-11-25 | good for new projects, CLI-driven (`/specify`, `/plan`, `/tasks`) |
+| **OpenSpec** (`Fission-AI/OpenSpec`, MIT, actively maintained) | verified 2026-11-25 | good for change specs (“change proposals”) in existing repositories |
+| Gherkin/BDD | tool | domain language and acceptance tests, not every story |
+| ADR | practice | architecture decisions, ≤ 1 page each |
 
-**Regel:** genau ein Spezifikationssystem pro Projekt. Ein zweites wird nur
-eingeführt, wenn das erste nachweislich nicht trägt — und dann wird das erste
-abgelöst, nicht ergänzt.
+**Rule:** exactly one specification system per project. Introduce a second only
+if the first demonstrably does not work — and then replace the first, do not
+supplement it.
 
-### Mindestinhalt einer Spezifikation (ab L2)
+### Minimum specification content (L2+)
 
-Problem · Ziel · Nutzerbedürfnis (Annahme kennzeichnen) · funktionale
-Anforderungen · nichtfunktionale Anforderungen (Performance, Security,
-Privacy, A11y) · Akzeptanzkriterien (prüfbar, nicht „benutzerfreundlich") ·
-Edge Cases · **Nicht-Ziele** · Abhängigkeiten · Architekturentscheidung
-(Verweis auf ADR) · Teststrategie · Rollback · Definition of Done.
+Problem · goal · user need (label assumptions) · functional requirements ·
+non-functional requirements (performance, security, privacy, a11y) · acceptance
+criteria (verifiable, not “user-friendly”) · edge cases · **non-goals** ·
+dependencies · architecture decision (ADR reference) · test strategy · rollback ·
+Definition of Done.
 
-Bei L1 genügt: ein Satz Ziel + 2–4 prüfbare Kriterien im Commit/Task.
+At L1: one goal sentence + 2–4 verifiable criteria in the commit/task suffice.
 
-### Traceability (leichtgewichtig)
+### Traceability (lightweight)
 
-Anforderungs-ID → implementierende Datei/Route → Test → Doku-Abschnitt.
-Prüfung nach Implementierung: erfüllt der Code die Kriterien **nachweislich**
-(Test/Lauf), oder nur scheinbar (Vorhandensein von Code)?
+Requirement ID → implementing file/route → test → documentation section.
+Check after implementation: does the code meet the criteria **demonstrably**
+(test/run), or only apparently (code present)?
 
 ## 5. Definition of Ready / Done
 
-**Ready** (L2+): Problem und Ziel klar, Akzeptanzkriterien prüfbar, Risiken
-benannt, Abhängigkeiten bekannt, Aufwand grob geschätzt, Spezifikation
-vorhanden (oder bewusst auf L1 verzichtet).
+**Ready** (L2+): problem and goal clear, acceptance criteria verifiable, risks
+named, dependencies known, effort roughly estimated, specification present (or a
+deliberate L1 decision not to write one).
 
-**Done:** Kriterien per Test/Lauf belegt · Gate-Status berichtet · Doku aktuell
-· Rollback bekannt · keine neuen Blocking-Findings · Commit(s) atomar.
+**Done:** criteria evidenced by test/run · gate status reported · documentation
+current · rollback known · no new Blocking findings · commit(s) atomic.

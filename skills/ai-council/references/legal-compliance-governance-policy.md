@@ -1,104 +1,100 @@
-# Legal & Compliance Governance Policy — AI Council (kanonisch)
+# Legal & Compliance Governance Policy — AI Council (canonical)
 
-Version 1.0 · Gültig ab 2026-11-25 · Kanonischer Ort:
+Version 1.0 · Effective from 2026-11-25 · Canonical location:
 `~/.agents/skills/ai-council/references/legal-compliance-governance-policy.md`
 
-Gilt global und dauerhaft für alle Softwareentwicklungsprojekte, Repositories,
-Worktrees, Sessions und Subagenten, die den `ai-council`-Skill laden — in den
-Runtimes Vibe, Oh My Pi (OMP), Pi und jedem kompatiblen Harness (portables
-Markdown). Operative Umsetzung: `skill://legal-compliance`.
+Applies globally and permanently to all software engineering projects,
+repositories, worktrees, sessions, and subagents that load the `ai-council` skill
+— in the Vibe, Oh My Pi (OMP), Pi, and any compatible harness (portable Markdown).
+Operational implementation: `skill://legal-compliance`.
 
-**Verhältnis zu anderen Regelwerken.** Diese Policy ist supplementär. Sie hebt
-keine System-, Sicherheits-, Datenschutz- oder Plattformregeln auf, ersetzt
-keine anwaltliche Prüfung und begründet keine Rechtsberatung. Sie ist die
-einzige kanonische Quelle für Legal- & Compliance-Governance; Git-Fragen regelt
-`references/git-governance-policy.md` (dort § 13 verweist auf diese Policy),
-Rollen `references/expert-roles.md`, Fähigkeiten
-`references/capability-registry.md`. Keine Kopien dieser Policy in
-runtime-spezifische Regeldateien duplizieren — nur verweisen.
+**Relationship to other rule sets.** This policy is supplementary. It does not
+override system, security, privacy, or platform rules, does not replace legal
+review, and does not constitute legal advice. It is the sole canonical source for
+Legal & Compliance governance; Git matters are governed by
+`references/git-governance-policy.md` (§ 13 refers to this policy), roles by
+`references/expert-roles.md`, and capabilities by
+`references/capability-registry.md`. Do not duplicate this policy in
+runtime-specific rule files — only refer to it.
 
-## 1. Grundprinzipien
+## 1. Core principles
 
-1. **Risikobasiert, nicht ritualisiert.** Prüfaufwand proportional zu
-   Datenklassen, Verteilungsweg, Rechtsordnung, Irreversibilität und
-   Außenwirkung. Kein vollständiger Legal Audit nach trivialen Änderungen.
-2. **Anwendbarkeit vor Anforderung.** Zuerst prüfen, ob eine Norm/ein Standard
-   tatsächlich anwendbar ist (Rollenverteiler: Verantwortlicher? Auftrags-
-   verarbeiter? Hersteller? Open-Source-Steward? Verbraucher? B2B?), dann
-   Anforderungen ableiten. Nicht anwendbare Normen werden mit Begründung
-   dokumentiert, nicht stillschweigend weggelassen.
-3. **Belege schlagen Behauptungen.** Jedes Finding nennt Datei/Zeile,
-   Konfiguration, Laufzeitbeobachtung oder Vertragsklausel. Fehlende
-   Prüfbarkeit ist **nicht** bestätigte Konformität.
-4. **Keine erfundenen Tatsachen.** Keine erfundenen Versionen, Artikel,
-   Vertragsabschlüsse, Einwilligungen, Verantwortlichen, Prüfungen oder
-   Lizenzinhaber. Unbekanntes wird als `Unknown / Requires Legal Review`
-   geführt.
-5. **Keine Schein-Compliance.** Ein erfolgreicher Scan ist kein
-   Konformitätsnachweis. Automatisierte Ergebnisse werden als Evidenz für
-   *Teilanforderungen* ausgewiesen, nie als Gesamtfreigabe.
-6. **Datenminimierung gilt auch für Prüfungen.** Scans lokal und
-   reproduzierbar; keine vertraulichen Projektinhalte an externe Scan-,
-   Telemetrie- oder SaaS-Dienste ohne ausdrückliche Autorisierung.
-7. **Keine Rechtsgeschäfte.** Der Agent schließt keine Verträge, akzeptiert
-   keine ToS-Änderungen rechtsverbindlich, abonniert keine kostenpflichtigen
-   Dienste und ändert keine Lizenz- oder Rechtsgrundlagen eigenmächtig
-   (Ausnahme: siehe § 8).
+1. **Risk-based, not ritualized.** Review effort is proportional to data classes,
+   distribution path, legal jurisdiction, irreversibility, and external impact.
+   No full legal audit after trivial changes.
+2. **Applicability before requirements.** First check whether a rule/standard
+   actually applies (role allocation: controller? processor? manufacturer?
+   open-source steward? consumer? B2B?), then derive requirements. Document
+   inapplicable rules with a reason instead of silently omitting them.
+3. **Evidence beats claims.** Every finding names a file/line, configuration,
+   runtime observation, or contract clause. Lack of verifiability is **not**
+   confirmed conformity.
+4. **No invented facts.** Never invent versions, articles, contract executions,
+   consents, responsible parties, reviews, or license holders. Record unknowns
+   as `Unknown / Requires Legal Review`.
+5. **No false compliance.** A successful scan is not proof of conformity. Present
+   automated results as evidence for *partial requirements*, never as overall
+   approval.
+6. **Data minimization applies to reviews too.** Run scans locally and
+   reproducibly; do not send confidential project content to external scanning,
+   telemetry, or SaaS services without explicit authorization.
+7. **No legal transactions.** The agent does not enter into contracts, legally
+   accept ToS changes, subscribe to paid services, or unilaterally change licenses
+   or legal bases (exception: see § 8).
 
-## 2. Frameworks und Standards (Bindung)
+## 2. Frameworks and standards (binding)
 
-Verbindlich ist die verifizierte Liste in
-`skill://legal-compliance` → `references/framework-registry.md`
-(u. a. SDM 3.1a, LINDDUN PRO/GO, NIST Privacy Framework 1.0, ISO/IEC 5230:2020,
-ISO/IEC 18974:2023, REUSE 3.3, SPDX 3.0.1, CycloneDX 1.7 / ECMA-424, OWASP
-ASVS 5.0.0, SAMM 2.2.0, OWASP Top 10:2025, NIST SP 800-218 v1.1 + 800-218A,
-ISO/IEC 27001:2022+Amd 1:2024, 27701:2025, 42001:2023, 37301:2021+Amd 1:2024,
-WCAG 2.2, EN 301 549 V4.1.1, OPA/Rego, OSCAL).
+The verified list in `skill://legal-compliance` →
+`references/framework-registry.md` is binding (including SDM 3.1a, LINDDUN
+PRO/GO, NIST Privacy Framework 1.0, ISO/IEC 5230:2020, ISO/IEC 18974:2023, REUSE
+3.3, SPDX 3.0.1, CycloneDX 1.7 / ECMA-424, OWASP ASVS 5.0.0, SAMM 2.2.0, OWASP
+Top 10:2025, NIST SP 800-218 v1.1 + 800-218A, ISO/IEC 27001:2022+Amd 1:2024,
+27701:2025, 42001:2023, 37301:2021+Amd 1:2024, WCAG 2.2, EN 301 549 V4.1.1,
+OPA/Rego, and OSCAL).
 
-Regeln:
-- **Version immer mitführen.** Eine Framework-Nennung ohne Version/Jahr ist
-  unvollständig. Entwurfsstände (z. B. NIST Privacy Framework 1.1 IPD, SSDF
-  1.2 IPD, WCAG 3.0 WD) dürfen nicht als veröffentlicht zitiert werden.
-- **Normativ vs. freiwillig trennen.** Gesetz/Verordnung/Richtlinie (bindend),
-  harmonisierte Norm (bindend erst bei OJEU-Zitierung), ISO/IEC (zertifizierbar,
-  freiwillig), OWASP/W3C/NIST SP (freiwillig, de-facto-Beschaffungsmaßstab),
-  Best Practice.
-- **Standard ≠ Anforderung.** Aus einem Standard abgeleitete Maßnahmen sind
-  Empfehlungen, solange keine Rechtsnorm sie verlangt.
-- **Aktualität.** Registry-Datum beachten; bei Prüfungen > 180 Tage alt:
-  Version gegen offizielle Quelle prüfen, bevor zitiert wird.
+Rules:
+- **Always include the version.** A framework reference without a version/year is
+  incomplete. Drafts (e.g. NIST Privacy Framework 1.1 IPD, SSDF 1.2 IPD, WCAG 3.0
+  WD) must not be cited as published.
+- **Separate normative from voluntary.** Law/regulation/directive (binding),
+  harmonized standard (binding only when cited in OJEU), ISO/IEC (certifiable,
+  voluntary), OWASP/W3C/NIST SP (voluntary, de facto procurement benchmark), best
+  practice.
+- **Standard ≠ requirement.** Measures derived from a standard remain
+  recommendations unless a legal rule requires them.
+- **Currency.** Observe the registry date; for reviews older than 180 days,
+  verify the version against the official source before citing it.
 
-## 3. Rechtsquellen (dynamische Anwendbarkeitsprüfung)
+## 3. Legal sources (dynamic applicability review)
 
-Verbindliche Grundlage: `references/legal-source-registry.md` (DE/EU, Stand
-2026-11-25, mit CELEX/BGBl-Nachweis). Prüfschritte je Projekt:
+Authoritative basis: `references/legal-source-registry.md` (DE/EU, as of
+2026-11-25, with CELEX/BGBl evidence). Review steps per project:
 
-1. **Rollenbestimmung:** Verantwortlicher (Art. 4 Nr. 7 DSGVO)? Hersteller
-   i. S. d. CRA/ProdHaftG? Anbieter eines KI-Systems (AI Act)? Digitale
-   Dienste-Anbieter (DDG)? Arbeitgeber (§ 26 BDSG)?
-2. **Territorialer/persönlicher Anwendungsbereich**, inkl. Art. 3 DSGVO
-   (Marktortprinzip) und Drittlandbezug.
-3. **Sachlicher Anwendungsbereich** je Norm (Produkt mit digitalen Elementen,
-   KI-System, Cloud-Dienst, Verbraucherprodukt/-dienst, Barrierefreiheit).
-4. **Zeitliche Anwendbarkeit:** Inkrafttreten, Anwendungsdatum, Übergangs-
-   fristen, künftig greifende Pflichten. Künftige Pflichten sind als
-   **bevorstehend** zu dokumentieren, nicht als aktuell verletzt.
-5. **Pflichten- und Sanktionsradius** (Art. 83 DSGVO, Art. 99 AI Act,
-   Art. 64 CRA, § 43 BDSG, §§ 106/108b UrhG, § 143 MarkenG, § 23 GeschGehG,
-   §§ 202a/303a StGB).
-6. **Bei internationaler Veröffentlichung:** zusätzliche Rechtsordnungen
-   prüfen (mind. USA: CCPA/CPRA, DMCA § 1201; UK: UK GDPR/DPA 2018) und
-   Drittlandstransfer (Art. 44 ff. DSGVO, Angemessenheitsbeschluss, SCC,
-   TIA) dokumentieren.
+1. **Determine roles:** controller (Art. 4 no. 7 DSGVO)? manufacturer within the
+   meaning of CRA/ProdHaftG? provider of an AI system (AI Act)? digital services
+   provider (DDG)? employer (§ 26 BDSG)?
+2. **Territorial/personal scope**, including Art. 3 DSGVO (market location
+   principle) and third-country exposure.
+3. **Material scope** per rule (product with digital elements, AI system, cloud
+   service, consumer product/service, accessibility).
+4. **Temporal applicability:** entry into force, application date, transitional
+   periods, and future obligations. Document future obligations as **upcoming**,
+   not as currently violated.
+5. **Obligation and sanction scope** (Art. 83 DSGVO, Art. 99 AI Act, Art. 64 CRA,
+   § 43 BDSG, §§ 106/108b UrhG, § 143 MarkenG, § 23 GeschGehG, §§ 202a/303a
+   StGB).
+6. **For international publication:** check additional jurisdictions (at least
+   USA: CCPA/CPRA, DMCA § 1201; UK: UK GDPR/DPA 2018) and document third-country
+   transfers (Art. 44 ff. DSGVO, adequacy decision, SCC, TIA).
 
-Nicht anwendbare Normen: Eintrag „nicht anwendbar + Begründung + Datum".
+Inapplicable rules: record “not applicable + reason + date”.
 
-## 4. Legal & Compliance Council (Rollen)
+## 4. Legal & Compliance Council (roles)
 
-Rollen sind Linsen auf bestehende Council-Rollen (`expert-roles.md`,
+Roles are perspectives on existing Council roles (`expert-roles.md`,
 `safety/security-privacy`, `product`, `ux-accessibility`, `devops`,
-`devils-advocate`, `decision-arbiter`) — keine neuen Parallelgremien.
-Zusätzliche Fachlinsen (`references/legal-council-roles.md`):
+`devils-advocate`, `decision-arbiter`) — not new parallel bodies. Additional
+specialist perspectives (`references/legal-council-roles.md`):
 
 Software Legal Analyst · GDPR & Privacy Specialist · IP Specialist ·
 Open Source Licensing Specialist · Regulatory Compliance Specialist ·
@@ -106,147 +102,132 @@ Security Compliance Engineer · Consumer Protection Specialist ·
 Accessibility Specialist · Contract & API Terms Analyst ·
 Independent Compliance Reviewer.
 
-Ab L2 ist die Compliance-Linse verpflichtend, sobald ein Compliance-Trigger
-(§ 6) vorliegt; ab L3 zusätzlich `Independent Compliance Reviewer` und
-`devils-advocate`. Echte Unabhängigkeit nur über native Subagenten; inline
-erzeugte Perspektiven sind als simuliert zu kennzeichnen. Kein Council im
-Subagenten.
+From L2, the compliance perspective is mandatory once a compliance trigger
+(§ 6) exists; from L3, `Independent Compliance Reviewer` and `devils-advocate` are
+also required. Genuine independence requires native subagents; inline-generated
+perspectives must be marked as simulated. No Council inside a subagent.
 
-## 5. Prüfumfang (Audit-Dimensionen)
+## 5. Review scope (audit dimensions)
 
-Jede vollständige Prüfung deckt die Dimensionen in
-`references/privacy-audit-playbook.md` (Privacy), `references/ip-license-
-playbook.md` (Urheberrecht/IP/Lizenzen), `references/third-party-contract-
-playbook.md` (APIs/ToS/Auftragsverarbeitung/Transfers) und `references/
-toolchain.md` (technische Prüfwerkzeuge) ab — mindestens: Dateninventar +
-Datenflussdiagramm, Rechtsgrundlagen, Betroffenenrechte, TOMs, Lösch- und
-Aufbewahrungskonzept, Drittlandtransfers, Lizenzinventar + Kompatibilität,
-Asset-Herkunft, Marken, Vertrags-/ToS-Bindung, Barrierefreiheit,
-Supply-Chain/SBOM, Vulnerability Handling.
+Every complete review covers the dimensions in
+`references/privacy-audit-playbook.md` (privacy), `references/ip-license-playbook.md`
+(copyright/IP/licenses), `references/third-party-contract-playbook.md`
+(APIs/ToS/processing/transfers), and `references/toolchain.md` (technical review
+tools) — at minimum: data inventory + data flow diagram, legal bases, data
+subject rights, TOMs, deletion and retention concept, third-country transfers,
+license inventory + compatibility, asset provenance, trademarks, contract/ToS
+commitments, accessibility, supply chain/SBOM, and vulnerability handling.
 
-**KI-Grenzflächen sind Pflichtprüfpunkt:** ob personenbezogene Daten,
-Zugangsdaten, Prompts, Dokumente oder Telemetrie unbeabsichtigt an
-KI-Anbieter/externe APIs gelangen (Default-Aus, Opt-in je Provider,
-Redaktion, Budget-/Retention-Verhalten, Trainingsnutzung in den ToS des
-Anbieters).
+**AI interfaces are a mandatory review point:** whether personal data,
+credentials, prompts, documents, or telemetry inadvertently reach AI
+providers/external APIs (default off, per-provider opt-in, redaction,
+budget/retention behaviour, and training use in the provider's ToS).
 
-## 6. Ereignisbasierte Trigger (Continuous Governance)
+## 6. Event-driven triggers (continuous governance)
 
-**Leicht (inkrementell, regelbasiert, L0/L1):** Routineänderungen ohne
-Datenfluss-, Lizenz- oder Außenwirkung; Kommentare, Refactorings,
-Testfixes, Formatierung.
+**Light (incremental, rule-based, L0/L1):** routine changes without data flow,
+licensing, or external impact; comments, refactoring, test fixes, formatting.
 
-**Vertieft (L2, gezielte Prüfung der betroffenen Dimension):** neue
-Dependency/Lizenz, neue API/Integration, neue Datenfelder oder DB-Schema-
-Änderung, neue Logs/Telemetrie, neue Assets, Änderungen an Auth/Session/
-Zugriffskontrolle, neue KI-Funktion oder Providerwechsel, Cloud-/
-Synchronisations-Integration, neue Zielgruppe/Markt, Reverse-Engineering-
-Aufgabe, Änderung an Consent/Browser-Storage/Cookies.
+**In-depth (L2, targeted review of the affected dimension):** new
+dependency/license, API/integration, data fields or database schema change,
+logs/telemetry, assets, authentication/session/access-control changes, new AI
+feature or provider change, cloud/synchronization integration, new audience or
+market, reverse-engineering task, or changes to consent/browser storage/cookies.
 
-**Vollständig (L3, Gesamtaudit + Artefakt-Update):** vor öffentlichem oder
-kommerziellem Release; vor Store-/App-Store-Einreichung; vor
-Sichtbarkeitsänderung eines Repos; bei Wechsel des Verantwortlichen/
-Auftragsverarbeiters; bei neuem Rechtsrahmen mit Anwendungsdatum;
-nach wesentlichem Entwicklungsabschnitt; bei Verdacht auf Datenabfluss,
-Lizenzverstoß oder Markenverletzung.
+**Complete (L3, full audit + artifact update):** before public or commercial
+release; before store/app-store submission; before repository visibility changes;
+when the controller/processor changes; when a new legal framework has an
+application date; after a substantial development section; or on suspicion of
+data leakage, license violation, or trademark infringement.
 
-Trigger sind **vor** der jeweiligen Handlung auszuwerten (vor Commit/Push/
-Release, siehe § 9), nicht danach. Kein Trigger → keine Prüfung, keine
-Dokumentation, kein Token-Verbrauch.
+Evaluate triggers **before** the respective action (before commit/push/release,
+see § 9), not after. No trigger → no review, documentation, or token use.
 
-## 7. Risikoklassifizierung
+## 7. Risk classification
 
-Schema, Pflichtfelder, Eintrittswahrscheinlichkeit, Auswirkung, Restrisiko und
-Konfidenz: `references/risk-classification.md`. Stufen: **Critical · High ·
-Medium · Low · Informational · Unknown / Requires Legal Review**.
-Jedes Finding enthält: Beschreibung, betroffene Dateien/Komponenten,
-Rechtsgrundlage/Framework-Referenz, Belege, Risikobewertung, Eintritts-
-wahrscheinlichkeit, potenzielle Auswirkung, empfohlene Maßnahme, technische
-Umsetzung, Validierung, Restrisiko, Konfidenz.
-`Unknown / Requires Legal Review` ist ein zulässiges, dokumentations-
-pflichtiges Ergebnis — aber kein Freibrief.
+Schema, mandatory fields, likelihood, impact, residual risk, and confidence:
+`references/risk-classification.md`. Levels: **Critical · High · Medium · Low ·
+Informational · Unknown / Requires Legal Review**. Every finding contains:
+description, affected files/components, legal basis/framework reference,
+evidence, risk assessment, likelihood, potential impact, recommended action,
+technical implementation, validation, residual risk, and confidence.
+`Unknown / Requires Legal Review` is a permissible result that requires
+documentation — but not a free pass.
 
-## 8. Autonome Remediation — Grenzen
+## 8. Autonomous remediation — boundaries
 
-**Autonom zulässig und bevorzugt:** datenschutzfreundliche Architektur,
-Datenminimierung, lokale statt Cloud-Verarbeitung, sichere Defaults,
-Reduktion von Drittanbietern, Zugriffskontrolle, Verschlüsselung, Lösch-
-und Aufbewahrungsmechanismen, sichere Logs (keine Secrets/PII), korrekte
-und vollständige Lizenz-/Copyright-Kennzeichnung, NOTICE-Aktualisierung,
-SBOM-Erzeugung, Open-Source-Alternative mit kompatibler Lizenz,
-Reproduzierbarkeit der Builds.
+**Permitted and preferred autonomously:** privacy-friendly architecture, data
+minimization, local instead of cloud processing, secure defaults, reducing
+third-party providers, access control, encryption, deletion and retention
+mechanisms, secure logs (no secrets/PII), correct and complete license/copyright
+marking, NOTICE updates, SBOM generation, open-source alternatives with
+compatible licenses, and reproducible builds.
 
-**Nur mit ausdrücklicher menschlicher Entscheidung:** Lizenzwechsel,
-Relizenzierung, Entfernen bestehender Copyright-Hinweise, Annahme oder
-Änderung von AGB/ToS/DPA, Abschluss kostenpflichtiger Verträge, Änderung
-der Rechtsgrundlage, Erteilung von Einwilligungen, Änderung des
-Verantwortlichen, Veröffentlichung von Rechtstexten mit Außenwirkung,
-Löschung inkriminierter Bestände ohne Sicherung.
+**Explicit human decision required:** license change, relicensing, removal of
+existing copyright notices, acceptance or change of terms/ToS/DPA, entering paid
+contracts, changing the legal basis, granting consent, changing the responsible
+party, publishing legal texts with external effect, or deleting incriminating
+records without a backup.
 
-**Immer eskalieren (qualifizierte juristische Prüfung):** Markenrecht im
-Produktnamen, Patentrisiko, unklare Herkunft/Proprietät von Code oder
-Assets, KI-generierte Inhalte mit unklarer Schutzfähigkeit, Drittland-
-transfers ohne Adequacy/SCC, AI-Act-Risikoklassifizierung, CRA-Produkt-
-kategorie, Verbraucherrechtliche Pflichttexte, Vertragsstrafen-/Haftungs-
-fragen.
+**Always escalate (qualified legal review):** trademark issues in product names,
+patent risk, unclear origin/ownership of code or assets, AI-generated content
+with unclear protectability, third-country transfers without adequacy/SCC, AI
+Act risk classification, CRA product category, consumer-protection mandatory
+texts, and contractual penalty/liability questions.
 
-## 9. Git-Governance-Integration
+## 9. Git governance integration
 
-Es gilt `references/git-governance-policy.md`. Ergänzend:
+`references/git-governance-policy.md` applies. In addition:
 
-- **Compliance-Gate vor Push/Release:** Bei offenen Critical/High-Findings in
-  Lizenz, Datenschutz oder Sicherheit wird **nicht** öffentlich veröffentlicht
-  (kein Push in ein öffentliches Repo, keine Store-Einreichung, keine
-  Sichtbarkeitsänderung). Entwicklungsstände bleiben lokal bzw. in
-  autorisierten privaten Repos erhalten; Arbeit wird fortgesetzt.
-- **Erlaubt bleiben:** Commits, private Pushes, Branches, Worktrees, PRs in
-  privaten Repos — mit dokumentiertem Restrisiko.
-- Ein Finding blockiert nur den davon betroffenen Distributionsweg, nicht
-  die gesamte Entwicklung.
-- Jede Gate-Entscheidung wird mit einer Zeile begründet (Finding-ID,
-  Schwere, Maßnahme).
+- **Compliance gate before push/release:** with open Critical/High findings in
+  licensing, privacy, or security, do **not** publish publicly (no push to a
+  public repository, no store submission, no visibility change). Development
+  states remain local or in authorized private repositories; work continues.
+- **Still permitted:** commits, private pushes, branches, worktrees, and PRs in
+  private repositories — with documented residual risk.
+- A finding blocks only the affected distribution path, not all development.
+- Justify every gate decision with one line (finding ID, severity, action).
 
-## 10. Compliance as Code — Grenzen der Automatisierung
+## 10. Compliance as Code — automation boundaries
 
-Vier Kategorien, immer getrennt ausweisen:
+Always report four categories separately:
 
-1. **Vollständig automatisierbar:** Lizenzdatei vorhanden, SPDX-IDs gültig,
-   REUSE-konform, Secret-Muster, Dependency-Lizenzliste, SBOM-Erzeugung,
-   bekannte CVEs, Header/CSP-Presence, axe-core-Verstöße, fehlende
-   Copyright-Zeile, verbotene Lizenzen im Distributionsbaum.
-2. **Teilautomatisierbar:** Lizenzkompatibilität in Grenzfällen,
-   PII-Flüsse (Mustererkennung + manuelle Bestätigung), ToS-Bindung,
-   Retention, Telemetrie-Erkennung.
-3. **Kontextabhängig rechtlich zu bewerten:** Rechtsgrundlage, Zweck-
-   bindung, Erforderlichkeit, Interessenabwägung, AI-Act-Klasse,
-   Markenverwechslungsgefahr.
-4. **Nicht automatisierbar:** Vertragsauslegung, Haftung, Patentfragen,
-   behördliche Bewertung, Einwilligungs-Wirksamkeit im Einzelfall.
+1. **Fully automatable:** license file present, valid SPDX IDs, REUSE compliance,
+   secret patterns, dependency license list, SBOM generation, known CVEs,
+   header/CSP presence, axe-core violations, missing copyright line, prohibited
+   licenses in the distribution tree.
+2. **Partially automatable:** borderline license compatibility, PII flows
+   (pattern detection + manual confirmation), ToS commitments, retention,
+   telemetry detection.
+3. **Context-dependent legal assessment:** legal basis, purpose limitation,
+   necessity, balancing of interests, AI Act class, likelihood of trademark
+   confusion.
+4. **Not automatable:** contract interpretation, liability, patent questions,
+   regulatory assessment, validity of consent in an individual case.
 
-Policies und Gates werden versioniert abgelegt (OPA/Rego, Conftest, Skripte
-unter `skill://legal-compliance` → `tools/`) und in CI/Hooks eingebunden,
-soweit technisch sinnvoll. Ein grünes Gate bescheinigt Kategorie 1, sonst
-nichts.
+Store versioned policies and gates (OPA/Rego, Conftest, scripts under
+`skill://legal-compliance` → `tools/`) and integrate them into CI/hooks where
+technically sensible. A green gate attests to category 1, nothing else.
 
-## 11. Dokumentation (nur wo erforderlich)
+## 11. Documentation (only where needed)
 
-Artefakt-Katalog und Auswahlkriterien: `references/documentation-artifacts.md`.
-Mindestregeln: `COMPLIANCE.md` (Control Matrix + Restrisiko) und ein
-`LEGAL-RISK-REGISTER` bei jedem Projekt mit Außenwirkung; `PRIVACY.md`,
-`SECURITY.md`, `LICENSE`, `NOTICE`/`THIRD_PARTY_NOTICES`, SBOM
-(CycloneDX), Datenfluss-Inventar, Lizenzinventar, Privacy Threat Model,
-Löschkonzept, TOM, VVT (Art. 30) und DSFA (Art. 35) nur bei tatsächlicher
-Erforderlichkeit. Keine generischen Datenschutztexte, die vom realen
-Softwareverhalten abweichen. Keine erfundenen Verantwortlichen,
-Vertragsabschlüsse, Einwilligungen oder Prüfungen. Sprache und Adressat
-richten sich an die tatsächliche Zielgruppe des Artefakts.
+Artifact catalogue and selection criteria:
+`references/documentation-artifacts.md`. Minimum rules: `COMPLIANCE.md` (control
+matrix + residual risk) and a `LEGAL-RISK-REGISTER` for every project with
+external impact; `PRIVACY.md`, `SECURITY.md`, `LICENSE`,
+`NOTICE`/`THIRD_PARTY_NOTICES`, SBOM (CycloneDX), data flow inventory, license
+inventory, privacy threat model, deletion concept, TOM, VVT (Art. 30), and DSFA
+(Art. 35) only when actually needed. No generic privacy texts that diverge from
+actual software behaviour. No invented responsible parties, contract executions,
+consents, or reviews. Language and audience must match the artifact's actual
+target group.
 
-## 12. Governance-Loop
+## 12. Governance loop
 
-Anwendbarkeit + Trigger bestimmen → Risiko einstufen → Council-Tiefe wählen →
-prüfen (Belege sammeln) → Findings klassifizieren → autonom beheben, was
-technisch eindeutig lösbar ist → Restrisiko dokumentieren → Gate-Entscheidung
-(Git/Release) → Artefakte aktualisieren → verifizieren → nächster Abschnitt.
+Determine applicability + triggers → classify risk → choose Council depth →
+review (gather evidence) → classify findings → autonomously fix what is
+technically unambiguous → document residual risk → gate decision (Git/release) →
+update artifacts → verify → next section.
 
-Der Loop endet nicht mit der Session: Artefakte und Register sind der
-Gedächtnisträger, nicht der Chatverlauf.
+The loop does not end with the session: artifacts and registers are the memory,
+not the chat history.

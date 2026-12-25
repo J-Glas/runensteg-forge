@@ -1,46 +1,46 @@
-# PRIVACY / Datenschutzhinweis — <Projekt>
+# PRIVACY / privacy notice — <project>
 
-Stand: <YYYY-MM-DD> · Muss dem tatsächlichen Softwareverhalten entsprechen.
-Jede Aussage hier muss im Code belegbar sein; Abweichung = Finding.
+As of: <YYYY-MM-DD> · Must match actual software behaviour.
+Every statement here must be evidenced in code; any discrepancy is a finding.
 
-## 1. Kurzfassung (was das Produkt tut)
-- Verarbeitete Daten:
-- Was verlässt das Gerät (Default):
-- Was verlässt das Gerät nur nach ausdrücklichem Opt-in:
-- Keine Telemetrie / kein Tracking / keine Werbung: <bestätigen oder korrigieren>
+## 1. Summary (what the product does)
+- Data processed:
+- What leaves the device (default):
+- What leaves the device only after explicit opt-in:
+- No telemetry / tracking / advertising: <confirm or correct>
 
-## 2. Datenkategorien, Zwecke, Rechtsgrundlagen, Aufbewahrung
+## 2. Data categories, purposes, legal bases, retention
 
-| Datenkategorie | Zweck | Rechtsgrundlage | Speicherort | Aufbewahrung | Empfänger |
+| Data category | Purpose | Legal basis | Storage location | Retention | Recipients |
 |---|---|---|---|---|---|
 
-## 3. Betroffenenrechte
-| Recht | Wie umgesetzt (Pfad/Funktion) | Frist |
+## 3. Data subject rights
+| Right | How implemented (path/function) | Deadline |
 |---|---|---|
-| Auskunft (Art. 15) | | |
-| Berichtigung (Art. 16) | | |
-| Löschung (Art. 17) | | |
-| Einschränkung (Art. 18) | | |
-| Datenübertragbarkeit (Art. 20) | | |
-| Widerspruch (Art. 21) | | |
-| Widerruf Einwilligung (Art. 7 Abs. 3) | | |
+| Access (Art. 15) | | |
+| Rectification (Art. 16) | | |
+| Erasure (Art. 17) | | |
+| Restriction (Art. 18) | | |
+| Portability (Art. 20) | | |
+| Objection (Art. 21) | | |
+| Withdrawal of consent (Art. 7(3)) | | |
 
-## 4. Empfänger, Auftragsverarbeiter, Drittländer
+## 4. Recipients, processors, third countries
 
-| Empfänger | Rolle | Daten | Land | Grundlage | Trainingsnutzung |
+| Recipient | Role | Data | Country | Basis | Training use |
 |---|---|---|---|---|---|
 
-## 5. Browser-Storage / Cookies (§ 25 TDDDG)
+## 5. Browser storage / cookies (§ 25 TDDDG)
 
-| Key/Store | Zweck | Unbedingt erforderlich? | Einwilligung |
+| Key/store | Purpose | Strictly necessary? | Consent |
 |---|---|---|---|
 
-## 6. KI-Verarbeitung
-- Provider und Default-Zustand:
-- Gesendete Felder:
-- Redaktion:
-- Lokale Alternative:
-- Abschaltpfad / Widerruf:
+## 6. AI processing
+- Provider and default state:
+- Fields sent:
+- Redaction:
+- Local alternative:
+- Disable path / withdrawal:
 
-## 7. Kontakt / Verantwortlicher
-<Name, Adresse, Kontakt — nur wenn tatsächlich benannt>
+## 7. Contact / controller
+<name, address, contact — only if actually assigned>

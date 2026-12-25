@@ -1,31 +1,31 @@
-# DSFA-Screening (Art. 35 DSGVO, § 35 BDSG, DSK-Muss-Liste) — <Projekt>
+# DPIA screening (Art. 35 DSGVO, § 35 BDSG, DSK mandatory list) — <project>
 
-Stand: <YYYY-MM-DD>. Ergebnis: **DSFA erforderlich / nicht erforderlich**.
-Ein negatives Screening ist zu begründen und zu belegen — nicht nur „nein".
+As of: <YYYY-MM-DD>. Outcome: **DPIA required / not required**.
+A negative screening must be justified and evidenced — not just “no”.
 
-| Kriterium | Ja/Nein | Begründung/Beleg |
+| Criterion | Yes/No | Rationale/evidence |
 |---|---|---|
-| Systematische umfassende Bewertung persönlicher Aspekte / Scoring / Profiling | | |
-| Automatisierte Entscheidung mit Rechtswirkung oder erheblicher Beeinträchtigung | | |
-| Umfangreiche Überwachung öffentlich zugänglicher Bereiche | | |
-| Besondere Kategorien (Art. 9) oder strafrechtliche Daten (Art. 10) in großem Umfang | | |
-| Neue Technologien / KI mit hohem Risiko für Rechte und Freiheiten | | |
-| Verarbeitung schutzbedürftiger Personen (Kinder, Beschäftigte, Studierende) | | |
-| Unbeobachtbarkeit der Verarbeitung / Intransparenz für Betroffene | | |
-| Datenmenge/-vielfalt groß, viele Betroffene, lange Aufbewahrung | | |
-| Zusammenführung mehrerer Zwecke / Datenquellen | | |
-| Datenübermittlung in Drittländer ohne Angemessenheitsbeschluss | | |
+| Systematic extensive evaluation of personal aspects / scoring / profiling | | |
+| Automated decision with legal effect or similarly significant impact | | |
+| Extensive monitoring of publicly accessible areas | | |
+| Large-scale special categories (Art. 9) or criminal data (Art. 10) | | |
+| New technologies / AI with high risk to rights and freedoms | | |
+| Processing of vulnerable persons (children, employees, students) | | |
+| Processing not observable / lack of transparency for data subjects | | |
+| Large volume/variety of data, many data subjects, long retention | | |
+| Combining multiple purposes / data sources | | |
+| Transfers to third countries without an adequacy decision | | |
 
-## Bei „DSFA erforderlich"
+## If “DPIA required”
 
-1. Systematische Beschreibung der Verarbeitung (Datenflussdiagramm, Inventar).
-2. Notwendigkeit und Verhältnismäßigkeit (Rechtsgrundlage, Datenminimierung,
-   Retention).
-3. Risikobewertung für Rechte und Freiheiten (Eintrittswahrscheinlichkeit ×
-   Schwere, je Risikoszenario).
-4. Abhilfemaßnahmen (TOM, Garantien, Sicherheitsmaßnahmen).
-5. Restrisiko und Ergebnis: zulässig / zulässig mit Auflagen / unzulässig.
-6. Konsultation der Aufsichtsbehörde nur bei hohem Restrisiko (Art. 36).
+1. Systematic description of processing (data flow diagram, inventory).
+2. Necessity and proportionality (legal basis, data minimization, retention).
+3. Risk assessment for rights and freedoms (likelihood × severity per risk
+   scenario).
+4. Mitigation measures (TOM, safeguards, security measures).
+5. Residual risk and outcome: permissible / permissible with conditions / not
+   permissible.
+6. Consult the supervisory authority only for high residual risk (Art. 36).
 
-Hinweis: Diese DSFA ist ein Ingenieursentwurf. Verantwortlicher und ggf.
-Datenschutzbeauftragter zeichnen verantwortlich.
+Note: this DPIA is an engineering draft. The controller and, where applicable, the
+data protection officer are responsible for signing it off.

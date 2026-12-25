@@ -1,100 +1,97 @@
-# Architektur, Reliability, Betrieb und Kosten
+# Architecture, reliability, operations, and cost
 
-Version 1.0 · Methoden zur Bewertung von Architektur und Betrieb. Kein
-Microservice-Zwang, kein SLO-Theater für lokale Tools.
+Version 1.0 · Methods for assessing architecture and operations. No microservice
+mandate, no SLO theatre for local tools.
 
-## 1. Architekturentscheidung (Vorgehen)
+## 1. Architecture decision (procedure)
 
-1. Entscheidungsfrage als Satz, mit Constraints (Budget, Team, Plattform, Recht).
-2. **≥ 2 realistische Alternativen + Status quo beibehalten.**
-3. Qualitätsattribute gewichten: funktionale Eignung, Sicherheit, Wartbarkeit,
-   Einfachheit, Erweiterbarkeit, Performance, Ressourcen, Portabilität,
-   Zuverlässigkeit, Kosten, Vendor-Lock-in, Migrationsaufwand, Reversibilität.
-4. Harte Constraints disqualifizieren vor dem Scoring (z. B. „muss offline
-   laufen", „keine neuen kostenpflichtigen Dienste").
-5. Entscheiden, ADR schreiben (≤ 1 Seite: Kontext, Optionen, Entscheidung,
-   Konsequenzen, Rückweg), umsetzen, Fitness Function ergänzen.
+1. State the decision question in one sentence, with constraints (budget, team,
+   platform, law).
+2. **Keep ≥ 2 realistic alternatives + status quo.**
+3. Weight quality attributes: functional suitability, security, maintainability,
+   simplicity, extensibility, performance, resources, portability, reliability,
+   cost, vendor lock-in, migration effort, reversibility.
+4. Hard constraints disqualify before scoring (e.g. “must work offline”, “no new
+   paid services”).
+5. Decide, write an ADR (≤ 1 page: context, options, decision, consequences,
+   rollback), implement, and add a fitness function.
 
-**Methoden:** ATAM (Trade-offs + Sensitivitäts-/Risikopunkte bei L3) · QAW
-(unklare NFRs klären) · Decision Matrix (gewichtet, gewichtungsoffen legen) ·
-Make-or-Buy (Eigenentwicklung immer gegen Wiederverwendung prüfen: Lizenz,
-Sicherheit, Wartung) · FMEA (Fehlerart → Folge → Entdeckung → Maßnahme) ·
-Cost of Delay · Reversibility Analysis · TCO.
+**Methods:** ATAM (trade-offs + sensitivity/risk points at L3) · QAW (clarify
+unclear NFRs) · Decision Matrix (weighted, disclose weights) · Make-or-Buy (always
+compare building with reuse: license, security, maintenance) · FMEA (failure mode →
+effect → detection → action) · Cost of Delay · Reversibility Analysis · TCO.
 
-**Dokumentation:** C4 (Kontext → Container → Komponente, nur so tief wie
-nötig) · arc42 (Struktur für größere Systeme) · ADRs im Repo · Wardley Map nur
-bei Sourcing-Fragen.
+**Documentation:** C4 (context → container → component, only as deep as needed) ·
+arc42 (structure for larger systems) · ADRs in the repository · Wardley Map only
+for sourcing questions.
 
-**Fitness Functions (prüfbar, nicht dekorativ):** Import-Richtung/Zyklen
-(`import-cycles.mjs`), Schichtgrenzen, verbotene APIs (grep/Regel), Bundle-
-Budget, Query-Count-Budget, Latenz-Budget.
+**Fitness Functions (verifiable, not decorative):** import direction/cycles
+(`import-cycles.mjs`), layer boundaries, forbidden APIs (grep/rule), bundle budget,
+query-count budget, latency budget.
 
-## 2. Reliability (SRE-Praxis)
+## 2. Reliability (SRE practice)
 
-| Konzept | Anwendung hier |
+| Concept | Application here |
 |---|---|
-| SLI/SLO/Error Budget | nur bei Diensten mit echter Verfügbarkeitszusage; für lokale Tools: Health-Check + Restore-Test statt SLO |
-| Incident + blameless Postmortem | bei Datenverlust/Fehlbedienung: Zeitlinie, Ursache, Maßnahme, Test |
-| RTO/RPO | Backup-Konzept konkret: wie lange bis Wiederherstellung, wie viel Datenverlust akzeptabel |
-| Capacity Planning | Speicher-/DB-Wachstum, Log-Rotation, Retention |
-| Graceful Degradation | Kernfunktion ohne Netz/KI/Integration weiter nutzbar |
-| Health Checks | lokal: `/api/health`, Startbereitschaft, DB-Integrität |
-| Circuit Breaker / Backoff+Jitter / Bulkhead / Fault Isolation | jede externe Grenze (KI-API, Cloud, Kalender) |
-| Idempotenz | Sync-, Import-, Retry-Pfade (zweiter Lauf darf nicht duplizieren) |
-| Backpressure | Limits für Dateigröße, Batch, Parallelität |
-| Chaos/Recovery-Tests | Netzkabel, Prozess-Kill, Restore aus Backup — in Testumgebung |
+| SLI/SLO/Error Budget | only for services with a real availability commitment; for local tools: health check + restore test instead of SLO |
+| Incident + blameless postmortem | on data loss/misuse: timeline, cause, action, test |
+| RTO/RPO | concrete backup concept: time to restore, acceptable data loss |
+| Capacity Planning | memory/database growth, log rotation, retention |
+| Graceful Degradation | core function remains usable without network/AI/integration |
+| Health Checks | local: `/api/health`, startup readiness, database integrity |
+| Circuit Breaker / Backoff+Jitter / Bulkhead / Fault Isolation | every external boundary (AI API, cloud, calendar) |
+| Idempotency | sync/import/retry paths (a second run must not duplicate) |
+| Backpressure | file-size, batch, concurrency limits |
+| Chaos/Recovery Tests | network unplug, process kill, backup restore — in a test environment |
 
-**Pflichtprüfung, die oft fehlt:** Ein Backup gilt erst als vorhanden, wenn ein
-Restore einmal **ausgeführt** wurde. Ergebnis mit Datum dokumentieren.
+**Mandatory check often missing:** a backup exists only after a restore has been
+**executed** once. Document the result with its date.
 
 ## 3. Observability
 
-Strukturierte Logs (JSON, Felder: Zeit, Ebene, Vorgang, Korrelation, Dauer,
-Fehlercode) · keine Secrets/PII in Logs · Rotation/Retention · RED-Methode für
-Anfragen (Rate, Errors, Duration) · USE für Ressourcen (Utilization,
-Saturation, Errors) · Golden Signals bei Diensten. **Local-first:**
-Diagnosebefehle (`doctor`, `status`, `logs --tail`) statt externer Telemetrie;
-externe Telemetrie nur mit Datenschutzprüfung (`legal-compliance`).
+Structured logs (JSON, fields: time, level, operation, correlation, duration,
+error code) · no secrets/PII in logs · rotation/retention · RED method for requests
+(Rate, Errors, Duration) · USE for resources (Utilization, Saturation, Errors) ·
+Golden Signals for services. **Local-first:** diagnostic commands (`doctor`,
+`status`, `logs --tail`) instead of external telemetry; external telemetry only
+after privacy review (`legal-compliance`).
 
-## 4. DevOps & Release
+## 4. DevOps & release
 
-CI: schnell, deterministisch, parallel · CD: jeder integrierte Stand
-releasefähig · GitOps/IaC: Konfiguration im Repo, nicht im Kopf · Reproducible
-Builds (Lockfile, feste Toolversionen, keine Zeit-/Zufallsabhängigkeit im
-Artefakt) · Immutable Artifacts · Feature Flags für risikoreiche Pfade ·
-Canary/Blue-Green nur wenn echte Umgebungen existieren · SemVer 2.0.0 +
-Changelog aus Commits · Release-Readiness-Review (Kriterien in
-`software-quality` → `quality-gates.md`) · **Rollback vor dem Release
-beschreiben** · DB-Migrationen: additiv-first, rückwärtskompatibel, in
-Schritten, mit Sicherung; destruktive Schritte erst nach Verifikation.
-DORA-Metriken (Deployment Frequency, Lead Time, Change Failure Rate, MTTR) nur
-als Prozessindikator, nie als Personen-KPI.
+CI: fast, deterministic, parallel · CD: every integrated state release-ready ·
+GitOps/IaC: configuration in the repository, not in someone's head · Reproducible
+Builds (lockfile, pinned tool versions, no time/randomness dependence in artifacts)
+· Immutable Artifacts · Feature Flags for risky paths · Canary/Blue-Green only when
+real environments exist · SemVer 2.0.0 + changelog from commits · Release-Readiness
+Review (criteria in `software-quality` → `quality-gates.md`) · **describe rollback
+before release** · DB migrations: additive-first, backward-compatible, in steps,
+with backups; destructive steps only after verification. DORA metrics (Deployment
+Frequency, Lead Time, Change Failure Rate, MTTR) are process indicators only, never
+people KPIs.
 
-## 5. FinOps & Kosten
+## 5. FinOps & cost
 
-| Kostenart | Wo prüfen |
+| Cost type | Where to check |
 |---|---|
-| Hosting/Infra | Instanzgröße, Always-on vs. on-demand, Egress |
-| API/KI | Preis pro 1k Tokens, Retry-Kosten, Cache-Treffer, Modellwahl |
-| Datenbank/Speicher | Wachstum, Indizes, Retention, Backups |
-| Wartung | Änderungshäufigkeit × Aufwand (Debt-Zins) |
-| Lizenzen | kommerzielle Klauseln, Copyleft-Folgen |
-| Opportunitätskosten | was in derselben Zeit nicht gebaut wird |
+| Hosting/infra | instance size, always-on vs. on-demand, egress |
+| API/AI | price per 1k tokens, retry cost, cache hits, model choice |
+| Database/storage | growth, indexes, retention, backups |
+| Maintenance | change frequency × effort (debt interest) |
+| Licenses | commercial clauses, copyleft consequences |
+| Opportunity cost | what cannot be built in the same time |
 
-**Unit Economics:** Kosten pro erfolgreicher Aufgabe (z. B. pro synchronisiertem
-Kurs, pro beantworteter Frage). **Performance-/Ressourcenbudgets** als Gate
-(Bundle-Größe, Startzeit, Query-Anzahl). **Agent-Kosten** siehe
-`agentic-engineering.md`.
+**Unit Economics:** cost per successful task (e.g. per synchronized course, per
+answered question). **Performance/resource budgets** as gates (bundle size, startup
+time, query count). **Agent costs** see `agentic-engineering.md`.
 
-## 6. Local-first Engineering
+## 6. Local-first engineering
 
-Prüfpunkte: Datenhoheit (wo liegen Daten, wer kann sie lesen) · Offline-Fähigkeit
-(Kernfunktion ohne Netz) · Portabilität (offene Formate, Export) · Backup/
-Restore (lokal, verschlüsselbar) · Synchronisation (Konfliktstrategie) ·
-Vendor-Lock-in · Verschlüsselung ruhender Daten · langfristige Lesbarkeit
-(SQLite + offene Formate schlagen proprietäre Clouds).
+Review points: data sovereignty (where data lives, who can read it) · offline
+capability (core function without network) · portability (open formats, export) ·
+backup/restore (local, encryptable) · synchronization (conflict strategy) · vendor
+lock-in · encryption at rest · long-term readability (SQLite + open formats beat
+proprietary clouds).
 
-**CRDT/OT/Event Sourcing** nur bei echtem Bedarf (mehrere gleichzeitige
-Schreiber). Für Einzelnutzer mit gelegentlichem Sync ist eine einfache
-Last-Write-Wins- oder Merge-per-Datensatz-Strategie mit sichtbarem Konflikt
-meist ausreichend und deutlich billiger.
+**CRDT/OT/Event Sourcing** only for real need (multiple concurrent writers). For a
+single user with occasional sync, simple last-write-wins or per-record merge with
+visible conflicts is usually sufficient and much cheaper.

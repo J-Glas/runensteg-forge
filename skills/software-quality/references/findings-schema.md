@@ -1,34 +1,34 @@
-# Findings-Schema (Evidence-Based Engineering)
+# Findings schema (evidence-based engineering)
 
-Version 1.0 · Jedes Finding, unabhängig von Werkzeug oder Framework.
+Version 1.0 · For every finding, regardless of tool or framework.
 
-| Feld | Pflicht | Inhalt |
+| Field | Required | Content |
 |---|---|---|
-| `ID` | ja | stabil, projektweit eindeutig, z. B. `Q-007` / `S-012` |
-| `Kategorie` | ja | Quality, Security, Reliability, Performance, Architecture, Test, Docs, DX, Cost |
-| `Schweregrad` | ja | Blocking / High / Non-blocking / Informational / Unknown |
-| `Repo`, `Branch/Worktree` | ja | z. B. `example-service @ feat/some-change` |
-| `Datei:Zeile` | ja | konkrete Position (bei mehreren: Liste) |
-| `Beschreibung` | ja | was ist technisch der Fall, ohne Wertung |
-| `Reproduktion` | ja | Befehl/Test/Schritt, der den Befund zeigt; bei statischer Analyse: Regel + Lauf |
-| `Framework-Referenz` | ja | Norm + **Version** (z. B. „OWASP ASVS 5.0.0 §…", „ISO/IEC 25010:2011 Merkmal Wartbarkeit") |
-| `CWE` | bei Security | z. B. CWE-89 |
-| `CVE`/`GHSA` | bei Dependencies | z. B. GHSA-g3hv-75wg-m249 |
-| `Risiko` | ja | Eintrittswahrscheinlichkeit × Auswirkung, mit Begründung |
-| `Konfidenz` | ja | hoch / mittel / niedrig + Grund |
-| `Empfohlene Lösung` | ja | minimal-invasiv, prüfbar |
-| `Durchgeführte Änderung` | nach Umsetzung | Datei/Diff-Kurzbeschreibung |
-| `Validierung` | nach Umsetzung | Test/Scan/Messung mit Ergebnis |
-| `Restrisiko` | ja | auch „kein erkennbares" begründen |
+| `ID` | yes | stable, unique across the project, e.g. `Q-007` / `S-012` |
+| `Category` | yes | quality, security, reliability, performance, architecture, test, docs, DX, cost |
+| `Severity` | yes | Blocking / High / Non-blocking / Informational / Unknown |
+| `Repo`, `Branch/Worktree` | yes | e.g. `example-service @ feat/some-change` |
+| `File:Line` | yes | exact location (list if multiple) |
+| `Description` | yes | technical facts, without judgement |
+| `Reproduction` | yes | command/test/step that demonstrates the finding; for static analysis: rule + run |
+| `Framework reference` | yes | standard + **version** (e.g. “OWASP ASVS 5.0.0 §…”, “ISO/IEC 25010:2011 maintainability characteristic”) |
+| `CWE` | for security | e.g. CWE-89 |
+| `CVE`/`GHSA` | for dependencies | e.g. GHSA-g3hv-75wg-m249 |
+| `Risk` | yes | likelihood × impact, with rationale |
+| `Confidence` | yes | high / medium / low + reason |
+| `Recommended solution` | yes | minimally invasive, verifiable |
+| `Change made` | after implementation | short file/diff description |
+| `Validation` | after implementation | test/scan/measurement with result |
+| `Residual risk` | yes | justify even “none identified” |
 
-## Trennung der Gewissheit
+## Degrees of certainty
 
-- **Bestätigt**: durch Lauf, Test, Messung oder Code-Lesen belegt.
-- **Verdacht**: plausibel, nicht reproduziert → `Unknown`, nie als Blocking
-  geltend machen, aber auch nicht stillschweigend verwerfen.
-- **Nicht prüfbar**: Werkzeug fehlt, Umgebung fehlt → Grund nennen.
+- **Confirmed:** evidenced by a run, test, measurement, or code reading.
+- **Suspected:** plausible but not reproduced → `Unknown`; never treat as
+  Blocking, but do not silently discard it either.
+- **Unverifiable:** tool or environment missing → state the reason.
 
-## Verboten
+## Prohibited
 
-Erfundene Zeilennummern, Benchmarks, Testergebnisse, CVE-IDs, Framework-
-Klauseln. Werkzeugnamen ohne Version. „Behoben" ohne erneuten Lauf.
+Invented line numbers, benchmarks, test results, CVE IDs, or framework clauses.
+Tool names without versions. “Fixed” without a new run.
