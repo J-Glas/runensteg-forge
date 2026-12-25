@@ -306,6 +306,11 @@ export function execArgv(argv, opts = {}) {
       timedOut = true;
       // SIGTERM then SIGKILL shortly after, in case the child ignores TERM.
       killTree("SIGTERM");
+      // A detached grandchild can inherit stdout/stderr and keep the pipes
+      // open after its parent dies. `close` waits for those streams, so destroy
+      // the local ends after timeout/kill; otherwise execArgv never settles.
+      child.stdout?.destroy();
+      child.stderr?.destroy();
       setTimeout(() => killTree("SIGKILL"), 2000).unref();
     }, timeoutMs);
 

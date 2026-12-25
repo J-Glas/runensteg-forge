@@ -300,6 +300,16 @@ async function runArtifact(check, ctx) {
   if (!st.isFile()) {
     return { status: STATUS.FAIL, evidence: `artifact is not a regular file: ${redact(check.path)}`, detail: { path: check.path } };
   }
+  const inspectsContent =
+    typeof check.sha256 === "string" || typeof check.contains === "string" || typeof check.matches === "string";
+  const outsideRootTrusted = check.allowOutsideRoot === true && ctx.trustCommands === true;
+  if (inspectsContent && st.nlink > 1 && !outsideRootTrusted) {
+    return {
+      status: STATUS.ERROR,
+      evidence: "artifact rejected: hardlinked file cannot be confined to the project root without trust",
+      detail: { path: check.path, reason: "HARDLINK_UNVERIFIABLE" },
+    };
+  }
   const size = st.size;
   const detail = { path: check.path, bytes: size };
 

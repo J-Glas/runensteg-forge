@@ -61,8 +61,11 @@ const URL_USERINFO_PATTERN = /\b([a-z][a-z0-9+.-]*:\/\/[^\s:/@]+:)([^\s@/]+)(@)/
 // token: a passphrase under a keyword key ("PASSWORD=Private Synthetic Canary
 // 999") has no quotes yet every word is secret. A quoted value is masked
 // exactly to its closing quote.
+// The key capture is deliberately broad: nesting the credential words inside
+// `[A-Za-z0-9_]*` made the regex backtrack quadratically on repeated keyword
+// text. The callback below decides the exact key shape in linear time.
 const KEYWORD_ASSIGNMENT_PATTERN =
-  /\b([A-Za-z0-9_]*(?:TOKEN|SECRET|PASSWORD|PASSWD|PASSPHRASE|APIKEY|API[_-]?KEY|ACCESS[_-]?KEY|PRIVATE[_-]?KEY|CREDENTIAL|AUTH)[A-Za-z0-9_]*)(\s*[:=]\s*)("[^"]*"|'[^']*'|[^\r\n]+)/gi;
+  /\b([A-Za-z0-9_-]+)(\s*[:=]\s*)("[^"]*"|'[^']*'|[^\r\n]+)/gi;
 
 // Bare assignment: any identifier KEY = VALUE whose key carries NO credential
 // keyword. We decide by the VALUE shape (length/entropy) so a secret under a
@@ -96,6 +99,29 @@ const LONG_HEX_PATTERN = /[0-9a-fA-F]{32,}\b/g;
 // keyword pass, so the bare-assignment pass skips it (avoids double work and a
 // re-match of the already-masked value).
 const KEYWORD_KEY = /TOKEN|SECRET|PASSWORD|PASSWD|PASSPHRASE|APIKEY|API[_-]?KEY|ACCESS[_-]?KEY|PRIVATE[_-]?KEY|CREDENTIAL|AUTH/i;
+
+// Linear-time equivalent of the original credential-key shape. A match may
+// start at the beginning of a hyphenated label or after any hyphen, but after
+// the credential word only identifier chars may follow before the separator.
+// Therefore a non-hyphenated keyword is valid in the final hyphen-delimited
+// segment, while API-KEY/ACCESS-KEY/PRIVATE-KEY may span the final two.
+const SIMPLE_CREDENTIAL_KEY_PARTS = [
+  "TOKEN", "SECRET", "PASSWORD", "PASSWD", "PASSPHRASE",
+  "APIKEY", "API_KEY", "ACCESSKEY", "ACCESS_KEY", "PRIVATEKEY", "PRIVATE_KEY",
+  "CREDENTIAL", "AUTH",
+];
+const HYPHENATED_CREDENTIAL_KEY_PARTS = ["API-KEY", "ACCESS-KEY", "PRIVATE-KEY"];
+
+function isCredentialAssignmentKey(key) {
+  const upper = key.toUpperCase();
+  const lastHyphen = upper.lastIndexOf("-");
+  const finalSegment = lastHyphen === -1 ? upper : upper.slice(lastHyphen + 1);
+  if (SIMPLE_CREDENTIAL_KEY_PARTS.some((part) => finalSegment.includes(part))) return true;
+  if (lastHyphen === -1) return false;
+  const finalTwoStart = upper.lastIndexOf("-", lastHyphen - 1) + 1;
+  const finalTwoSegments = upper.slice(finalTwoStart);
+  return HYPHENATED_CREDENTIAL_KEY_PARTS.some((part) => finalTwoSegments.includes(part));
+}
 
 // Values that are plainly NOT secrets, regardless of length: filesystem paths,
 // URLs, booleans, plain integers/decimals, the redaction mask itself, and
@@ -177,7 +203,10 @@ function applyStructuralPatterns(text) {
 function applyAssignmentPatterns(text) {
   let out = text;
   // Keyword-named assignment: always mask the value, keep the key+separator.
-  out = out.replace(KEYWORD_ASSIGNMENT_PATTERN, (m, key, sep) => `${key}${sep}${MASK}`);
+  out = out.replace(KEYWORD_ASSIGNMENT_PATTERN, (m, key, sep) => {
+    if (!isCredentialAssignmentKey(key)) return m;
+    return `${key}${sep}${MASK}`;
+  });
   // JSON / quoted-key assignment: `"key": "value"`.
   out = out.replace(JSON_ASSIGNMENT_PATTERN, (m, key, sep, value) => {
     if (KEYWORD_KEY.test(key)) return `"${key}"${sep}"${MASK}"`;
