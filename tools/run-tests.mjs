@@ -18,25 +18,30 @@ import { join, resolve } from "node:path";
 import { run } from "node:test";
 import { spec as SpecReporter } from "node:test/reporters";
 
-const dirs = process.argv.slice(2);
-if (dirs.length === 0) {
-  console.error("usage: node tools/run-tests.mjs <dir> [<dir> ...]");
-  process.exit(2);
-}
-
-const files = [];
-for (const d of dirs) {
-  const abs = resolve(d);
-  if (!existsSync(abs)) { console.error(`test dir not found: ${d}`); process.exit(2); }
-  for (const name of readdirSync(abs)) {
-    if (name.endsWith(".test.mjs")) files.push(join(abs, name));
+function main() {
+  const dirs = process.argv.slice(2);
+  if (dirs.length === 0) {
+    console.error("usage: node tools/run-tests.mjs <dir> [<dir> ...]");
+    process.exitCode = 2;
+    return;
   }
-}
-if (files.length === 0) { console.error(`no *.test.mjs under: ${dirs.join(", ")}`); process.exit(2); }
-files.sort();
 
-let failed = 0;
-const stream = run({ files, concurrency: 2 });
-stream.on("test:fail", () => { failed++; });
-stream.compose(new SpecReporter()).pipe(process.stdout);
-stream.on("close", () => { process.exit(failed > 0 ? 1 : 0); });
+  const files = [];
+  for (const d of dirs) {
+    const abs = resolve(d);
+    if (!existsSync(abs)) { console.error(`test dir not found: ${d}`); process.exitCode = 2; return; }
+    for (const name of readdirSync(abs)) {
+      if (name.endsWith(".test.mjs")) files.push(join(abs, name));
+    }
+  }
+  if (files.length === 0) { console.error(`no *.test.mjs under: ${dirs.join(", ")}`); process.exitCode = 2; return; }
+  files.sort();
+
+  let failed = 0;
+  const stream = run({ files, concurrency: 2 });
+  stream.on("test:fail", () => { failed++; });
+  stream.compose(new SpecReporter()).pipe(process.stdout);
+  stream.on("close", () => { process.exitCode = failed > 0 ? 1 : 0; });
+}
+
+main();
