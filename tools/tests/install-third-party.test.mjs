@@ -2,10 +2,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { planInstall, formatPlan } from '../install-third-party.mjs';
+
+const TOOL = join(dirname(fileURLToPath(import.meta.url)), '..', 'install-third-party.mjs');
 
 const ENTRIES = [
   { name: 'a-skill', upstream: 'org/repo', commit: 'abc123abc123', path: 'skills/a-skill/SKILL.md', license: 'MIT' },
@@ -39,8 +42,12 @@ test('formatPlan lists skills and licenses', () => {
 
 test('CLI defaults to dry run without network or writes', () => {
   const dir = mkdtempSync(join(tmpdir(), 'manifest-'));
-  const manifest = join(dir, 'third-party.json');
-  writeFileSync(manifest, JSON.stringify({ skills: ENTRIES }));
-  const out = execFileSync('node', ['tools/install-third-party.mjs', '--manifest', manifest], { encoding: 'utf8' });
-  assert.match(out, /dry run: nothing fetched/);
+  try {
+    const manifest = join(dir, 'third-party.json');
+    writeFileSync(manifest, JSON.stringify({ skills: ENTRIES }));
+    const out = execFileSync(process.execPath, [TOOL, '--manifest', manifest], { cwd: dir, encoding: 'utf8' });
+    assert.match(out, /dry run: nothing fetched/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });

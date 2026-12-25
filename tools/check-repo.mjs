@@ -130,14 +130,14 @@ try {
   // One batch call: check-ignore --stdin prints the ignored subset.
   let ignoredOut = '';
   try {
-    ignoredOut = execFileSync('git', ['-C', ROOT, 'check-ignore', '--stdin'],
-      { input: tracked.join('\n'), encoding: 'utf8' });
+    ignoredOut = execFileSync('git', ['-C', ROOT, 'check-ignore', '--no-index', '--stdin', '-z'],
+      { input: tracked.join('\0'), encoding: 'utf8' });
   } catch (e) {
     // check-ignore exits 1 when NOTHING matches (the good case) and 0 when some
     // do; capture stdout either way.
     ignoredOut = (e.stdout || '').toString();
   }
-  for (const p of ignoredOut.split('\n').map((s) => s.trim()).filter(Boolean)) {
+  for (const p of ignoredOut.split('\0').filter((p) => p.length > 0)) {
     problems.push(`reproducibility: tracked file is also git-ignored and would vanish on re-init: ${p}`);
   }
 } catch { /* git unavailable: skip this gate rather than false-fail */ }

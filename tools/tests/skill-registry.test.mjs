@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -32,15 +32,17 @@ test('frontmatter parses name, description, invocation flag', () => {
   assert.equal(frontmatter('no frontmatter'), null);
 });
 
-test('unclassified skills are reported, never guessed', () => {
+test('unclassified skills are reported, never guessed', (t) => {
   const f = fixture({ alpha: skill('alpha') });
+  t.after(() => rmSync(f.root, { recursive: true, force: true }));
   const { problems, unclassified } = inventory({ root: f.skillsDir, out: f.out, config: { explicit: {}, prefixes: [] } });
   assert.deepEqual(unclassified, ['alpha']);
   assert.ok(problems.some((p) => p.startsWith('unclassified')));
 });
 
-test('explicit and prefix classification apply; registry class wins', () => {
+test('explicit and prefix classification apply; registry class wins', (t) => {
   const f = fixture({ alpha: skill('alpha'), 'dom-beta': skill('dom-beta') });
+  t.after(() => rmSync(f.root, { recursive: true, force: true }));
   writeFileSync(f.out, JSON.stringify({ skills: { alpha: { class: 'DEPRECATED' } } }));
   const { skills, problems } = inventory({
     root: f.skillsDir, out: f.out,
@@ -51,11 +53,12 @@ test('explicit and prefix classification apply; registry class wins', () => {
   assert.equal(problems.filter((p) => p.includes('unclassified')).length, 0);
 });
 
-test('content drift against the written registry is detected', () => {
+test('content drift against the written registry is detected', (t) => {
   const f = fixture({ alpha: skill('alpha') });
+  t.after(() => rmSync(f.root, { recursive: true, force: true }));
   const config = join(f.root, 'config.json');
   writeFileSync(config, JSON.stringify({ explicit: { alpha: 'GLOBAL_OPTIONAL_SKILL' } }));
-  const run = (args) => execFileSync('node', [TOOL, '--root', f.skillsDir, '--out', f.out, '--config', config, ...args], { encoding: 'utf8' });
+  const run = (args) => execFileSync(process.execPath, [TOOL, '--root', f.skillsDir, '--out', f.out, '--config', config, ...args], { encoding: 'utf8' });
   run(['--write']);
   run(['--check']); // clean: exit 0
   writeFileSync(join(f.skillsDir, 'alpha', 'SKILL.md'), skill('alpha', 'Changed description.'));
@@ -64,8 +67,9 @@ test('content drift against the written registry is detected', () => {
   run(['--check']);
 });
 
-test('missing SKILL.md and name mismatch are problems', () => {
+test('missing SKILL.md and name mismatch are problems', (t) => {
   const f = fixture({ alpha: skill('other-name') });
+  t.after(() => rmSync(f.root, { recursive: true, force: true }));
   mkdirSync(join(f.skillsDir, 'empty'), { recursive: true });
   const { problems } = inventory({ root: f.skillsDir, out: f.out, config: { explicit: {}, prefixes: [] } });
   assert.ok(problems.some((p) => p.includes('frontmatter name is "other-name"')));

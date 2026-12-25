@@ -1,0 +1,9 @@
+{
+  "id": "env-04-large-receipt",
+  "project": "js-lib",
+  "category": "invalid environment: large valid receipt",
+  "description": "A valid 500-check config produces a JSON receipt larger than execFileSync's default 1 MiB buffer. The validation harness must capture and parse it instead of scoring it as unparseable.",
+  "expectedOverall": "PASS",
+  "runArgs": [],
+  "groundTruthBy": "conductor (independent of CLI author)"
+}

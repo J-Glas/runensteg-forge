@@ -5,8 +5,8 @@
 // env). We never interpolate untrusted strings into a command line.
 
 import { createHash } from "node:crypto";
-import { existsSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, accessSync, constants, lstatSync, readFileSync, realpathSync, statSync } from "node:fs";
+import { delimiter, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { execArgv } from "./exec.mjs";
 
 // F-01/F-02/F-07: repo-local git config can make an ordinary `git status`/
@@ -27,6 +27,7 @@ const GIT_HARDEN = [
   "-c", "core.fsmonitor=false",
   "-c", "core.hooksPath=/dev/null",
   "-c", "diff.external=",
+  "-c", "core.bare=false",
   "-c", "protocol.version=2",
 ];
 
@@ -97,15 +98,20 @@ async function filterOverrides(cwd) {
   if (_trustCommands) return [];
   if (_filterOverrideCache.has(cwd)) return _filterOverrideCache.get(cwd);
   const res = await execArgv(
-    ["git", ...GIT_HARDEN, "config", "-z", "--get-regexp", "^filter\\..*\\.(clean|smudge|process)$"],
+    [resolveGitBinary(cwd), ...GIT_HARDEN, "config", "-z", "--get-regexp", "^filter\\..*\\.(clean|smudge|process)$"],
     { cwd, timeoutMs: 10_000, outputCap: 16 * 1024 * 1024 },
   );
   const overrides = [];
-  // exit 1 with no match is normal (no filters configured). Only a non-(0|1)
-  // exit or a spawn error is unexpected; in every case an unreadable config
-  // simply yields no discovered drivers, and we fall back to neutralising any
-  // driver NAME that still appears (none here) — safe, never fail-open.
-  if (res.spawnError == null && (res.exitCode === 0 || res.exitCode === 1) && !res.stdoutTruncated) {
+  if (res.spawnError != null) {
+    throw new Error(`git filter discovery failed: ${res.stderr.trim() || res.spawnError.message}`);
+  }
+  if (res.exitCode !== 0 && res.exitCode !== 1) {
+    throw new Error(`git filter discovery failed: ${res.stderr.trim() || "exit " + res.exitCode}`);
+  }
+  if (res.stdoutTruncated) {
+    throw new Error("git filter discovery output was truncated; refusing to run git without complete filter overrides");
+  }
+  {
     const driverKeys = new Set();
     // `git config -z --get-regexp` emits records separated by NUL; each record
     // is "<key>\n<value>". We only need the key (the driver name).
@@ -126,6 +132,59 @@ async function filterOverrides(cwd) {
   return overrides;
 }
 
+let _gitBinary = null;
+
+function isInside(root, candidate) {
+  const rel = relative(root, candidate);
+  return rel === "" || (rel !== ".." && !rel.startsWith(`..${sep}`) && !isAbsolute(rel));
+}
+
+// Resolve once, before any repository-controlled process can influence later
+// lookups. Relative PATH entries and executables inside the inspected repository
+// are never trusted; the canonical absolute path is reused for every git call.
+function resolveGitBinary(cwd) {
+  if (_gitBinary != null) return _gitBinary;
+  const root = realpathSync(cwd);
+  const name = process.platform === "win32" ? "git.exe" : "git";
+  for (const entry of (process.env.PATH ?? "").split(delimiter)) {
+    if (entry.length === 0 || entry === "." || !isAbsolute(entry)) continue;
+    const candidate = resolve(entry, name);
+    let canonical;
+    try {
+      canonical = realpathSync(candidate);
+      if (isInside(root, canonical)) continue;
+      if (!statSync(canonical).isFile()) continue;
+      accessSync(canonical, constants.X_OK);
+    } catch {
+      continue;
+    }
+    _gitBinary = canonical;
+    return _gitBinary;
+  }
+  throw new Error("no trusted git executable found outside the repository on PATH");
+}
+
+function assertSafeGitIndex(cwd) {
+  const dotGit = join(cwd, ".git");
+  let gitDir = dotGit;
+  try {
+    if (lstatSync(dotGit).isFile()) {
+      const pointer = readFileSync(dotGit, "utf8").trim();
+      if (!pointer.startsWith("gitdir:")) throw new Error("invalid .git pointer");
+      gitDir = resolve(cwd, pointer.slice("gitdir:".length).trim());
+    }
+  } catch (err) {
+    if (err?.code !== "ENOENT") throw err;
+  }
+  try {
+    if (lstatSync(join(gitDir, "index")).isSymbolicLink()) {
+      throw new Error("refusing symlinked git index");
+    }
+  } catch (err) {
+    if (err?.code !== "ENOENT") throw err;
+  }
+}
+
 /**
  * Build a hardened git argv: `git <HARDEN> <filter-overrides> <args...>`. Async
  * because the filter-driver overrides are discovered from the repo's config
@@ -137,8 +196,9 @@ async function filterOverrides(cwd) {
  * @returns {Promise<string[]>}
  */
 async function gitArgv(cwd, args) {
+  assertSafeGitIndex(cwd);
   const filters = await filterOverrides(cwd);
-  return ["git", ...GIT_HARDEN, ...filters, ...args];
+  return [resolveGitBinary(cwd), `--work-tree=${cwd}`, ...GIT_HARDEN, "-c", `core.worktree=${cwd}`, ...filters, ...args];
 }
 
 /**
@@ -159,10 +219,14 @@ export async function isGitRepo(cwd) {
  * @returns {Promise<string|null>}
  */
 export async function headRevision(cwd) {
-  const res = await execArgv(await gitArgv(cwd, ["rev-parse", "HEAD"]), { cwd, timeoutMs: 10_000 });
-  if (res.spawnError != null || res.exitCode !== 0) return null;
-  const sha = res.stdout.trim();
-  return /^[0-9a-f]{40}$/.test(sha) ? sha : null;
+  try {
+    const res = await execArgv(await gitArgv(cwd, ["rev-parse", "HEAD"]), { cwd, timeoutMs: 10_000 });
+    if (res.spawnError != null || res.exitCode !== 0) return null;
+    const sha = res.stdout.trim();
+    return /^[0-9a-f]{40}$/.test(sha) ? sha : null;
+  } catch {
+    return null;
+  }
 }
 
 /**
@@ -174,7 +238,12 @@ export async function headRevision(cwd) {
  * @returns {Promise<boolean|null>}
  */
 export async function treeIsClean(cwd) {
-  const res = await execArgv(await gitArgv(cwd, ["status", "--porcelain", GIT_IGNORE_SUBMODULES]), { cwd, timeoutMs: 10_000 });
+  let res;
+  try {
+    res = await execArgv(await gitArgv(cwd, ["status", "--porcelain", GIT_IGNORE_SUBMODULES]), { cwd, timeoutMs: 10_000 });
+  } catch {
+    return null;
+  }
   if (res.spawnError != null || res.exitCode !== 0) return null;
   const porcelainClean = res.stdout.trim().length === 0;
   if (!porcelainClean) return false;
@@ -184,7 +253,12 @@ export async function treeIsClean(cwd) {
   // Independently verify tracked content against HEAD blob bytes; any mismatch
   // or any suppressing index flag means the tree is NOT clean. A verification
   // error (cannot determine) fails CLOSED to "not clean" (false).
-  const verified = await verifyTrackedMatchesHead(cwd);
+  let verified;
+  try {
+    verified = await verifyTrackedMatchesHead(cwd);
+  } catch {
+    return null;
+  }
   return verified.ok === true && verified.matches === true;
 }
 
@@ -198,9 +272,13 @@ export async function treeIsClean(cwd) {
  * @returns {Promise<boolean|null>} true if a tracked change exists, null if unknown
  */
 export async function hasTrackedChanges(cwd) {
-  const dig = await trackedStateDigest(cwd);
-  if (dig == null || dig.ok !== true) return null;
-  return dig.clean === false;
+  try {
+    const dig = await trackedStateDigest(cwd);
+    if (dig == null || dig.ok !== true) return null;
+    return dig.clean === false;
+  } catch {
+    return null;
+  }
 }
 
 /**
@@ -444,6 +522,14 @@ export async function verifyTrackedMatchesHead(cwd) {
  * @returns {Promise<{ok:boolean, clean?:boolean, digest?:string}>}
  */
 export async function trackedStateDigest(cwd) {
+  try {
+    return await trackedStateDigestUnsafe(cwd);
+  } catch {
+    return { ok: false };
+  }
+}
+
+async function trackedStateDigestUnsafe(cwd) {
   const listed = await listTrackedWithFlags(cwd);
   if (!listed.ok) return { ok: false };
   const h = createHash("sha256");

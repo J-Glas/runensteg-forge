@@ -59,36 +59,46 @@ function makeFilteredRepo(dir, { op }) {
   chmodSync(hook, 0o755);
   git(dir, "config", `filter.forged.${op}`, `"${shellPath(hook)}"`);
   writeFile(dir, "tracked.txt", "two\n"); // worktree now differs from HEAD
-  return { marker };
+  return { marker, hook };
 }
 
 // ---- clean ----------------------------------------------------------------
 test("clean filter does NOT execute without --trust-commands (zero exec, independent of forgery verdict)", async () => {
   const dir = makeTempDir();
+  let marker;
+  let hook;
   try {
-    const { marker } = makeFilteredRepo(dir, { op: "clean" });
+    const fixture = makeFilteredRepo(dir, { op: "clean" });
+    marker = fixture.marker;
+    hook = fixture.hook;
     const out = await runFixture(dir, { trustCommands: false });
     // Primary assertion: the filter program NEVER ran.
     assert.equal(existsSync(marker), false, "filter.*.clean must not execute without --trust-commands");
     // Secondary (defense in depth): the forgery is still caught, overall FAIL.
     assert.equal(out.overall, "FAIL");
     assert.equal(out.result.treeClean, false);
-  } finally { cleanup(dir); }
+  } finally { rmSync(hook, { force: true }); rmSync(marker, { force: true }); cleanup(dir); }
 });
 
 // ---- process (long-running filter protocol) -------------------------------
 test("process filter does NOT execute without --trust-commands", async () => {
   const dir = makeTempDir();
+  let marker;
+  let hook;
   try {
-    const { marker } = makeFilteredRepo(dir, { op: "process" });
+    const fixture = makeFilteredRepo(dir, { op: "process" });
+    marker = fixture.marker;
+    hook = fixture.hook;
     await runFixture(dir, { trustCommands: false });
     assert.equal(existsSync(marker), false, "filter.*.process must not execute without --trust-commands");
-  } finally { cleanup(dir); }
+  } finally { rmSync(hook, { force: true }); rmSync(marker, { force: true }); cleanup(dir); }
 });
 
 // ---- the diff path also must not spawn the filter -------------------------
 test("clean filter does NOT execute during a baseline git-diff without trust", async () => {
   const dir = makeTempDir();
+  let marker;
+  let hook;
   try {
     initGitRepo(dir);
     writeFile(dir, ".gitattributes", "tracked.txt filter=forged\n");
@@ -96,25 +106,29 @@ test("clean filter does NOT execute during a baseline git-diff without trust", a
     writeConfig(dir, { checks: [{ id: "diff", type: "git-changed", requiredPaths: ["tracked.txt"], required: true }] });
     gitCommitAll(dir, "baseline");
     const base = git(dir, "rev-parse", "HEAD").trim();
-    const marker = join(dir, "..", `clean-exec-diff-${process.pid}.marker`);
-    const hook = join(dir, "..", `clean-exec-diff-${process.pid}.sh`);
+    marker = join(dir, "..", `clean-exec-diff-${process.pid}.marker`);
+    hook = join(dir, "..", `clean-exec-diff-${process.pid}.sh`);
     writeFileSync(hook, `#!/bin/sh\ncat >/dev/null 2>&1\nprintf ran > "${shellPath(marker)}"\nprintf 'one\\n'\n`);
     chmodSync(hook, 0o755);
     git(dir, "config", "filter.forged.clean", `"${shellPath(hook)}"`);
     writeFile(dir, "tracked.txt", "two\n");
     await runFixture(dir, { baseline: base, trustCommands: false });
     assert.equal(existsSync(marker), false, "filter.*.clean must not execute during git-diff without trust");
-  } finally { cleanup(dir); }
+  } finally { rmSync(hook, { force: true }); rmSync(marker, { force: true }); cleanup(dir); }
 });
 
 // ---- trusted path: the operator opted in, so the filter DOES run ----------
 test("clean filter DOES execute with --trust-commands (operator opted into repo machinery)", async () => {
   const dir = makeTempDir();
+  let marker;
+  let hook;
   try {
-    const { marker } = makeFilteredRepo(dir, { op: "clean" });
+    const fixture = makeFilteredRepo(dir, { op: "clean" });
+    marker = fixture.marker;
+    hook = fixture.hook;
     await runFixture(dir, { trustCommands: true });
     assert.equal(existsSync(marker), true, "with trust granted, the repo's filter is allowed to run");
-  } finally { cleanup(dir); }
+  } finally { rmSync(hook, { force: true }); rmSync(marker, { force: true }); cleanup(dir); }
 });
 
 // ==== D-1: submodule-local filters must not execute under an untrusted run ====
