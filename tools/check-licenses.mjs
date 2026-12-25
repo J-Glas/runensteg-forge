@@ -116,7 +116,7 @@ if (!existsSync(tpPath)) {
 if (problems.length > 0) {
   console.error('check-licenses: FAIL');
   for (const p of problems) console.error(`  - ${p}`);
-  process.exit(1);
+  process.exitCode = 1;
 }
 console.log('check-licenses: all license-compliance gates pass');
 for (const n of notes) console.log(`  · ${n}`);
