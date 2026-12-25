@@ -27,6 +27,7 @@ const GIT_HARDEN = [
   "-c", "core.fsmonitor=false",
   "-c", "core.hooksPath=/dev/null",
   "-c", "diff.external=",
+  "-c", "core.bare=false",
   "-c", "protocol.version=2",
 ];
 
@@ -197,7 +198,7 @@ function assertSafeGitIndex(cwd) {
 async function gitArgv(cwd, args) {
   assertSafeGitIndex(cwd);
   const filters = await filterOverrides(cwd);
-  return [resolveGitBinary(cwd), ...GIT_HARDEN, ...filters, ...args];
+  return [resolveGitBinary(cwd), `--work-tree=${cwd}`, ...GIT_HARDEN, "-c", `core.worktree=${cwd}`, ...filters, ...args];
 }
 
 /**

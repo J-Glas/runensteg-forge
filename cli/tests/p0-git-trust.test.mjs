@@ -107,3 +107,26 @@ test("P0-3: a symlinked git index fails closed", async () => {
     cleanup(dir);
   }
 });
+
+test("P0-4: core.worktree cannot redirect inspection outside ctx.root", async () => {
+  const base = makeTempDir();
+  const dir = join(base, "repo");
+  try {
+    mkdirSync(dir);
+    initGitRepo(dir);
+    writeFileSync(join(dir, "required.txt"), "BASE\n");
+    writeConfig(dir, { checks: [{ id: "gate", type: "git-changed", required: true, requiredPaths: ["required.txt"] }] });
+    gitCommitAll(dir, "baseline");
+    writeFileSync(join(base, "required.txt"), "SHADOW\n");
+    git(dir, "config", "core.worktree", base);
+
+    const out = await runFixture(dir, { baseline: "HEAD", trustCommands: false });
+    assert.equal(out.overall, "FAIL");
+    const check = out.result.checks.find((c) => c.id === "gate");
+    assert.equal(check.status, "FAIL");
+    assert.match(check.evidence, /required paths did not change/);
+    assert.deepEqual(check.detail.requiredUnchanged, ["required.txt"]);
+  } finally {
+    cleanup(base);
+  }
+});
