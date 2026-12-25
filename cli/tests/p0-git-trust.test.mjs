@@ -78,3 +78,32 @@ test("P0-2: repository and relative PATH git entries are ignored", async () => {
     cleanup(dir);
   }
 });
+
+test("P0-3: a symlinked git index fails closed", async () => {
+  const dir = makeTempDir();
+  try {
+    initGitRepo(dir);
+    writeFileSync(join(dir, ".gitignore"), "outside-index\nverification.json\n");
+    writeFileSync(join(dir, "tracked.txt"), "BASE\n");
+    writeConfig(dir, { checks: [{ id: "gate", type: "git-changed", required: true, forbiddenPaths: ["tracked.txt"] }] });
+    gitCommitAll(dir, "baseline");
+    const index = join(dir, ".git", "index");
+    const outsideIndex = join(dir, "outside-index");
+    const { copyFileSync, rmSync, symlinkSync } = await import("node:fs");
+    copyFileSync(index, outsideIndex);
+    execFileSync("git", ["update-index", "--assume-unchanged", "tracked.txt"], {
+      cwd: dir, env: { ...gitEnv(), GIT_INDEX_FILE: outsideIndex },
+    });
+    rmSync(index);
+    symlinkSync("../outside-index", index);
+    writeFileSync(join(dir, "tracked.txt"), "EVIL\n");
+
+    const out = await runFixture(dir, { baseline: "HEAD", trustCommands: false });
+    assert.equal(out.overall, "ERROR");
+    const check = out.result.checks.find((c) => c.id === "gate");
+    assert.equal(check.status, "ERROR");
+    assert.match(check.evidence, /symlinked git index/);
+  } finally {
+    cleanup(dir);
+  }
+});

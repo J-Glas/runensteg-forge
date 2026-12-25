@@ -5,7 +5,7 @@
 // env). We never interpolate untrusted strings into a command line.
 
 import { createHash } from "node:crypto";
-import { existsSync, accessSync, constants, realpathSync, statSync } from "node:fs";
+import { existsSync, accessSync, constants, lstatSync, readFileSync, realpathSync, statSync } from "node:fs";
 import { delimiter, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { execArgv } from "./exec.mjs";
 
@@ -163,6 +163,27 @@ function resolveGitBinary(cwd) {
   throw new Error("no trusted git executable found outside the repository on PATH");
 }
 
+function assertSafeGitIndex(cwd) {
+  const dotGit = join(cwd, ".git");
+  let gitDir = dotGit;
+  try {
+    if (lstatSync(dotGit).isFile()) {
+      const pointer = readFileSync(dotGit, "utf8").trim();
+      if (!pointer.startsWith("gitdir:")) throw new Error("invalid .git pointer");
+      gitDir = resolve(cwd, pointer.slice("gitdir:".length).trim());
+    }
+  } catch (err) {
+    if (err?.code !== "ENOENT") throw err;
+  }
+  try {
+    if (lstatSync(join(gitDir, "index")).isSymbolicLink()) {
+      throw new Error("refusing symlinked git index");
+    }
+  } catch (err) {
+    if (err?.code !== "ENOENT") throw err;
+  }
+}
+
 /**
  * Build a hardened git argv: `git <HARDEN> <filter-overrides> <args...>`. Async
  * because the filter-driver overrides are discovered from the repo's config
@@ -174,6 +195,7 @@ function resolveGitBinary(cwd) {
  * @returns {Promise<string[]>}
  */
 async function gitArgv(cwd, args) {
+  assertSafeGitIndex(cwd);
   const filters = await filterOverrides(cwd);
   return [resolveGitBinary(cwd), ...GIT_HARDEN, ...filters, ...args];
 }
