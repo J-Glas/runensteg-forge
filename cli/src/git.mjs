@@ -5,8 +5,8 @@
 // env). We never interpolate untrusted strings into a command line.
 
 import { createHash } from "node:crypto";
-import { existsSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, accessSync, constants, realpathSync, statSync } from "node:fs";
+import { delimiter, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { execArgv } from "./exec.mjs";
 
 // F-01/F-02/F-07: repo-local git config can make an ordinary `git status`/
@@ -97,7 +97,7 @@ async function filterOverrides(cwd) {
   if (_trustCommands) return [];
   if (_filterOverrideCache.has(cwd)) return _filterOverrideCache.get(cwd);
   const res = await execArgv(
-    ["git", ...GIT_HARDEN, "config", "-z", "--get-regexp", "^filter\\..*\\.(clean|smudge|process)$"],
+    [resolveGitBinary(cwd), ...GIT_HARDEN, "config", "-z", "--get-regexp", "^filter\\..*\\.(clean|smudge|process)$"],
     { cwd, timeoutMs: 10_000, outputCap: 16 * 1024 * 1024 },
   );
   const overrides = [];
@@ -131,6 +131,38 @@ async function filterOverrides(cwd) {
   return overrides;
 }
 
+let _gitBinary = null;
+
+function isInside(root, candidate) {
+  const rel = relative(root, candidate);
+  return rel === "" || (rel !== ".." && !rel.startsWith(`..${sep}`) && !isAbsolute(rel));
+}
+
+// Resolve once, before any repository-controlled process can influence later
+// lookups. Relative PATH entries and executables inside the inspected repository
+// are never trusted; the canonical absolute path is reused for every git call.
+function resolveGitBinary(cwd) {
+  if (_gitBinary != null) return _gitBinary;
+  const root = realpathSync(cwd);
+  const name = process.platform === "win32" ? "git.exe" : "git";
+  for (const entry of (process.env.PATH ?? "").split(delimiter)) {
+    if (entry.length === 0 || entry === "." || !isAbsolute(entry)) continue;
+    const candidate = resolve(entry, name);
+    let canonical;
+    try {
+      canonical = realpathSync(candidate);
+      if (isInside(root, canonical)) continue;
+      if (!statSync(canonical).isFile()) continue;
+      accessSync(canonical, constants.X_OK);
+    } catch {
+      continue;
+    }
+    _gitBinary = canonical;
+    return _gitBinary;
+  }
+  throw new Error("no trusted git executable found outside the repository on PATH");
+}
+
 /**
  * Build a hardened git argv: `git <HARDEN> <filter-overrides> <args...>`. Async
  * because the filter-driver overrides are discovered from the repo's config
@@ -143,7 +175,7 @@ async function filterOverrides(cwd) {
  */
 async function gitArgv(cwd, args) {
   const filters = await filterOverrides(cwd);
-  return ["git", ...GIT_HARDEN, ...filters, ...args];
+  return [resolveGitBinary(cwd), ...GIT_HARDEN, ...filters, ...args];
 }
 
 /**

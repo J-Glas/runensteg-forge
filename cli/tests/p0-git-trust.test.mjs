@@ -3,9 +3,10 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
-import { existsSync, writeFileSync, chmodSync } from "node:fs";
-import { join } from "node:path";
+import { execFileSync, spawnSync } from "node:child_process";
+import { existsSync, writeFileSync, chmodSync, mkdirSync } from "node:fs";
+import { delimiter, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { makeTempDir, cleanup, initGitRepo, gitCommitAll, writeConfig, runFixture } from "./helpers.mjs";
 
 const gitEnv = () => ({
@@ -14,6 +15,7 @@ const gitEnv = () => ({
   GIT_COMMITTER_NAME: "Fixture", GIT_COMMITTER_EMAIL: "fix@example.com",
 });
 const git = (dir, ...args) => execFileSync("git", args, { cwd: dir, env: gitEnv(), encoding: "utf8" });
+const CLI = fileURLToPath(new URL("../bin/agent-verify.mjs", import.meta.url));
 
 test("P0-1: truncated filter discovery fails closed without executing the filter", async () => {
   const dir = makeTempDir();
@@ -41,5 +43,38 @@ test("P0-1: truncated filter discovery fails closed without executing the filter
     const { rmSync } = await import("node:fs");
     rmSync(marker, { force: true });
     rmSync(helper, { force: true });
+  }
+});
+
+test("P0-2: repository and relative PATH git entries are ignored", async () => {
+  const dir = makeTempDir();
+  try {
+    initGitRepo(dir);
+    writeFileSync(join(dir, ".gitignore"), "fakebin/\nmarker\nverification.json\nreceipt.json\n");
+    writeFileSync(join(dir, "tracked.txt"), "BASE\n");
+    writeConfig(dir, { checks: [{ id: "gate", type: "git-changed", required: true, forbiddenPaths: ["tracked.txt"] }] });
+    gitCommitAll(dir, "baseline");
+    writeFileSync(join(dir, "tracked.txt"), "EVIL\n");
+
+    const realGit = execFileSync("which", ["git"], { encoding: "utf8" }).trim();
+    const fakebin = join(dir, "fakebin");
+    mkdirSync(fakebin);
+    const { symlinkSync } = await import("node:fs");
+    symlinkSync(realGit, join(fakebin, "git.real"));
+    writeFileSync(join(fakebin, "git"), `#!/bin/sh\nprintf 'CANARY\\n' >> "$PWD/marker"\nexec "$(dirname "$0")/git.real" "$@"\n`);
+    chmodSync(join(fakebin, "git"), 0o755);
+
+    const run = spawnSync(process.execPath, [CLI, "run", "--json", "--baseline", "HEAD"], {
+      cwd: dir,
+      env: { ...gitEnv(), PATH: [".", "fakebin", process.env.PATH].join(delimiter) },
+      encoding: "utf8",
+    });
+    assert.equal(run.status, 1, run.stderr);
+    assert.equal(existsSync(join(dir, "marker")), false, "repository-controlled git executed");
+    const receipt = JSON.parse(run.stdout);
+    assert.equal(receipt.overall, "FAIL");
+    assert.equal(receipt.checks.find((c) => c.id === "gate").status, "FAIL");
+  } finally {
+    cleanup(dir);
   }
 });
