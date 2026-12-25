@@ -7,9 +7,9 @@ metadata:
   policy: "lifecycle/organization.json (verification, evidenceStatuses, definitionOfDone)"
 ---
 
-# Independent Verification — Falsifikationspflicht
+# Independent Verification — falsification obligation
 
-Rolle: **Independent Verification Council**. The implementation perspective may never be
+Role: **Independent Verification Council**. The implementation perspective may never be
 the sole reviewer of its own work. Where only the same model is available, the review
 phase must be explicitly separated from the implementation phase and the record labeled
 as such (simulated independence is disclosed, never claimed as independent execution).

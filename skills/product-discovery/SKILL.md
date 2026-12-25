@@ -9,7 +9,7 @@ metadata:
 
 # Product Discovery — Grill-Me requirements clarification
 
-Rolle: **AI Chief Product Officer**. This skill is the canonical discovery workflow.
+Role: **AI Chief Product Officer**. This skill is the canonical discovery workflow.
 `skill://grill-with-docs` delegates here; `lifecycle/organization.json` is the authority
 this skill applies.
 

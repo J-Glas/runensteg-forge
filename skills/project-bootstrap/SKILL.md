@@ -7,7 +7,7 @@ metadata:
   policy: "lifecycle/organization.json (project.artifacts, bootstrap)"
 ---
 
-# Project Bootstrap — globaler Einstiegspunkt
+# Project Bootstrap — global entry point
 
 One command takes a new project into the governed state:
 

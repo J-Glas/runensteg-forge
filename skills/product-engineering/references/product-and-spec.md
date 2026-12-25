@@ -55,7 +55,7 @@ proposal + rationale is enough.
 
 | Option | Status | Suitability |
 |---|---|---|
-| **Existing project convention** (e.g. `docs/ANFORDERUNGEN.md` as single source of truth) | project-internal | **first choice** when present — no second system alongside it |
+| **Existing project convention** (e.g. `docs/REQUIREMENTS.md` as single source of truth) | project-internal | **first choice** when present — no second system alongside it |
 | **GitHub Spec Kit** (`github/spec-kit`, MIT, actively maintained) | verified 2026-11-25 | good for new projects, CLI-driven (`/specify`, `/plan`, `/tasks`) |
 | **OpenSpec** (`Fission-AI/OpenSpec`, MIT, actively maintained) | verified 2026-11-25 | good for change specs (“change proposals”) in existing repositories |
 | Gherkin/BDD | tool | domain language and acceptance tests, not every story |
