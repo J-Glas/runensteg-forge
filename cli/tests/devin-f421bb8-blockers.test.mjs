@@ -14,7 +14,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { writeFileSync, chmodSync, mkdirSync } from "node:fs";
+import { writeFileSync, chmodSync, mkdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import {
   makeTempDir, cleanup, initGitRepo, gitCommitAll, gitHeadRef,
@@ -57,13 +57,14 @@ test("F-01: repo-local core.fsmonitor hook does not execute (no code exec withou
 // ---- F-02: clean filter cannot forge a clean tree ---------------------------
 test("F-02: a repo-local clean filter hiding a modification -> git-clean FAIL", async () => {
   const dir = makeTempDir();
+  let hook;
   try {
     initGitRepo(dir);
     writeFile(dir, ".gitattributes", "tracked.txt filter=forged\n");
     writeFile(dir, "tracked.txt", "one\n");
     writeConfig(dir, { checks: [{ id: "clean", type: "git-clean", required: true }] });
     gitCommitAll(dir, "baseline with attributes");
-    const hook = join(dir, "..", `forged-clean-${process.pid}.sh`);
+    hook = join(dir, "..", `forged-clean-${process.pid}.sh`);
     writeFileSync(hook, "#!/bin/sh\ncat >/dev/null\nprintf 'one\\n'\n");
     chmodSync(hook, 0o755);
     git(dir, "config", "filter.forged.clean", `"${shellPath(hook)}"`);
@@ -73,7 +74,7 @@ test("F-02: a repo-local clean filter hiding a modification -> git-clean FAIL", 
     assert.equal(out.result.checks[0].status, "FAIL", "clean filter must not forge PASS");
     assert.equal(out.overall, "FAIL");
     assert.equal(out.result.treeClean, false);
-  } finally { cleanup(dir); }
+  } finally { rmSync(hook, { force: true }); cleanup(dir); }
 });
 
 // ---- F-03: index flags cannot forge a clean tree ----------------------------
