@@ -53,9 +53,9 @@ Copy this rule into `AGENTS.md`, `CLAUDE.md`, or your system prompt:
 
 ```md
 When you believe a coding task is complete:
-1. Set AV to the project's cli/bin/agent-verify.mjs path.
-2. Run only: node "$AV" run --baseline HEAD --trust-commands
-3. Read just OVERALL and [FAIL]/[ERROR]/[UNVERIFIED]/[SKIPPED] entries plus their remediation.
+1. Set AV to the agent-verify repository's cli/bin/agent-verify.mjs path, not the target project's.
+2. Run only: node "$AV" run --baseline HEAD --trust-commands — only for trusted code or inside your isolation boundary.
+3. Read just OVERALL and [FAIL]/[ERR ]/[UNVR]/[SKIP] entries plus their evidence.
 4. Fix the implementation, never the acceptance policy or tests, and rerun.
 5. Repeat until OVERALL: PASS; then report PASS and changed files.
 Do not paste full logs into context. Do not claim success from your own tests.
