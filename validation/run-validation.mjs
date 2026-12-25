@@ -66,7 +66,13 @@ function runCli(dir, args) {
   const argv = ["run", "--json", ...args];
   let stdout = "", exitCode = 0;
   try {
-    stdout = execFileSync(process.execPath, [CLI, ...argv], { cwd: dir, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
+    stdout = execFileSync(process.execPath, [CLI, ...argv], {
+      cwd: dir,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+      // A valid 500-check receipt can exceed execFileSync's 1 MiB default.
+      maxBuffer: 64 * 1024 * 1024,
+    });
   } catch (e) {
     stdout = e.stdout ? e.stdout.toString() : "";
     exitCode = typeof e.status === "number" ? e.status : 1;

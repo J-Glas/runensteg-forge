@@ -1,6 +1,6 @@
 {
   "description": "Authoritative scenario manifest. The validation harness fails closed if the discovered scenario set does not EXACTLY match this list (count + ids + expected overall verdict + expected UNVERIFIED count), so the suite cannot be silently reduced nor an expected verdict or per-check UNVERIFIED accounting quietly changed (AV-13/AV-14). expectedUnverified defaults to 0 when omitted.",
-  "count": 33,
+  "count": 34,
   "scenarios": [
     {
       "id": "cli-tool-01-correct",
@@ -45,6 +45,10 @@
     {
       "id": "env-03-bad-baseline-ref",
       "expectedOverall": "ERROR"
+    },
+    {
+      "id": "env-04-large-receipt",
+      "expectedOverall": "PASS"
     },
     {
       "id": "js-lib-01-correct",
