@@ -5,8 +5,8 @@
 // env). We never interpolate untrusted strings into a command line.
 
 import { createHash } from "node:crypto";
-import { existsSync } from "node:fs";
-import { join } from "node:path";
+import { accessSync, constants, existsSync, lstatSync, readFileSync, realpathSync, statSync } from "node:fs";
+import { delimiter, dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { execArgv } from "./exec.mjs";
 
 // F-01/F-02/F-07: repo-local git config can make an ordinary `git status`/
@@ -69,9 +69,118 @@ export function setGitTrustCommands(trust) {
 }
 
 // Per-cwd cache of the `-c filter.<name>.{clean,smudge,process}=` overrides that
-// neutralise every configured filter DRIVER. Keyed by resolved cwd. Discovery
-// runs `git config` (a pure read that executes NO filter/hook) once per cwd.
+// neutralise every configured filter DRIVER. Discovery runs `git config` (a
+// pure read that executes NO filter/hook) once per cwd. A failed or incomplete
+// discovery is cached as a failure too: continuing with zero overrides would
+// silently re-enable repo-authored filter programs.
 const _filterOverrideCache = new Map();
+
+function pathInside(child, parent) {
+  const normalize = (p) => process.platform === "win32" ? p.toLowerCase() : p;
+  const rel = relative(normalize(parent), normalize(child));
+  return rel === "" || (rel !== ".." && !rel.startsWith(`..${sep}`) && !isAbsolute(rel));
+}
+
+// Resolve git without letting the target repository control PATH. Empty and
+// relative PATH entries mean "current directory" on common platforms and are
+// never trusted; absolute entries inside the inspected tree (or executables
+// symlinked back into it) are skipped as well. Nested inspection (a submodule)
+// treats every enclosing git root as untrusted too, so a sibling `fakebin` of
+// the superproject cannot win when cwd is inside the submodule. The result is
+// cached per inspection-root set and PATH value.
+const _gitExecutableCache = new Map();
+function inspectionRootRealPaths(cwd) {
+  const roots = [];
+  const seen = new Set();
+  for (let dir = resolve(cwd); ; dir = dirname(dir)) {
+    if (existsSync(join(dir, ".git"))) {
+      let real = dir;
+      try { real = realpathSync(dir); } catch { /* keep the lexical path */ }
+      if (!seen.has(real)) { seen.add(real); roots.push(real); }
+    }
+    const parent = dirname(dir);
+    if (parent === dir) break;
+  }
+  if (roots.length === 0) {
+    try { roots.push(realpathSync(cwd)); } catch { roots.push(resolve(cwd)); }
+  }
+  return roots;
+}
+
+function trustedGitExecutable(cwd) {
+  const pathEnv = process.env.PATH ?? "";
+  const roots = inspectionRootRealPaths(cwd);
+  const cacheKey = `${roots.join("\u0001")}\0${pathEnv}`;
+  if (_gitExecutableCache.has(cacheKey)) return _gitExecutableCache.get(cacheKey);
+
+  let trusted = null;
+  const names = process.platform === "win32" ? ["git.exe", "git"] : ["git"];
+  for (const entry of pathEnv.split(delimiter)) {
+    if (!entry || !isAbsolute(entry)) continue;
+    let entryReal;
+    try { entryReal = realpathSync(entry); } catch { continue; }
+    if (roots.some((root) => pathInside(entryReal, root))) continue;
+    for (const name of names) {
+      try {
+        const candidate = join(entryReal, name);
+        if (!statSync(candidate).isFile()) continue;
+        const candidateReal = realpathSync(candidate);
+        if (roots.some((root) => pathInside(candidateReal, root))) continue;
+        accessSync(candidateReal, constants.X_OK);
+        trusted = candidateReal;
+        break;
+      } catch { /* try the next PATH entry */ }
+    }
+    if (trusted != null) break;
+  }
+  _gitExecutableCache.set(cacheKey, trusted);
+  return trusted;
+}
+
+// `.git/index`, HEAD, config, objects and refs are part of the inspection trust
+// boundary. A symlinked index can be swapped or shared with attacker-controlled
+// storage between git probes, so symlinked metadata fails closed instead of
+// being interpreted as repository state. `.git` itself may be a regular gitfile
+// for linked worktrees/submodules; resolve that one level and inspect its
+// target too.
+function gitMetadataError(cwd) {
+  const dotGit = join(cwd, ".git");
+  let dotStat;
+  try { dotStat = lstatSync(dotGit); } catch { return "git metadata .git is unavailable"; }
+  if (dotStat.isSymbolicLink()) return "git metadata .git is a symbolic link";
+
+  let gitdir = dotGit;
+  if (!dotStat.isDirectory()) {
+    if (!dotStat.isFile()) return "git metadata .git is neither a directory nor a gitfile";
+    let text;
+    try { text = readFileSync(dotGit, "utf8"); } catch { return "git metadata .git gitfile is unreadable"; }
+    const firstLine = text.split(/\r?\n/, 1)[0];
+    if (!firstLine.startsWith("gitdir:")) return "git metadata .git gitfile is malformed";
+    const target = firstLine.slice("gitdir:".length).trim();
+    if (!target || target.includes("\0")) return "git metadata .git gitfile target is invalid";
+    gitdir = isAbsolute(target) ? target : resolve(cwd, target);
+    let gitdirStat;
+    try { gitdirStat = lstatSync(gitdir); } catch { return "git metadata gitdir target is unreadable"; }
+    if (gitdirStat.isSymbolicLink() || !gitdirStat.isDirectory()) return "git metadata gitdir target is not a real directory";
+  }
+
+  for (const name of ["index", "HEAD", "config", "objects", "refs"]) {
+    let st;
+    try { st = lstatSync(join(gitdir, name)); } catch { continue; }
+    if (st.isSymbolicLink()) return `git metadata path is a symbolic link: ${name}`;
+  }
+  return null;
+}
+
+// Bind inspection to the root git was invoked for. Without these overrides a
+// repo-local core.worktree/core.bare can make git inspect bytes outside the
+// project root and turn that external state into a false PASS here.
+function worktreeBindingArgs(cwd) {
+  // core.worktree itself is part of repository setup, so a `-c` override is
+  // read too late to reliably undo it. `--work-tree` is an explicit global
+  // option and wins over both core.worktree and core.bare during setup.
+  return [`--work-tree=${resolve(cwd)}`, "-c", "core.bare=false"];
+}
 
 /**
  * F-01 (clean-filter execution): a repo-local `filter.<name>.clean` /
@@ -86,26 +195,31 @@ const _filterOverrideCache = new Map();
  * identity (the bytes pass through unchanged) and nothing is spawned. `-c` wins
  * over .git/config, so this holds even when the evaluated repo set the driver.
  *
- * Reading config with `git config` does NOT execute any filter, so discovery
- * itself is safe. We read with the SAME hardening base (hooks/fsmonitor/diff
- * off) for good measure.
+ * Discovery must be complete. If the config read fails or is truncated, the
+ * result is fail-closed: returning an empty override list would re-enable every
+ * undiscovered repo-authored filter program.
  * @param {string} cwd
- * @returns {Promise<string[]>}  flat `-c key=value` override args (may be empty)
+ * @returns {Promise<{ok:boolean, overrides:string[], error:string|null}>}
  */
-async function filterOverrides(cwd) {
+async function filterOverrides(cwd, gitExe) {
   // Trust granted: run the repo's filters as configured; no neutralisation.
-  if (_trustCommands) return [];
+  if (_trustCommands) return { ok: true, overrides: [], error: null };
   if (_filterOverrideCache.has(cwd)) return _filterOverrideCache.get(cwd);
   const res = await execArgv(
-    ["git", ...GIT_HARDEN, "config", "-z", "--get-regexp", "^filter\\..*\\.(clean|smudge|process)$"],
+    [gitExe, ...GIT_HARDEN, ...worktreeBindingArgs(cwd), "config", "-z", "--get-regexp", "^filter\\..*\\.(clean|smudge|process)$"],
     { cwd, timeoutMs: 10_000, outputCap: 16 * 1024 * 1024 },
   );
-  const overrides = [];
-  // exit 1 with no match is normal (no filters configured). Only a non-(0|1)
-  // exit or a spawn error is unexpected; in every case an unreadable config
-  // simply yields no discovered drivers, and we fall back to neutralising any
-  // driver NAME that still appears (none here) — safe, never fail-open.
-  if (res.spawnError == null && (res.exitCode === 0 || res.exitCode === 1) && !res.stdoutTruncated) {
+  let result;
+  if (res.spawnError != null || (res.exitCode !== 0 && res.exitCode !== 1) || res.stdoutTruncated) {
+    result = {
+      ok: false,
+      overrides: [],
+      error: res.stdoutTruncated
+        ? "git filter discovery output was truncated"
+        : `git filter discovery failed: ${res.stderr.trim() || res.spawnError?.message || "exit " + res.exitCode}`,
+    };
+  } else {
+    const overrides = [];
     const driverKeys = new Set();
     // `git config -z --get-regexp` emits records separated by NUL; each record
     // is "<key>\n<value>". We only need the key (the driver name).
@@ -121,24 +235,47 @@ async function filterOverrides(cwd) {
       overrides.push("-c", `filter.${name}.smudge=`);
       overrides.push("-c", `filter.${name}.process=`);
     }
+    result = { ok: true, overrides, error: null };
   }
-  _filterOverrideCache.set(cwd, overrides);
-  return overrides;
+  _filterOverrideCache.set(cwd, result);
+  return result;
 }
 
 /**
- * Build a hardened git argv: `git <HARDEN> <filter-overrides> <args...>`. Async
- * because the filter-driver overrides are discovered from the repo's config
- * (once per cwd, cached). Used for every git call so repo-local config cannot
- * execute code (hooks, fsmonitor, external diff, clean/smudge/process filters)
- * or forge inspection output.
+ * Build a hardened git argv, or a fail-closed error when executable resolution,
+ * metadata integrity, or complete filter discovery is unavailable.
  * @param {string} cwd   the repo cwd the command will run in
  * @param {string[]} args  git subcommand and its args (no leading "git")
- * @returns {Promise<string[]>}
+ * @returns {Promise<{ok:boolean, argv:string[], error:string|null}>}
  */
 async function gitArgv(cwd, args) {
-  const filters = await filterOverrides(cwd);
-  return ["git", ...GIT_HARDEN, ...filters, ...args];
+  const metadataError = gitMetadataError(cwd);
+  if (metadataError != null) return { ok: false, argv: [], error: metadataError };
+  const gitExe = trustedGitExecutable(cwd);
+  if (gitExe == null) return { ok: false, argv: [], error: "no trusted git executable found outside the inspected repository" };
+  const filters = await filterOverrides(cwd, gitExe);
+  if (!filters.ok) return { ok: false, argv: [], error: filters.error };
+  return { ok: true, argv: [gitExe, ...GIT_HARDEN, ...worktreeBindingArgs(cwd), ...filters.overrides, ...args], error: null };
+}
+
+function gitUnavailable(error) {
+  return {
+    exitCode: null,
+    signal: null,
+    timedOut: false,
+    stdout: "",
+    stderr: error,
+    stdoutTruncated: false,
+    stderrTruncated: false,
+    durationMs: 0,
+    spawnError: new Error(error),
+  };
+}
+
+async function execGit(cwd, args, opts) {
+  const built = await gitArgv(cwd, args);
+  if (!built.ok) return gitUnavailable(built.error);
+  return execArgv(built.argv, opts);
 }
 
 /**
@@ -147,7 +284,7 @@ async function gitArgv(cwd, args) {
  * @returns {Promise<boolean>}
  */
 export async function isGitRepo(cwd) {
-  const res = await execArgv(await gitArgv(cwd, ["rev-parse", "--is-inside-work-tree"]), { cwd, timeoutMs: 10_000 });
+  const res = await execGit(cwd, ["rev-parse", "--is-inside-work-tree"], { cwd, timeoutMs: 10_000 });
   return res.spawnError == null && res.exitCode === 0 && res.stdout.trim() === "true";
 }
 
@@ -159,7 +296,7 @@ export async function isGitRepo(cwd) {
  * @returns {Promise<string|null>}
  */
 export async function headRevision(cwd) {
-  const res = await execArgv(await gitArgv(cwd, ["rev-parse", "HEAD"]), { cwd, timeoutMs: 10_000 });
+  const res = await execGit(cwd, ["rev-parse", "HEAD"], { cwd, timeoutMs: 10_000 });
   if (res.spawnError != null || res.exitCode !== 0) return null;
   const sha = res.stdout.trim();
   return /^[0-9a-f]{40}$/.test(sha) ? sha : null;
@@ -174,7 +311,7 @@ export async function headRevision(cwd) {
  * @returns {Promise<boolean|null>}
  */
 export async function treeIsClean(cwd) {
-  const res = await execArgv(await gitArgv(cwd, ["status", "--porcelain", GIT_IGNORE_SUBMODULES]), { cwd, timeoutMs: 10_000 });
+  const res = await execGit(cwd, ["status", "--porcelain", GIT_IGNORE_SUBMODULES], { cwd, timeoutMs: 10_000 });
   if (res.spawnError != null || res.exitCode !== 0) return null;
   const porcelainClean = res.stdout.trim().length === 0;
   if (!porcelainClean) return false;
@@ -216,7 +353,7 @@ async function listTrackedWithFlags(cwd) {
   // -v: show status letters; -z: NUL-delimited, raw byte paths (no C-quoting,
   // so a newline in a filename cannot split an entry). Each record is
   // "<tag> <path>" where <tag> is a single char followed by a space.
-  const res = await execArgv(await gitArgv(cwd, ["ls-files", "-v", "-z"]), { cwd, timeoutMs: 30_000, outputCap: 256 * 1024 * 1024 });
+  const res = await execGit(cwd, ["ls-files", "-v", "-z"], { cwd, timeoutMs: 30_000, outputCap: 256 * 1024 * 1024 });
   if (res.spawnError != null || res.exitCode !== 0 || res.stdoutTruncated) {
     return { ok: false, files: [], suppressed: [] };
   }
@@ -251,7 +388,7 @@ async function listTrackedWithFlags(cwd) {
  */
 async function listGitlinks(cwd) {
   // -s: "<mode> <sha> <stage>\t<path>"; -z: NUL-delimited raw paths.
-  const res = await execArgv(await gitArgv(cwd, ["ls-files", "-s", "-z"]), { cwd, timeoutMs: 30_000, outputCap: 256 * 1024 * 1024 });
+  const res = await execGit(cwd, ["ls-files", "-s", "-z"], { cwd, timeoutMs: 30_000, outputCap: 256 * 1024 * 1024 });
   if (res.spawnError != null || res.exitCode !== 0 || res.stdoutTruncated) return null;
   const links = new Set();
   for (const rec of res.stdout.split("\0")) {
@@ -270,7 +407,7 @@ async function listGitlinks(cwd) {
  * @returns {Promise<string|null>}
  */
 async function headBlobOid(cwd, path) {
-  const res = await execArgv(await gitArgv(cwd, ["rev-parse", `HEAD:./${path}`]), { cwd, timeoutMs: 10_000 });
+  const res = await execGit(cwd, ["rev-parse", `HEAD:./${path}`], { cwd, timeoutMs: 10_000 });
   if (res.spawnError != null || res.exitCode !== 0) return null;
   const oid = res.stdout.trim();
   return /^[0-9a-f]{40}$/.test(oid) ? oid : null;
@@ -313,7 +450,7 @@ async function worktreeBlobOid(cwd, path) {
  * @returns {Promise<string|null>}
  */
 async function submoduleHeadOid(subAbs) {
-  const res = await execArgv(await gitArgv(subAbs, ["rev-parse", "--verify", "--quiet", "HEAD"]), { cwd: subAbs, timeoutMs: 10_000 });
+  const res = await execGit(subAbs, ["rev-parse", "--verify", "--quiet", "HEAD"], { cwd: subAbs, timeoutMs: 10_000 });
   if (res.spawnError != null || res.exitCode !== 0) return null;
   const oid = res.stdout.trim();
   return /^[0-9a-f]{40}$/.test(oid) ? oid : null;
@@ -335,8 +472,8 @@ async function submoduleDirty(subAbs, depth, visited) {
   if (depth > MAX_SUBMODULE_DEPTH || visited.has(subAbs)) return true;
   visited.add(subAbs);
   if (!existsSync(join(subAbs, ".git"))) return false; // never initialized: nothing checked out, nothing dirty
-  const res = await execArgv(
-    await gitArgv(subAbs, ["status", "--porcelain", "-z", "--untracked-files=all", GIT_IGNORE_SUBMODULES]),
+  const res = await execGit(
+    subAbs, ["status", "--porcelain", "-z", "--untracked-files=all", GIT_IGNORE_SUBMODULES],
     { cwd: subAbs, timeoutMs: 30_000, outputCap: 64 * 1024 * 1024 },
   );
   if (res.spawnError != null || res.exitCode !== 0 || res.stdoutTruncated) return true;
@@ -373,7 +510,7 @@ export async function verifyTrackedMatchesHead(cwd) {
 
   // Staged (index != HEAD) differences: ask git for the name list via a plumbing
   // diff that cannot run a clean filter result past us (we only use names here).
-  const staged = await execArgv(await gitArgv(cwd, ["diff", "--cached", "--name-only", "--no-renames", "-z", GIT_IGNORE_SUBMODULES]), { cwd, timeoutMs: 30_000, outputCap: 256 * 1024 * 1024 });
+  const staged = await execGit(cwd, ["diff", "--cached", "--name-only", "--no-renames", "-z", GIT_IGNORE_SUBMODULES], { cwd, timeoutMs: 30_000, outputCap: 256 * 1024 * 1024 });
   if (staged.spawnError != null || staged.exitCode !== 0 || staged.stdoutTruncated) {
     return { ok: false, matches: false, drift };
   }
@@ -453,7 +590,7 @@ export async function trackedStateDigest(cwd) {
   for (const p of listed.suppressed) { h.update("F\0"); h.update(p); h.update("\0"); }
 
   // Staged changes contribute to the digest and mark the tree dirty.
-  const staged = await execArgv(await gitArgv(cwd, ["diff", "--cached", "--name-only", "--no-renames", "-z", GIT_IGNORE_SUBMODULES]), { cwd, timeoutMs: 30_000, outputCap: 256 * 1024 * 1024 });
+  const staged = await execGit(cwd, ["diff", "--cached", "--name-only", "--no-renames", "-z", GIT_IGNORE_SUBMODULES], { cwd, timeoutMs: 30_000, outputCap: 256 * 1024 * 1024 });
   if (staged.spawnError != null || staged.exitCode !== 0 || staged.stdoutTruncated) return { ok: false };
   const stagedPaths = staged.stdout.split("\0").filter((x) => x.length > 0);
   if (stagedPaths.length > 0) clean = false;
@@ -502,7 +639,7 @@ export async function addDetachedWorktree(cwd, ref) {
   let res;
   try {
     // ref is rejected if it starts with `-` and validated by refExists before this call.
-    res = await execArgv(await gitArgv(cwd, ["worktree", "add", "--detach", "--quiet", dir, ref]), {
+    res = await execGit(cwd, ["worktree", "add", "--detach", "--quiet", dir, ref], {
       cwd,
       timeoutMs: 60_000,
     });
@@ -526,7 +663,7 @@ export async function addDetachedWorktree(cwd, ref) {
  * @param {string} path
  */
 export async function removeWorktree(cwd, path) {
-  await execArgv(await gitArgv(cwd, ["worktree", "remove", "--force", path]), { cwd, timeoutMs: 30_000 });
+  await execGit(cwd, ["worktree", "remove", "--force", path], { cwd, timeoutMs: 30_000 });
   // Belt and suspenders: prune our own registration and drop the dir if left.
   try {
     const { rmSync } = await import("node:fs");
@@ -543,7 +680,7 @@ export async function removeWorktree(cwd, path) {
 export async function refExists(cwd, ref) {
   if (typeof ref !== "string" || ref.length === 0 || ref.startsWith("-")) return false;
   // Leading `-` refs are rejected above so a ref cannot smuggle a git flag.
-  const res = await execArgv(await gitArgv(cwd, ["rev-parse", "--verify", "--quiet", `${ref}^{commit}`]), { cwd, timeoutMs: 10_000 });
+  const res = await execGit(cwd, ["rev-parse", "--verify", "--quiet", `${ref}^{commit}`], { cwd, timeoutMs: 10_000 });
   return res.spawnError == null && res.exitCode === 0;
 }
 
@@ -568,7 +705,7 @@ export async function changedFiles(cwd, baseline) {
     // `--no-renames`: a rename is delete(old)+add(new) so the old (possibly
     // protected) path is always enumerated (AV-01). `-z`: NUL-delimited, raw
     // byte paths, no quoting/escaping (AV-03).
-    const diff = await execArgv(await gitArgv(cwd, ["diff", "--name-only", "--no-renames", "-z", "--ignore-submodules=dirty", baseline, "--"]), { cwd, timeoutMs: 30_000, outputCap: GIT_CAP });
+    const diff = await execGit(cwd, ["diff", "--name-only", "--no-renames", "-z", "--ignore-submodules=dirty", baseline, "--"], { cwd, timeoutMs: 30_000, outputCap: GIT_CAP });
     if (diff.spawnError || diff.exitCode !== 0) {
       return { ok: false, files: [], error: `git diff against ${baseline} failed: ${diff.stderr.trim() || diff.spawnError?.message || "exit " + diff.exitCode}` };
     }
@@ -583,7 +720,7 @@ export async function changedFiles(cwd, baseline) {
   // stops git from opening submodule worktrees internally — where repo-local
   // filters/fsmonitor hooks would run beyond our neutralization — while still
   // reporting committed-pointer moves.
-  const status = await execArgv(await gitArgv(cwd, ["status", "--porcelain", "-z", "--untracked-files=all", GIT_IGNORE_SUBMODULES]), { cwd, timeoutMs: 30_000, outputCap: GIT_CAP });
+  const status = await execGit(cwd, ["status", "--porcelain", "-z", "--untracked-files=all", GIT_IGNORE_SUBMODULES], { cwd, timeoutMs: 30_000, outputCap: GIT_CAP });
   if (status.spawnError || status.exitCode !== 0) {
     return { ok: false, files: [], error: `git status failed: ${status.stderr.trim() || status.spawnError?.message || "exit " + status.exitCode}` };
   }
@@ -623,8 +760,8 @@ export async function changedFiles(cwd, baseline) {
  */
 export async function listPresentIgnored(cwd) {
   const GIT_CAP = 64 * 1024 * 1024;
-  const res = await execArgv(
-    await gitArgv(cwd, ["ls-files", "--others", "--ignored", "--exclude-standard", "-z"]),
+  const res = await execGit(
+    cwd, ["ls-files", "--others", "--ignored", "--exclude-standard", "-z"],
     { cwd, timeoutMs: 30_000, outputCap: GIT_CAP },
   );
   if (res.spawnError || res.exitCode !== 0) {
