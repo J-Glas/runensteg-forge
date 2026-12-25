@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 
 const CHECK_REPO = join(dirname(fileURLToPath(import.meta.url)), "..", "check-repo.mjs");
 
-test("check-repo detects tracked ignored paths containing newlines", () => {
+test("check-repo detects tracked ignored paths containing newlines", { skip: process.platform === "win32" && "NTFS forbids newline characters in filenames" }, () => {
   const dir = mkdtempSync(join(tmpdir(), "av-check-repo-newline-"));
   const env = {
     ...process.env,
